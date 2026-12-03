@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>אולם אירועים באשדוד – תוכנית A-01</title>
+<meta name="description" content="פרויקט גמר הנדסאי חשמל: תוכנית העמדה מוצעת לאולם אירועים באשדוד – מידות, חללים ומיקום עקרוני של לוחות.">
+<meta name="theme-color" content="#174f91">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light;
+  --font: "IBM Plex Sans Hebrew", "Noto Sans Hebrew", "Arial Hebrew", Arial, sans-serif;
+  --ink: #13203a;
+  --muted: #5d6f86;
+  --line: #d6dde6;
+  --bg: #eef2f6;
+  --blue: #174f91;
+  --orange: #a66816;
+  --teal: #14778a;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { font-family: var(--font); color: var(--ink); background: var(--bg); line-height: 1.5; }
+
+/* ── כותרת ── */
+.top { background: #fff; border-bottom: 1px solid var(--line); padding: 14px 20px 12px; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 8px 24px; }
+.kicker { margin: 0; font-size: 13px; color: var(--muted); font-weight: 500; }
+.kicker a { color: var(--blue); text-decoration: none; }
+.kicker a:hover { text-decoration: underline; }
+h1 { margin: 2px 0 0; font-size: 26px; line-height: 1.2; color: var(--blue); font-weight: 700; }
+.sub { margin: 4px 0 0; font-size: 15px; color: #263b55; }
+.meta { display: flex; flex-wrap: wrap; gap: 6px; direction: ltr; }
+.chip { font-size: 12.5px; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px; background: #f8fafc; white-space: nowrap; }
+.chip.sheet-no { color: #fff; background: var(--blue); border-color: var(--blue); font-weight: 700; }
+
+/* ── פריסה ── */
+.layout { display: grid; grid-template-columns: 340px minmax(0, 1fr); grid-template-areas: "data sheet"; gap: 14px; padding: 14px; }
+.sheet { grid-area: sheet; background: #fff; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; min-width: 0; }
+.data { grid-area: data; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; font-size: 14px; align-self: start; max-height: calc(100vh - 150px); overflow: auto; position: sticky; top: 14px; }
+
+/* ── סרגל כלים ── */
+.toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 8px 12px; border-bottom: 1px solid var(--line); background: #fbfcfd; }
+.zoom { display: flex; gap: 4px; }
+.zoom button { font: inherit; font-size: 15px; min-width: 36px; height: 34px; padding: 0 10px; border: 1px solid var(--line); background: #fff; color: var(--ink); border-radius: 8px; cursor: pointer; }
+.zoom button:hover { border-color: #9fb3cc; }
+.zoom button:focus-visible, .layers input:focus-visible + span { outline: 2px solid var(--blue); outline-offset: 2px; }
+.layers { display: flex; flex-wrap: wrap; gap: 6px; }
+.layers label { position: relative; cursor: pointer; }
+.layers input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.layers span { display: inline-block; font-size: 13.5px; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); background: #fff; user-select: none; }
+.layers input:checked + span { color: var(--blue); border-color: #9fbbe0; background: #eaf2fc; font-weight: 600; }
+.hint { font-size: 12.5px; color: var(--muted); margin-inline-start: auto; }
+
+/* ── השרטוט ── */
+.viewer { position: relative; height: calc(100vh - 205px); min-height: 460px; background: #fff; }
+#plan { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
+#plan.dragging { cursor: grabbing; }
+#plan * { vector-effect: non-scaling-stroke; }
+#plan text { font-family: var(--font); }
+#plan .halo { paint-order: stroke; stroke: #fff; stroke-width: 3px; stroke-linejoin: round; }
+#plan.hide-furniture #L-furniture,
+#plan.hide-equipment #L-equipment,
+#plan.hide-power #L-power,
+#plan.hide-dims #L-dims { display: none; }
+.scale-note { position: absolute; top: 8px; inset-inline-start: 10px; font-size: 12px; color: var(--muted); background: rgba(255,255,255,.85); padding: 2px 8px; border-radius: 6px; pointer-events: none; }
+
+/* ── נתוני התכנון ── */
+.data h2 { margin: 0 0 6px; font-size: 19px; color: var(--blue); }
+.data h3 { margin: 18px 0 6px; font-size: 15.5px; color: var(--blue); }
+.data h3.orange { color: var(--orange); }
+.data p { margin: 6px 0; color: #263b55; }
+.data p.note { color: var(--muted); font-size: 13px; }
+.data table { width: 100%; border-collapse: collapse; }
+.data td { padding: 3px 0; border-bottom: 1px solid #edf1f5; vertical-align: top; }
+.data td.num { text-align: left; font-weight: 700; white-space: nowrap; padding-inline-start: 10px; }
+.data tr.total td { color: var(--blue); font-weight: 700; border-bottom: 0; padding-top: 6px; }
+.data ul.key { list-style: none; padding: 0; margin: 6px 0; }
+.data ul.key li { display: flex; align-items: center; gap: 8px; margin: 4px 0; }
+.sw { flex: none; width: 26px; height: 12px; }
+.sw.panel { background: #174f91; height: 9px; width: 18px; margin-inline: 4px; }
+.sw.feed { height: 0; border-top: 2px dashed #00a2ae; }
+.sw.exit { height: 0; border-top: 2px solid #2b7a62; position: relative; }
+
+/* ── תחתית ── */
+.foot { padding: 4px 20px 22px; font-size: 13.5px; color: var(--muted); }
+.foot strong { color: var(--orange); }
+.foot a { color: var(--blue); }
+
+@media (max-width: 900px) {
+  .layout { grid-template-columns: minmax(0, 1fr); grid-template-areas: "sheet" "data"; padding: 10px; gap: 10px; }
+  .data { position: static; max-height: none; }
+  .viewer { height: min(68vh, calc(100vw - 22px)); min-height: 300px; }  /* התוכנית כמעט ריבועית */
+  h1 { font-size: 22px; }
+  .hint { display: none; }
+}
+@media print {
+  body { background: #fff; }
+  .toolbar, .scale-note { display: none; }
+  .layout { display: block; padding: 0; }
+  .viewer { height: 170mm; }
+  .sheet, .data { border: 0; }
+  .data { position: static; max-height: none; }
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div>
+    <p class="kicker"><a href="../">פרויקט גמר · הנדסאי חשמל</a> / שרטוטים</p>
+    <h1>אולם אירועים באשדוד</h1>
+    <p class="sub">תוכנית מוצעת לפרויקט גמר – מידות, חללים ומיקום עקרוני של לוחות</p>
+  </div>
+  <div class="meta">
+    <span class="chip sheet-no">A-01</span>
+    <span class="chip">REV A.8 | 17.11.2026</span>
+    <span class="chip">A1 | 1:200 | Units: m</span>
+  </div>
+</header>
+
+<main class="layout">
+  <section class="sheet" aria-label="תוכנית העמדה A-01">
+    <div class="toolbar">
+      <div class="zoom">
+        <button type="button" id="zoom-in" aria-label="הגדלה">+</button>
+        <button type="button" id="zoom-out" aria-label="הקטנה">−</button>
+        <button type="button" id="zoom-fit">כל התוכנית</button>
+      </div>
+      <div class="layers" role="group" aria-label="שכבות">
+        <label><input type="checkbox" data-layer="power" checked><span>חשמל והזנות</span></label>
+        <label title="שולחנות, כיסאות, ברים, חופה, במה, רחבת ריקודים ועצים"><input type="checkbox" data-layer="furniture" checked><span>ריהוט</span></label>
+        <label title="ציוד מטבח ושטיפה, מערכות שמע ומסכים, כלים סניטריים וציוד המיזוג על הגג"><input type="checkbox" data-layer="equipment" checked><span>ציוד</span></label>
+        <label><input type="checkbox" data-layer="dims" checked><span>מידות</span></label>
+      </div>
+      <span class="hint">גלגלת או צביטה להגדלה · גרירה להזזה · ריחוף על חלל מציג את נתוניו</span>
+    </div>
+    <div class="viewer">
+      <svg id="plan" role="img" aria-label="תוכנית העמדה של אולם האירועים: גן, אולם ראשי, מטבח, מתחם חשמל, חניה וגג המטבח, עם מיקום עקרוני של לוחות החשמל">
+        <g id="cam"></g>
+      </svg>
+      <span class="scale-note" id="scale-note"></span>
+      <noscript><p style="padding:20px">כדי להציג את השרטוט צריך JavaScript. אפשר לפתוח את <a href="../טיוטות/A-01-תוכנית-העמדה.pdf">קובץ ה-PDF</a>.</p></noscript>
+    </div>
+  </section>
+
+  <aside class="data" aria-label="מפתח ונתוני התכנון">
+    <h2>מפתח ונתוני התכנון</h2>
+    <p class="note">מידות במטרים. במתחם החשמל מצוינות מידות חוץ ומידות נטו בנפרד. בשאר המבנה נשמרו מידות החללים שנמסרו. התוכנית מציגה העמדה לימודית מוצעת.</p>
+
+    <h3>שטחי החללים העיקריים</h3>
+    <table>
+      <tr><td>אולם ראשי</td><td class="num">1,200</td></tr>
+      <tr><td>מטבח, כולל 3 חדרי קור</td><td class="num">450</td></tr>
+      <tr><td>שירותי גברים ונשים</td><td class="num">100</td></tr>
+      <tr><td>משרדים</td><td class="num">75</td></tr>
+      <tr><td>מחסן 1 – יבשים ומשקאות</td><td class="num">75</td></tr>
+      <tr><td>חדר חתן וכלה, כולל רחצה</td><td class="num">25</td></tr>
+      <tr><td>חדר שטיפה</td><td class="num">75</td></tr>
+      <tr class="total"><td>סך שבעת החללים לעיל, ללא מעברים</td><td class="num">2,000 מ״ר</td></tr>
+    </table>
+
+    <h3 class="orange">מתחם החשמל</h3>
+    <table>
+      <tr><td>מידות חוץ</td><td class="num">10.00 × 15.00</td></tr>
+      <tr><td>שטח ברוטו</td><td class="num">150.00 מ״ר</td></tr>
+      <tr><td>סך החדרים נטו</td><td class="num">135.72 מ״ר</td></tr>
+    </table>
+    <p class="note">עובי קירות ומחיצות מוצע: 0.20 מ׳. דירוג האש וההרכב ייקבעו בתכנון המפורט. שטחי שבעת החללים, מעטפות העובדים והחשמל והמעברים מוצגים בנפרד; אין כאן סך שטח בנוי כולל.</p>
+
+    <h3>מתחם העובדים ודרכי הגישה</h3>
+    <p>מתחם עובדים מוצע: 5×7 מ׳ במידות חוץ, 35 מ״ר ברוטו. שתי יחידות פרטיות, בכל אחת שירותים, מקלחת, כיור ופינת החלפה; מבואת שירות מאווררת עם כניסה חיצונית.</p>
+    <p>פרוזדור האורחים כולל שתי כניסות מהאולם ומסתיים במחיצה מלאה אחרי שירותי הנשים. גישת הצוות למחסנים נפרדת.</p>
+    <p>שתי דלתות שירות כפולות בין האולם למטבח, משני צדי הבמה; כל פתח 1.80 מ׳.</p>
+
+    <h3>חדרי מתחם החשמל – מידות נטו</h3>
+    <table>
+      <tr><td>חדר שנאי סגור</td><td class="num">3.00 × 4.00</td></tr>
+      <tr><td>עתודה למיתוג מ״ג</td><td class="num">3.00 × 5.40</td></tr>
+      <tr><td>לוחות מתח נמוך ואל פסק</td><td class="num">3.00 × 9.60</td></tr>
+      <tr><td>חדר שני גנרטורים</td><td class="num">8.20 × 9.60</td></tr>
+    </table>
+    <p>הכניסה מהמטבח מובילה לחדר הלוחות והאל פסק. לחדר השנאי ולחדר הגנרטורים פתחים נפרדים אל החוץ.</p>
+
+    <h3>מטבח, מחסנים וחדרי קור</h3>
+    <p>2 תנורי קומבי; תחנת טיגון דו מכלית אחת מדגם 371080; 2 ארונות חימום.</p>
+    <p>מחסן 1: שתי מחציות של 7.5×5 מ׳, יבשים ומשקאות.</p>
+    <p><span dir="ltr">C01: +4°C; C02: 0°C; C03: −20°C.</span></p>
+    <p>כל חדר קור: 5×3 מ׳, גובה 2.5 מ׳ ונפח 37.5 מ״ק. יחד 45 מ״ר בתוך המטבח. מטבח ללא חדרי קור: 405 מ״ר.</p>
+
+    <h3>מפתח הסמלים</h3>
+    <ul class="key">
+      <li><span class="sw panel"></span>מלבן כחול – לוח במיקום עקרוני.</li>
+      <li><span class="sw feed"></span>קו תכלת מקווקו – תוואי הזנה מושגי.</li>
+      <li><span class="sw exit"></span>חץ ירוק – יציאה מהאולם.</li>
+    </ul>
+    <p>C – קומבי; F – טיגון; H – ארון חימום.</p>
+    <p>C01-C03 – חדרי קור; DW/GW – מדיחים.</p>
+
+    <h3>נתוני תכנון להשלמה</h3>
+    <p class="note">בחירת מתח החיבור ותצורת השנאי; מידות לוחות ומצברי UPS; חישובי אוורור, אש, אקוסטיקה וקונסטרוקציה; פרטי פתחים, תאורה, נגישות ומילוט. עומסי המים החמים, האוורור והתאורה של העובדים טרם נבחרו. מספר מתקני העובדים טעון התאמה למצבת העובדים. המיזוג בגג מחייב תיאום תמיכות ומעטפת. יעד התפוסה: 1,000 אורחים ו־70 עובדים, לבדיקת תכנון.</p>
+
+    <h3>מקורות להעמדת ציוד החשמל</h3>
+    <p class="note">ספר חוק ותקנות החשמל: גנרטורים, עמ׳ 311-313, תקנות 16-23; לוחות עד 1000 וולט, עמ׳ 203, תקנה 6; אל פסק, עמ׳ 366, תקנה 11. קטלוג Schneider Trihal: NRJCAT21019EN; מדריך Cummins: 5410699.</p>
+  </aside>
+</main>
+
+<footer class="foot">
+  <p><strong>תוכנית לימודית מוצעת – אינה תוכנית היתר או תוכנית לביצוע.</strong> מידות ופריסת ציוד: תוכנית העמדה לתיאום עם המנחה.</p>
+  <p>גיליון A-01 | 1/1 · גרסה A.8 · <a href="../טיוטות/A-01-תוכנית-העמדה.pdf">קובץ ה-PDF של הגרסה</a> · <a href="../">לדף הבית של הפרויקט</a></p>
+</footer>
+
+<script>
+/* השרטוט בנוי במטרים (ציר y כלפי מטה, כמו בגיליון). המקור (0,0) הוא הפינה העליונה של הגן.
+   גודל טקסט נכתב בנקודות של גיליון A1 בקנה מידה 1:200, והפונקציה ממירה אותו למטרים. */
+const NS = 'http://www.w3.org/2000/svg';
+const PT = 1 / 14.173;            // נקודה אחת על הגיליון = 1/14.173 מ׳ בקנה מידה 1:200
+const HEB = /[֐-׿]/;
+const RLM = '‏';
+
+const svg = document.getElementById('plan');
+const cam = document.getElementById('cam');
+
+function el(tag, attrs, parent) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) if (attrs[k] != null) e.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+function tip(e, text) { if (text) el('title', {}, e).textContent = text; return e; }
+
+const G = {};
+for (const id of ['site', 'roof', 'rooms', 'furniture', 'equipment', 'doors', 'power', 'dims', 'labels']) G[id] = el('g', { id: 'L-' + id }, cam);
+
+// מלבן לפי פינות. sw = עובי קו בפיקסלים
+function R(g, x0, y0, x1, y1, fill, stroke, sw, dash, title) {
+  return tip(el('rect', { x: x0, y: y0, width: +(x1 - x0).toFixed(3), height: +(y1 - y0).toFixed(3), fill: fill || 'none', stroke: stroke || null, 'stroke-width': stroke ? sw : null, 'stroke-dasharray': dash || null }, g), title);
+}
+function Ln(g, pts, stroke, sw, dash) {
+  return el('polyline', { points: pts.map(p => p.join(',')).join(' '), fill: 'none', stroke, 'stroke-width': sw, 'stroke-dasharray': dash || null, 'stroke-linejoin': 'round' }, g);
+}
+function C(g, cx, cy, r, fill, stroke, sw) { return el('circle', { cx, cy, r, fill: fill || 'none', stroke: stroke || null, 'stroke-width': stroke ? sw : null }, g); }
+function poly(g, pts, fill) { return el('polygon', { points: pts.map(p => p.join(',')).join(' '), fill }, g); }
+
+// טקסט: גודל בנקודות. כיוון נקבע לפי התוכן (עברית = מימין לשמאל)
+function T(g, x, y, s, pt, fill, o = {}) {
+  const t = el('text', {
+    x, y, fill,
+    'font-size': +(pt * PT).toFixed(3),
+    'font-weight': o.bold ? 700 : null,
+    'text-anchor': o.anchor || 'middle',
+    'dominant-baseline': 'central',
+    direction: o.dir || (HEB.test(s) ? 'rtl' : 'ltr'),
+    transform: o.rot ? `rotate(${o.rot} ${x} ${y})` : null,
+    class: o.halo ? 'halo' : null,
+  }, g);
+  t.textContent = s;
+  return t;
+}
+
+/* ── קווי מידה ──
+   gray: חיצים מחוץ לקטע, מצביעים פנימה (כמו בגיליון). ticks: חיצים בתוך הקטע. */
+function dimH(x1, x2, y, label, o = {}) {
+  const g = G.dims, c = o.color || '#738397';
+  if (o.ext) for (const x of [x1, x2]) Ln(g, [[x, o.ext[0]], [x, o.ext[1]]], c, 0.7);
+  Ln(g, [[x1, y], [x2, y]], c, 0.75);
+  if (o.inside) {
+    poly(g, [[x1, y], [x1 + 0.42, y - 0.155], [x1 + 0.42, y + 0.155]], c);
+    poly(g, [[x2, y], [x2 - 0.42, y - 0.155], [x2 - 0.42, y + 0.155]], c);
+  } else {
+    poly(g, [[x1, y], [x1 - 0.55, y - 0.18], [x1 - 0.55, y + 0.18]], c);
+    poly(g, [[x2, y], [x2 + 0.55, y - 0.18], [x2 + 0.55, y + 0.18]], c);
+  }
+  boxed(T(g, o.tx ?? (x1 + x2) / 2, o.ty ?? y - 0.37, label, o.pt || 10, c, { halo: true }));
+}
+function dimV(y1, y2, x, label, o = {}) {
+  const g = G.dims, c = o.color || '#738397';
+  if (o.ext) for (const y of [y1, y2]) Ln(g, [[o.ext[0], y], [o.ext[1], y]], c, 0.7);
+  Ln(g, [[x, y1], [x, y2]], c, 0.75);
+  if (o.inside) {
+    poly(g, [[x, y1], [x - 0.155, y1 + 0.42], [x + 0.155, y1 + 0.42]], c);
+    poly(g, [[x, y2], [x - 0.155, y2 - 0.42], [x + 0.155, y2 - 0.42]], c);
+  } else {
+    poly(g, [[x, y1], [x - 0.18, y1 - 0.55], [x + 0.18, y1 - 0.55]], c);
+    poly(g, [[x, y2], [x - 0.18, y2 + 0.55], [x + 0.18, y2 + 0.55]], c);
+  }
+  boxed(T(g, o.tx ?? x - 0.38, (y1 + y2) / 2, label, o.pt || 10, c, { rot: -90, halo: true }));
+}
+
+// רקע לבן מתחת לכיתוב מידה, כמו בגיליון: קווי הפניה שעוברים מתחתיו לא חוצים את המספרים
+const BOXES = [];
+function boxed(t) {
+  const b = el('rect', { fill: '#fff', transform: t.getAttribute('transform') });
+  t.parentNode.insertBefore(b, t);
+  BOXES.push([b, t]);
+}
+function sizeBoxes() {
+  for (const [b, t] of BOXES) {
+    let bb;
+    try { bb = t.getBBox(); } catch { continue; }
+    if (!bb.width) continue;               // שכבה מוסתרת: יחושב כשתוצג שוב
+    const fs = +t.getAttribute('font-size'), y = +t.getAttribute('y'), pad = 0.2 * fs, h = 0.84 * fs;
+    b.setAttribute('x', (bb.x - pad).toFixed(3));
+    b.setAttribute('width', (bb.width + 2 * pad).toFixed(3));
+    b.setAttribute('y', (y - h / 2).toFixed(3));
+    b.setAttribute('height', h.toFixed(3));
+  }
+}
+
+/* ── דלתות ──
+   opening: פתח בקיר (קו לבן מעל הקיר). door: ציר, קצה הכנף הפתוחה, ונקודת הסגירה; הקשת סביב הציר. */
+const DOOR = {
+  gray:   ['#66809c', 0.75, '#8ca0b5', 0.55],
+  teal:   ['#14778a', 0.9, '#14778a', 0.8],
+  slate:  ['#6c8099', 0.85, '#6c8099', 0.8],
+  orange: ['#a66816', 0.9, '#a66816', 0.8],
+};
+function opening(x1, y1, x2, y2) { Ln(G.doors, [[x1, y1], [x2, y2]], '#fff', 4.5).setAttribute('stroke-linecap', 'butt'); }
+function door(h, open, shut, style = 'gray') {
+  const [lc, lw, ac, aw] = DOOR[style];
+  Ln(G.doors, [h, open], lc, lw);
+  const r = Math.hypot(open[0] - h[0], open[1] - h[1]);
+  const ax = open[0] - h[0], ay = open[1] - h[1], bx = shut[0] - h[0], by = shut[1] - h[1];
+  const sweep = ax * by - ay * bx > 0 ? 1 : 0;
+  el('path', { d: `M${open[0]} ${open[1]} A${r} ${r} 0 0 ${sweep} ${shut[0]} ${shut[1]}`, fill: 'none', stroke: ac, 'stroke-width': aw }, G.doors);
+}
+// דלת יחידה בפתח (a→b); הכנף על הציר a ונפתחת לכיוון (dx,dy)
+function single(a, b, dx, dy, style) {
+  opening(a[0], a[1], b[0], b[1]);
+  const len = Math.hypot(b[0] - a[0], b[1] - a[1]);
+  door(a, [a[0] + dx * len, a[1] + dy * len], b, style);
+}
+// דלת כפולה בפתח (a→b); שתי כנפיים נפתחות לכיוון (dx,dy)
+function double(a, b, dx, dy, style) {
+  opening(a[0], a[1], b[0], b[1]);
+  const m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+  const half = Math.hypot(b[0] - a[0], b[1] - a[1]) / 2;
+  door(a, [a[0] + dx * half, a[1] + dy * half], m, style);
+  door(b, [b[0] + dx * half, b[1] + dy * half], m, style);
+}
+function exitArrow(x, y, dir) { // dir = 1 למטה, -1 למעלה
+  const c = '#2b7a62';
+  Ln(G.doors, [[x, y + dir * 0.4], [x, y + dir * 1.45]], c, 1.1);
+  poly(G.doors, [[x, y + dir * 1.45], [x - 0.18, y + dir * 1.0], [x + 0.18, y + dir * 1.0]], c);
+}
+
+/* ═════════ אתר: דרך גישה, מעבר הולכי רגל, חניה ═════════ */
+R(G.site, 85, -20, 91, 46, '#f6f8fb', null, 0, null, 'דרך גישה למתחם החשמל · רוחב 6.00 מ׳');
+Ln(G.site, [[91, -20], [91, 46]], '#c7d2df', 0.8, '4 4');
+R(G.site, 0, 33, 80, 35, '#f4f5f7', '#d6dce3', 0.6, null, 'גישה להולכי רגל');
+R(G.site, 8, 36, 70.5, 46, '#f1f4f7', '#263b55', 1.0, null, 'תחום חניה חיצונית · 62.50 × 10.00 מ׳ · 625 מ״ר');
+R(G.site, 80.02, 8.57, 81.71, 11.81, '#f7f8fa');
+
+/* ═════════ גג המטבח (פרט, באותו קנה מידה) ═════════ */
+R(G.roof, 27.02, -33.77, 57.02, -18.77, '#f2f7fa', '#1b5596', 1.3, null, 'גג המטבח · 30.00 × 15.00 מ׳');
+R(G.roof, 28.79, -28.97, 42.79, -22.97, '#ecf1ee', '#14778a', 0.9, '5 3', 'תחום ציוד 14 × 6 מ׳: צ׳ילר, מגדל קירור ומשאבות');
+Ln(G.roof, [[35.79, -28.97], [35.79, -22.97]], '#14778a', 0.8, '3 2');
+
+/* ═════════ חללים ═════════ */
+R(G.rooms, 34.97, -2, 75, 0, '#f5f2f9', '#273b55', 1.3, null, 'פרוזדור אורחים (עד שירותי הנשים) ופרוזדור שירות לצוות · רוחב 2.00 מ׳');
+R(G.rooms, 60, -2, 60.2, 0, '#273b55', null, 0, null, 'מחיצה מלאה בסוף פרוזדור האורחים');
+R(G.rooms, 40, -7, 50, -2, '#eeeaf6', '#263b55', 1.6, null, 'שירותי גברים · 10.00 × 5.00 מ׳ · 50 מ״ר · 10 תאים');
+R(G.rooms, 50, -7, 60, -2, '#eeeaf6', '#263b55', 1.6, null, 'שירותי נשים · 10.00 × 5.00 מ׳ · 50 מ״ר · 10 תאים');
+R(G.rooms, 60, -7, 75, -2, '#efeaf7', '#273b55', 1.3, null, 'מחסן 1 · יבשים ומשקאות · 15.00 × 5.00 מ׳ · גובה 3.00 מ׳');
+Ln(G.rooms, [[67.5, -7], [67.5, -2]], '#273b55', 1.3);
+R(G.rooms, 3, -9.5, 13, -2, '#eeeaf6', '#263b55', 1.6, null, 'משרדים · 2 × 37.5 מ״ר · גובה 3.00 מ׳');
+Ln(G.rooms, [[8, -9.5], [8, -2]], '#263b55', 1.1);
+R(G.rooms, 20, -5, 25, 0, '#eeeaf6', '#263b55', 1.6, null, 'חדר חתן וכלה · 5.00 × 5.00 מ׳ · 25 מ״ר כולל רחצה · גובה מוצע 3.00 מ׳');
+R(G.rooms, 23, -5, 25, -3, '#dcd4e9', '#a493bb', 0.9, null, 'רחצה 2 × 2 מ׳');
+R(G.rooms, 0, 0, 20, 30, '#eaf5ed', '#263b55', 1.6, null, 'גן וקבלת פנים · 20.00 × 30.00 מ׳ · 600 מ״ר');
+R(G.rooms, 20, 0, 60, 30, '#edf4fc', '#263b55', 1.6, null, 'אולם ראשי · 40.00 × 30.00 מ׳ · 1,200 מ״ר · גובה 6.00 מ׳ · יעד: 1,000 אורחים ו־70 עובדים');
+R(G.rooms, 60, 0, 75, 30, '#fff3de', '#273b55', 1.4, null, 'מטבח · 15.00 × 30.00 מ׳ · 450 מ״ר כולל חדרי הקירור · גובה 4.00 מ׳');
+[[60, 'C01', '+4°C'], [65, 'C02', '0°C'], [70, 'C03', '−20°C']].forEach(([x, id, t]) =>
+  R(G.rooms, x, 27, x + 5, 30, '#dff1f3', '#273b55', 1.0, null, `${id} · חדר קור ${t} · 5.00 × 3.00 מ׳ · גובה 2.50 מ׳ · 37.5 מ״ק`));
+R(G.rooms, 75, 0, 80, 15, '#efeaf7', '#273b55', 1.4, null, 'חדר שטיפה · 5.00 × 15.00 מ׳ · 75 מ״ר');
+
+// מתחם העובדים – קירות 0.20 מ׳
+R(G.rooms, 75, -7, 80, 0, '#7e8793', null, 0, null, 'חדר עובדים · 5×7 מ׳ חוץ · 35 מ״ר ברוטו');
+for (const [x, n] of [[75.2, 1], [77.6, 2]]) {
+  R(G.rooms, x, -6.8, x + 2.2, -2.2, '#e9f3ef', null, 0, null, `יחידה ${n} · שירותים, מקלחת, כיור ופינת החלפה · 2.20 × 4.60 מ׳`);
+  R(G.rooms, x, -6.8, x + 2.2, -4.8, '#deeff3');
+}
+R(G.rooms, 75.2, -2.0, 79.8, -0.2, '#f2f0e7', null, 0, null, 'מבואת שירות מאווררת · 4.60 × 1.80 מ׳');
+R(G.rooms, 74.95, -1.82, 75.23, -0.38, '#f2f0e7');
+
+// מתחם החשמל – קירות 0.20 מ׳
+R(G.rooms, 75, 15, 85, 30, '#7e8793', null, 0, null, 'מתחם חשמל · 10×15 מ׳ חוץ · 150 מ״ר ברוטו');
+R(G.rooms, 75.2, 15.2, 80.6, 18.2, '#edf1f8', null, 0, null, 'עתודה למיתוג מ״ג · 5.40 × 3.00 מ׳ נטו · לפי תצורת החיבור');
+R(G.rooms, 80.8, 15.2, 84.8, 18.2, '#fff0ce', null, 0, null, 'חדר שנאי סגור · 4.00 × 3.00 מ׳ נטו');
+R(G.rooms, 75.2, 18.4, 84.8, 21.4, '#e8f3f5', null, 0, null, 'לוחות מתח נמוך ואל פסק · 9.60 × 3.00 מ׳ נטו');
+R(G.rooms, 75.2, 21.6, 84.8, 29.8, '#f6f0e5', null, 0, null, 'חדר שני גנרטורים · 9.60 × 8.20 מ׳ נטו');
+
+/* ═════════ ריהוט (F) וציוד (E) ═════════ */
+const F = G.furniture, E = G.equipment;
+// גן: עצים, שולחנות קוקטייל, חופה, DJ, בר
+for (const [x, y] of [[1.4, 28], [1.6, 22], [1.5, 16.6], [1.5, 9.3], [17.8, 28], [18.1, 24], [18.1, 14.5], [17.7, 2.1], [14, 1.5]]) {
+  C(F, x, y, 0.85, '#cde8d5', '#a4c5af', 0.7);
+  C(F, x, y, 0.55, null, '#b2d4bd', 0.5);
+}
+for (const [x, y] of [[4, 20], [9.4, 20], [14.3, 20], [4.2, 12.8], [10.5, 11.5], [15.4, 10.7]]) {
+  for (const [dx, dy] of [[0.96, 0], [-0.96, 0], [0, 0.96], [0, -0.96]]) C(F, x + dx, y + dy, 0.16, '#d8e8dd', '#b5cdbd', 0.45);
+  C(F, x, y, 0.65, '#fff', '#b5cdbd', 0.7);
+}
+R(F, 6.4, 22.5, 11.4, 26.5, '#f9fcfa', '#b7d4c0', 0.8, '3 3', 'חופה מוצעת');
+T(F, 8.9, 24.54, 'חופה מוצעת', 10, '#436951');
+R(E, 1.8, 6.7, 6.3, 8.1, '#d7eadf', '#94b89f', 0.8, null, 'DJ / PA');
+T(E, 4.05, 7.46, 'DJ / PA', 9, '#3b5e49');
+R(F, 2, 3, 10, 5, '#c8dfd1', '#6d9279', 1.0, null, 'בר הגן · 8.00 × 2.00 מ׳');
+T(F, 6, 4.11, 'BAR-G  8.00 × 2.00', 9, '#365843', { bold: true });
+
+// אולם: שולחנות עגולים עם 6 כיסאות
+const hallTables = [];
+for (const y of [3.4, 8.2, 19.5, 24.5]) for (const x of [25.5, 31, 36.5]) hallTables.push([x, y]);
+hallTables.push([43.5, 3.4], [43.5, 24.5], [49, 24.5], [54.5, 24.5]);
+for (const [x, y] of hallTables) {
+  for (const [dx, dy] of [[0.625, -1.08], [-0.625, -1.08], [0.625, 1.08], [-0.625, 1.08], [1.25, 0], [-1.25, 0]]) C(F, x + dx, y + dy, 0.18, '#e1eaf4', '#c2d0e0', 0.45);
+  C(F, x, y, 0.92, '#fff', '#c2d0e0', 0.7);
+}
+R(F, 41, 9.5, 55, 19.5, '#dfeaf8', '#adc3df', 0.8, '4 3', 'רחבת ריקודים מוצעת · 14.00 × 10.00 מ׳');
+T(F, 48, 14.25, 'רחבת ריקודים מוצעת', 12, '#54708f');
+T(F, 48, 15.37, '14.00 × 10.00 | P', 8.5, '#54708f');
+R(F, 55.4, 10, 60, 19, '#d1deef', '#94accb', 0.9, null, 'במה / DJ · 9.00 × 4.60 מ׳');
+T(F, 57.7, 13.92, 'במה / DJ', 11, '#456384');
+T(F, 57.7, 14.94, '9.00 × 4.60 P', 7.8, '#456384');
+for (const x of [23, 39.5, 51]) {
+  R(E, x, 0.2, x + 3, 0.55, '#5d8ab8', '#3a668f', 0.7, null, 'מסך LED 3×2 מ׳');
+  T(E, x + 1.5, 1.25, 'LED 3×2', 7.5, '#456384');
+}
+R(F, 47, 5, 55, 7, '#c4d6ee', '#7696bd', 1.0, null, 'בר האולם · 8.00 × 2.00 מ׳');
+T(F, 51, 6.11, 'BAR-H  8.00 × 2.00', 9, '#31547e');
+
+// שירותים: 5 תאים למעלה, 4 למטה ותא נגיש (A)
+for (const ox of [0, 10]) {
+  for (let i = 0; i < 5; i++) R(E, 40.35 + ox + 1.55 * i, -6.65, 40.35 + ox + 1.55 * (i + 1), -5.25, '#faf9fc', '#beb4d0', 0.55);
+  for (let i = 0; i < 4; i++) R(E, 40.35 + ox + 1.35 * i, -3.7, 40.35 + ox + 1.35 * (i + 1), -2.35, '#faf9fc', '#beb4d0', 0.55);
+  R(E, 47.45 + ox, -4.55, 49.65 + ox, -2.35, '#e2dcef', '#ac9abe', 0.7, null, 'תא נגיש');
+  T(E, 48.55 + ox, -3.35, 'A', 9.5, '#7b6996', { bold: true });
+}
+// משרדים וחדר חתן וכלה
+for (const [x0, x1] of [[3.6, 7], [8.6, 12]]) R(F, x0, -7.3, x1, -6.4, '#fff', '#b7b1a5', 0.7);
+for (const [x0, x1] of [[4.5, 6.1], [9.5, 11.1]]) R(F, x0, -5.65, x1, -4.9, '#fff', '#b7b1a5', 0.7);
+R(F, 20.4, -4.6, 22.1, -2.4, '#fff', '#b7b1a5', 0.7);
+
+// מטבח
+const EQ = ['#fff', '#b6a994', 0.75];
+R(E, 72.53, 2.96, 74.08, 4.37, ...EQ, null, 'C1 · תנור קומבי');   T(E, 73.31, 3.7, 'C1', 8.5, '#776b59');
+R(E, 72.53, 4.73, 74.08, 6.14, ...EQ, null, 'C2 · תנור קומבי');   T(E, 73.31, 5.46, 'C2', 8.5, '#776b59');
+R(E, 72.04, 17.14, 74.08, 18.84, ...EQ, null, 'F1 · תחנת טיגון דו מכלית 371080');
+Ln(E, [[73.06, 17.28], [73.06, 18.06]], '#b6a994', 0.6);
+T(E, 73.06, 18.39, 'F1', 8, '#776b59');
+T(E, 73.06, 19.59, '371080', 7.5, '#14778a');
+R(E, 60.85, 16.65, 62.26, 18.06, ...EQ, null, 'H1 · ארון חימום'); T(E, 61.55, 17.4, 'H1', 8, '#776b59');
+R(E, 60.85, 18.41, 62.26, 19.82, ...EQ, null, 'H2 · ארון חימום'); T(E, 61.55, 19.16, 'H2', 8, '#776b59');
+for (const x of [65, 69]) { R(E, x, 17, x + 2, 22, ...EQ, null, 'משטח הכנה'); T(E, x + 1, 19.43, 'PREP', 8, '#776b59'); }
+// חדר שטיפה
+R(E, 75.49, 0.99, 76.62, 4.51, ...EQ); R(E, 78.38, 0.99, 79.51, 4.51, ...EQ);
+R(E, 75.56, 11.19, 76.76, 14.08, ...EQ, null, 'DW · מדיח'); T(E, 76.16, 12.71, 'DW', 8, '#776b59');
+R(E, 78.31, 11.19, 79.51, 14.08, ...EQ, null, 'GW · מדיח'); T(E, 78.91, 12.71, 'GW', 8, '#776b59');
+// יחידות העובדים: אסלה, מקלחת, כיור, ספסל החלפה
+for (const dx of [0, 2.4]) {
+  R(E, 75.42 + dx, -6.6, 76.07 + dx, -6.34, '#fff', '#14778a', 0.7);
+  el('ellipse', { cx: 75.745 + dx, cy: -6.025, rx: 0.295, ry: 0.375, fill: '#fff', stroke: '#14778a', 'stroke-width': 0.7 }, E);
+  R(E, 76.32 + dx, -6.65, 77.24 + dx, -5.4, '#fff', '#14778a', 0.7, null, 'מקלחת');
+  Ln(E, [[76.32 + dx, -6.65], [77.24 + dx, -5.4]], '#a6c7cf', 0.6);
+  Ln(E, [[77.24 + dx, -6.65], [76.32 + dx, -5.4]], '#a6c7cf', 0.6);
+  R(E, 75.32 + dx, -4.63, 76.04 + dx, -4.17, '#fff', '#14778a', 0.6, null, 'כיור');
+  el('ellipse', { cx: 75.68 + dx, cy: -4.4, rx: 0.26, ry: 0.13, fill: 'none', stroke: '#14778a', 'stroke-width': 0.6 }, E);
+  R(F, 76.84 + dx, -3.82, 77.24 + dx, -2.7, '#f6f4eb', '#b5a889', 0.7, null, 'ספסל החלפה');
+  T(E, 75.75 + dx, -5.38, 'WC', 5.4, '#14778a', { bold: true });
+  T(E, 76.78 + dx, -5.16, 'מקלחת', 4.9, '#14778a');
+}
+// ציוד מיזוג על גג המטבח
+T(E, 32.29, -27.64, 'H01 + משאבות', 10.5, '#14778a', { bold: true });
+T(E, 32.28, -26.34, 'צ׳ילר במעטפת מוגנת', 9.2, '#273b55');
+T(E, 32.28, -25.04, '30XW-PZE651 + 150B', 7.5, '#273b55');
+T(E, 39.29, -27.72, 'CT01', 11, '#14778a', { bold: true });
+T(E, 39.28, -26.41, 'מגדל באוויר פתוח', 9.2, '#273b55');
+T(E, 39.28, -25.11, 'EVAPCO AT18-3J9', 8, '#273b55');
+
+/* ═════════ דלתות ויציאות ═════════ */
+double([20, 5.5], [20, 8.5], -1, 0);          // אולם ↔ גן
+double([20, 17.5], [20, 20.5], -1, 0);
+double([8, 30], [13, 30], 0, -1);             // כניסה ראשית מוצעת לגן
+for (const x of [26, 39, 52]) { double([x, 30], [x + 2, 30], 0, 1); exitArrow(x + 1, 30, 1); }
+double([29, 0], [31, 0], 0, -1); exitArrow(30, 0, -1);
+double([37, 0], [38.8, 0], 0, -1, 'teal');    // אולם ↔ פרוזדור האורחים
+double([57, 0], [58.8, 0], 0, -1, 'teal');
+double([60, 7], [60, 8.8], 1, 0, 'teal');     // D-K1
+double([60, 20.2], [60, 22], 1, 0, 'teal');   // D-K2
+single([21, 0], [22, 0], 0, -1);              // חתן וכלה
+single([23, -3.2], [23, -4], -1, 0);          // רחצה
+single([5, -2], [6, -2], 0, -1);              // משרד 1
+single([10, -2], [11, -2], 0, -1);            // משרד 2
+single([46, -2], [47.2, -2], 0, -1);          // שירותי גברים
+single([56, -2], [57.2, -2], 0, -1);          // שירותי נשים
+single([63.12, -2], [64.31, -2], 0, -1, 'slate');  // מחסן יבשים
+single([70.62, -2], [71.81, -2], 0, -1, 'slate');  // מחסן משקאות
+double([69, 0], [71, 0], 0, -1, 'slate');     // מטבח ↔ פרוזדור שירות
+for (const x of [60.8, 65.8, 70.8]) single([x, 27], [x + 0.85, 27], 0, -1, 'slate'); // חדרי קור
+single([75, 6.9], [75, 5.4], 1, 0, 'slate');  // מטבח ↔ חדר שטיפה
+single([80, 10.4], [80, 9.2], 1, 0, 'slate'); // חדר שטיפה ↔ חוץ
+single([75.48, -2.1], [76.38, -2.1], 0, -1, 'teal'); // יחידה 1
+single([77.88, -2.1], [78.78, -2.1], 0, -1, 'teal'); // יחידה 2
+single([80, -0.5], [80, -1.7], 1, 0, 'orange');      // מבואת העובדים ↔ חוץ
+double([81.8, 15], [83.8, 15], 0, -1, 'orange');      // חדר שנאי ↔ חוץ
+single([76, 18.3], [77, 18.3], 0, 1, 'slate');        // עתודת מ״ג ↔ חדר הלוחות
+single([75, 21.2], [75, 20], -1, 0, 'orange');        // מטבח ↔ חדר הלוחות
+single([85, 21.2], [85, 20], 1, 0, 'orange');         // חדר הלוחות ↔ חוץ
+double([85, 22.87], [85, 25.27], 1, 0, 'orange');     // חדר גנרטורים ↔ חוץ
+double([85, 26.13], [85, 28.53], 1, 0, 'orange');
+
+/* ═════════ חשמל: לוחות, ציוד במתחם, תוואי הזנה ═════════ */
+const P = G.power;
+// תוואי הזנה מושגי: מ-MSB אל DB-HALL
+Ln(P, [[78.9, 19.33], [78.9, 19.42], [86.48, 19.42], [86.48, 0], [75.99, 0], [75.99, -1.77], [56.3, -1.77], [56.3, 1.42]], '#00a2ae', 1.5, '6 4');
+// ציוד במתחם החשמל
+R(P, 81.88, 16.18, 83.72, 17.21, '#e4bf79', '#a66816', 0.9, null, 'שנאי 630 kVA');
+T(P, 82.8, 16.67, 'TR 630 kVA', 5.7, '#273b55', { bold: true });
+R(P, 77.35, 18.55, 80.45, 19.33, '#d6e4f5', '#1b5596', 0.8, '3 2', 'לוח ראשי MSB + לוח חירום DB-LIFE');
+T(P, 78.9, 18.93, 'MSB + DB-LIFE', 5.7, '#1b5596', { bold: true });
+R(P, 81.15, 18.55, 81.67, 19.4, '#c4e2e5', '#14778a', 0.8, null, 'אל פסק (UPS)');
+T(P, 81.41, 18.94, 'UPS', 4.56, '#14778a', { bold: true });
+R(P, 82.15, 18.55, 84.5, 19.45, '#f2f7f8', '#14778a', 0.8, '3 2', 'מצברים / מעקף');
+T(P, 83.32, 19.01, 'מצברים / מעקף', 5.13, '#14778a');
+for (const [y, n] of [[23.29, 1], [26.54, 2]]) {
+  R(P, 77.45, y, 82.56, y + 1.565, '#dfc99e', '#a66816', 1.0, null, `גנרטור ${n} · C440D5 · 400 kVA PRP`);
+  T(P, 80, y + 0.52, `GEN ${n} | C440D5`, 6.27, '#273b55', { bold: true });
+  T(P, 80, y + 1.0, '400 kVA PRP', 5.7, '#273b55');
+}
+// לוחות משנה (מלבן כחול = לוח במיקום עקרוני)
+const PANELS = [
+  ['DB-GARDEN', [18.55, 1.22, 19.25, 1.58], [15.8, 0.65], [[18.9, 1.4], [15.8, 0.92]], '#174f91', 'לוח הגן'],
+  ['DB-HALL', [55.95, 1.42, 56.65, 1.78], [55.4, 0.49], null, '#174f91', 'לוח האולם'],
+  ['DB-WC', [36.05, -1.48, 36.75, -1.12], [34.2, -3.35], [[36.4, -1.3], [34.2, -3.08]], '#174f91', 'לוח השירותים'],
+  ['DB-OFFICE', [3, -3.18, 3.7, -2.82], [-0.3, -7.96], [[3.35, -3], [-0.3, -7.68]], '#174f91', 'לוח המשרדים'],
+  ['DB-STORES', [73.45, -8.28, 74.15, -7.92], [70.5, -8.36], null, '#174f91', 'לוח המחסנים'],
+  ['DB-KITCHEN', [60.64, 1.13, 61.41, 1.55], [65.25, 0.53], [[60.99, 1.34], [67.2, 0.92]], '#1b5596', 'לוח המטבח'],
+  ['DB-WASH', [78.73, 0.49, 79.51, 0.92], [82.84, -1.3], [[79.08, 0.7], [84.38, -0.92]], '#1b5596', 'לוח חדר השטיפה'],
+];
+for (const [name, [x0, y0, x1, y1], [lx, ly], lead, c, he] of PANELS) {
+  if (lead) Ln(P, lead, c, 0.6);
+  R(P, x0, y0, x1, y1, c, c, 0.7, null, `${name} · ${he} · מיקום עקרוני`);
+  T(P, lx, ly, name, name.length > 8 ? 8 : 7.5, c, { bold: true, halo: true });
+}
+// עמדות טעינה לרכב חשמלי
+R(P, 60.5, 37.8, 63.1, 42.6, '#e8f1ee', '#9abbae', 0.7, '3 3', 'EV-1 · עמדת טעינה');
+R(P, 63.6, 37.8, 66.2, 42.6, '#e8f1ee', '#9abbae', 0.7, '3 3', 'EV-2 · עמדת טעינה');
+T(P, 61.8, 40.02, 'EV-1', 8.5, '#3f7662', { bold: true });
+T(P, 64.9, 40.02, 'EV-2', 8.5, '#3f7662', { bold: true });
+Ln(P, [[66.2, 42.8], [73, 44.1]], '#9abbae', 0.6);
+T(P, 73.1, 44.5, 'עמדות טעינה - מיקום מוצע', 9.4, '#3f7662', { anchor: 'end' });
+T(P, 73.1, 45.53, 'הפריסה תתואם לתוכנית החניה', 8.2, '#6c897d', { anchor: 'end' });
+
+/* ═════════ מידות ═════════ */
+dimH(0, 20, 32.2, '20.00', { ext: [30.2, 32.65] });
+dimH(20, 60, 32.2, '40.00', { ext: [30.2, 32.65] });
+dimH(60, 75, 32.2, '15.00', { ext: [30.2, 32.65] });
+dimH(0, 75, 34.1, '75.00 - גן + אולם + מטבח', { ext: [30.2, 34.55] });
+for (const x of [60, 65, 70]) dimH(x, x + 5, 30.9, '5.00', { ext: [30.2, 31.35], pt: 8.8, ty: 30.55 });
+dimV(0, 30, -2.5, '30.00', { ext: [-0.2, -2.95] });
+dimH(3, 13, -11, '10.00', { ext: [-9.7, -11.45] });
+dimV(-9.5, -2, 1.4, '7.50', { ext: [2.8, 0.95] });
+dimH(20, 25, -6.5, '5.00', { ext: [-5.2, -6.95] });
+dimH(40, 50, -8.7, '10.00', { ext: [-7.2, -9.15] });
+dimH(50, 60, -8.7, '10.00', { ext: [-7.2, -9.15] });
+dimV(-7, -2, 38.4, '5.00', { ext: [39.8, 37.95], pt: 9 });
+dimH(8, 70.5, 48, '62.50', { ext: [46.2, 48.45] });
+dimV(36, 46, 6.2, '10.00', { ext: [7.8, 5.75] });
+dimH(85, 91, 47.72, '6.00', { ext: [47.3, 48.15], inside: true, color: '#6c8099' });
+dimH(75, 85, 31.48, '10.00', { ext: [31.06, 31.9], inside: true, color: '#a66816' });
+dimV(15, 30, 87.82, '15.00', { ext: [87.4, 88.25], inside: true, color: '#a66816', tx: 87.26 });
+dimH(27.02, 57.02, -17.43, '30.00', { ext: [-17.85, -17], inside: true, color: '#6c8099', ty: -17.92 });
+dimV(-33.77, -18.77, 25.68, '15.00', { ext: [25.26, 26.11], inside: true, color: '#6c8099', tx: 25.12 });
+
+/* ═════════ כיתוב ═════════ */
+const Lb = G.labels;
+// גן
+T(Lb, 11.2, 15.54, 'גן וקבלת פנים', 17, '#2f6345', { bold: true });
+T(Lb, 11.21, 16.98, `600 מ״ר | U${RLM} | 20.00 × 30.00`, 10.5, '#47745a');
+T(Lb, 10.5, 27.12, 'כניסה ראשית מוצעת', 8.6, '#47745a');
+// אולם
+T(Lb, 30.5, 11.04, 'אולם ראשי', 22, '#174f91', { bold: true });
+T(Lb, 30.5, 12.56, '1,200 מ״ר | 30.00 × 40.00', 11.4, '#43658b');
+T(Lb, 30.5, 13.69, 'גובה 6.00 מ׳ | U', 10, '#43658b');
+T(Lb, 30.5, 14.89, 'יעד: 1,000 אורחים ו־70 עובדים', 10, '#5f7792');
+T(Lb, 30.5, 15.98, 'התפוסה טרם אומתה', 10.2, '#a96517', { bold: true });
+T(Lb, 30.5, 17.11, 'נדרש תכנון ישיבה, מילוט ונגישות', 9.3, '#5f7792');
+T(Lb, 58.69, 6.36, 'D-K1', 7.8, '#14778a', { bold: true });
+T(Lb, 58.69, 19.62, 'D-K2', 7.8, '#14778a', { bold: true });
+// פרוזדורים, שירותים ומחסנים
+T(Lb, 47.62, -0.72, 'פרוזדור אורחים - רוחב 2.00 מ׳', 9, '#78658d');
+T(Lb, 65.83, -1.13, 'פרוזדור שירות - לצוות', 8, '#14778a', { bold: true });
+for (const [x, s] of [[45, 'שירותי גברים'], [55, 'שירותי נשים']]) {
+  T(Lb, x, -4.57, s, 10.5, '#665382', { bold: true });
+  T(Lb, x, -3.85, '50 מ״ר | 10 תאים | U', 7.5, '#7b6996');
+}
+for (const [x, s] of [[63.75, 'אחסון יבשים'], [71.25, 'אחסון משקאות']]) {
+  T(Lb, x, -5.89, s, 11, '#675383', { bold: true });
+  T(Lb, x, -4.71, '7.50 × 5.00 m', 8.5, '#675383');
+  T(Lb, x, -3.73, '37.5 מ״ר', 9, '#675383');
+}
+T(Lb, 67.5, -7.69, 'מחסן 1 - מחיצה באמצע | h=3.00 m', 9.2, '#675383', { bold: true });
+// משרדים וחדר חתן וכלה
+T(Lb, 5.5, -8.3, 'משרד 1', 9.5, '#665382', { bold: true });
+T(Lb, 10.5, -8.3, 'משרד 2', 9.5, '#665382', { bold: true });
+T(Lb, 5.5, -4.28, '37.5 מ״ר', 8.3, '#7b6996');
+T(Lb, 10.5, -4.28, '37.5 מ״ר', 8.3, '#7b6996');
+T(Lb, 8, -1.08, 'סה״כ משרדים 75 מ״ר | h = 3.00 | U', 8.5, '#7b6996');
+T(Lb, 24, -4.36, 'רחצה', 7.5, '#665382');
+T(Lb, 24, -3.59, '2 × 2', 6.8, '#665382');
+T(Lb, 22.5, -2.03, 'חתן וכלה', 10, '#665382', { bold: true });
+T(Lb, 22.75, -1.3, '25 מ״ר | U', 8, '#7b6996');
+Ln(Lb, [[22.5, -5.2], [24.5, -11.8]], '#738397', 0.6);
+T(Lb, 25, -11.98, 'גובה מוצע 3.00 מ׳; רחצה כלולה בשטח', 8.7, '#738397', { anchor: 'end' });
+// מטבח, חדרי קור, חדר שטיפה
+T(Lb, 67.5, 10.52, 'מטבח', 20, '#896229', { bold: true });
+T(Lb, 67.5, 12.33, '30.00 × 15.00 m', 11, '#896229');
+T(Lb, 67.5, 13.74, '450 מ״ר כולל חדרי הקירור', 10.6, '#896229');
+T(Lb, 67.5, 15.1, 'גובה 4.00 מ׳', 10, '#896229');
+T(Lb, 67.5, 22.4, '2 תנורי קומבי / תחנת טיגון דו מכלית אחת', 8.4, '#14778a');
+T(Lb, 67.5, 24.13, 'שטח מטבח ללא חדרי קור: 405 מ״ר', 10, '#896229', { bold: true });
+for (const [x, id, t] of [[62.5, 'C01', '+4°C'], [67.5, 'C02', '0°C'], [72.5, 'C03', '-20°C']]) {
+  T(Lb, x, 27.65, `${id}  ${t}`, 9.3, '#14778a', { bold: true });
+  T(Lb, x, 28.59, '5.00 × 3.00 m', 8.2, '#14778a');
+  T(Lb, x, 29.47, 'h=2.50 | V=37.5 m³', 6.6, '#14778a');
+}
+T(Lb, 77.36, 7.54, 'חדר שטיפה', 12, '#675383', { bold: true, rot: -90 });
+T(Lb, 79.12, 7.55, '15.00 × 5.00 m', 8.8, '#675383', { rot: -90 });
+T(Lb, 77.5, 10.47, '75 מ״ר', 8.5, '#675383');
+// מתחם העובדים
+T(Lb, 77.5, -8.28, 'חדר עובדים', 10.5, '#14778a', { bold: true });
+T(Lb, 77.5, -7.37, '5×7 מ׳ חוץ | 35 מ״ר ברוטו', 7.5, '#14778a');
+// בין הכיור לדלת ומשמאל לספסל ההחלפה (75.2–76.84), כדי שהכיתוב לא יעלה על הקיר והספסל
+for (const x of [76.02, 78.42]) {
+  T(Lb, x, -3.93, `יחידה ${x < 77 ? 1 : 2}`, 5.6, '#14778a', { bold: true });
+  T(Lb, x, -3.57, 'החלפה פרטית', 3.8, '#14778a');
+  T(Lb, x, -3.28, '2.20 × 4.60 m', 3.5, '#6c8099');
+}
+T(Lb, 77.5, -1.27, 'מבואת שירות מאווררת', 5.9, '#a66816', { bold: true });
+T(Lb, 77.5, -0.78, '4.60 × 1.80 m', 4.9, '#a66816');
+// מתחם החשמל
+T(Lb, 82.8, 15.57, 'חדר שנאי סגור', 6.84, '#a66816', { bold: true });
+T(Lb, 82.8, 17.64, '4.00 × 3.00 m', 5.7, '#a66816');
+T(Lb, 77.9, 15.9, 'עתודה למיתוג מ״ג', 6.84, '#1b5596', { bold: true });
+T(Lb, 77.9, 16.58, '5.40 × 3.00 m', 5.7, '#1b5596');
+T(Lb, 77.9, 17.24, 'לפי תצורת החיבור', 5.13, '#6c8099');
+T(Lb, 80, 19.81, 'לוחות ואל פסק | 9.60 × 3.00 m', 6.27, '#14778a', { bold: true });
+Ln(Lb, [[75.4, 20.17], [84.6, 20.17]], '#8cb9c1', 0.7, '4 3');
+T(Lb, 80, 20.88, 'מעבר כניסה ויציאה פנוי', 5.13, '#14778a');
+T(Lb, 80, 21.99, 'חדר גנרטורים | 9.60 × 8.20 m', 6.84, '#a66816', { bold: true });
+T(Lb, 80, 29.31, 'מעברים פנויים סביב שתי היחידות', 5.13, '#a66816');
+T(Lb, 80, 32.84, 'מתחם חשמל', 9, '#a66816', { bold: true });
+T(Lb, 80, 33.98, '15×10 מ׳ | 150 מ״ר ברוטו', 8.5, '#a66816');
+// אתר
+T(Lb, 87.81, -12.61, 'דרך גישה למתחם החשמל', 9.5, '#6c8099', { rot: -90 });
+T(Lb, 6.2, 34.56, 'גישה להולכי רגל', 8.5, '#738397');
+T(Lb, 35, 39.83, 'תחום חניה חיצונית', 18, '#52677e', { bold: true });
+T(Lb, 35, 41.37, `625 מ״ר | U${RLM} | 10.00 × 62.50`, 11, '#657b92');
+T(Lb, 35, 42.79, 'מספר מקומות ונתיבי תנועה ייקבעו בתכנון חניה נפרד', 10, '#657b92');
+T(Lb, 21.24, -40.63, 'מיקום סכמטי במגרש - כיוון צפון וגבולות מגרש טרם נקבעו', 11, '#738397', { anchor: 'start' });
+// גג המטבח
+T(Lb, 58.07, -38.38, 'גג המטבח - ציוד מיזוג האולם', 18, '#1b5596', { bold: true, anchor: 'start' });
+T(Lb, 58.07, -36.54, 'אותו גג שמעל המטבח בתוכנית הקרקע. קנה מידה 1:200; מיקום הציוד עקרוני.', 11, '#6c8099', { anchor: 'start' });
+T(Lb, 56.03, -32.34, 'גג המטבח', 16, '#1b5596', { bold: true, anchor: 'start' });
+T(Lb, 56.04, -30.9, '30.00 × 15.00 m', 11, '#6c8099', { anchor: 'end' });
+T(Lb, 56.18, -20, 'תחום ציוד 14×6 מ׳; מעטפת, מרווחי שירות ותמיכות לתכנון מפורט.', 8.6, '#14778a', { anchor: 'start' });
+T(Lb, 23.92, -32.47, 'על גג המטבח: צ׳ילר, מגדל קירור ומשאבות מים.', 12, '#6c8099', { anchor: 'start' });
+T(Lb, 23.92, -29.93, 'יש לתאם נשיאת הגג, תמיכות, רעש, ניקוז, גישה לתחזוקה', 12, '#6c8099', { anchor: 'start' });
+T(Lb, 23.92, -28.66, 'ומרווחי אוויר.', 12, '#6c8099', { anchor: 'start' });
+T(Lb, 23.92, -26.12, 'הצ׳ילר בתוך מעטפת מוגנת. מגדל הקירור באוויר הפתוח.', 12, '#6c8099', { anchor: 'start' });
+// קנה מידה גרפי
+T(Lb, 0, 49.75, 'קנה מידה גרפי', 9, '#174f91', { bold: true, anchor: 'end' });
+for (let i = 0; i < 4; i++) R(Lb, 5 * i, 50.45, 5 * i + 5, 51.02, i % 2 ? '#fff' : '#174f91', '#174f91', 0.9);
+for (let i = 0; i <= 4; i++) T(Lb, 5 * i, 51.6, String(5 * i), 9, '#738397');
+T(Lb, 21.5, 50.74, 'מ׳', 9, '#738397');
+
+/* ═════════ הגדלה והזזה ═════════ */
+const BOUNDS = { x0: -4, y0: -41.6, x1: 92.3, y1: 52.2 };
+const scaleNote = document.getElementById('scale-note');
+let k = 1, tx = 0, ty = 0, kFit = 1, userMoved = false;
+
+// עובי הקווים נשמר בפיקסלים, ובהגדלה הוא גדל לאט (שורש של ההגדלה), כדי שהקירות לא ייראו דקים מקרוב
+const STROKED = [...cam.querySelectorAll('[stroke-width]')].map(e => [e, +e.getAttribute('stroke-width'), e.getAttribute('stroke-dasharray')]);
+let swNow = 1;
+function restroke() {
+  const s = Math.max(1, Math.round(Math.sqrt(k / kFit) * 4) / 4);
+  if (s === swNow) return;
+  swNow = s;
+  for (const [e, w, dash] of STROKED) {
+    e.setAttribute('stroke-width', +(w * s).toFixed(2));
+    if (dash) e.setAttribute('stroke-dasharray', dash.split(' ').map(d => +(d * s).toFixed(2)).join(' '));
+  }
+}
+
+function apply() {
+  cam.setAttribute('transform', `translate(${tx.toFixed(2)} ${ty.toFixed(2)}) scale(${k.toFixed(5)})`);
+  scaleNote.textContent = `הגדלה ×${(k / kFit).toFixed(1)}`;
+  restroke();
+}
+function fit() {
+  const r = svg.getBoundingClientRect();
+  const pad = 10, w = BOUNDS.x1 - BOUNDS.x0, h = BOUNDS.y1 - BOUNDS.y0;
+  kFit = k = Math.min((r.width - 2 * pad) / w, (r.height - 2 * pad) / h);
+  tx = (r.width - k * w) / 2 - k * BOUNDS.x0;
+  ty = (r.height - k * h) / 2 - k * BOUNDS.y0;
+  userMoved = false;
+  apply();
+}
+function zoomAt(px, py, f) {
+  const k2 = Math.min(Math.max(k * f, kFit * 0.7), kFit * 25);
+  const g = k2 / k;
+  tx = px - (px - tx) * g;
+  ty = py - (py - ty) * g;
+  k = k2;
+  userMoved = true;
+  apply();
+}
+function local(e) { const r = svg.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }
+
+svg.addEventListener('wheel', e => {
+  e.preventDefault();
+  const [x, y] = local(e);
+  zoomAt(x, y, Math.exp(-e.deltaY * (e.deltaMode === 1 ? 0.05 : 0.0018)));
+}, { passive: false });
+
+const pointers = new Map();
+let pinch = null;
+svg.addEventListener('pointerdown', e => {
+  svg.setPointerCapture(e.pointerId);
+  pointers.set(e.pointerId, local(e));
+  svg.classList.add('dragging');
+  if (pointers.size === 2) {
+    const [a, b] = [...pointers.values()];
+    pinch = { d: Math.hypot(a[0] - b[0], a[1] - b[1]), m: [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2] };
+  }
+});
+svg.addEventListener('pointermove', e => {
+  if (!pointers.has(e.pointerId)) return;
+  const prev = pointers.get(e.pointerId), cur = local(e);
+  pointers.set(e.pointerId, cur);
+  if (pointers.size === 1) {
+    tx += cur[0] - prev[0]; ty += cur[1] - prev[1];
+    userMoved = true;
+    apply();
+  } else if (pointers.size === 2 && pinch) {
+    const [a, b] = [...pointers.values()];
+    const d = Math.hypot(a[0] - b[0], a[1] - b[1]);
+    const m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+    tx += m[0] - pinch.m[0]; ty += m[1] - pinch.m[1];
+    zoomAt(m[0], m[1], d / pinch.d);
+    pinch = { d, m };
+  }
+});
+function release(e) {
+  pointers.delete(e.pointerId);
+  if (pointers.size < 2) pinch = null;
+  if (!pointers.size) svg.classList.remove('dragging');
+}
+svg.addEventListener('pointerup', release);
+svg.addEventListener('pointercancel', release);
+svg.addEventListener('dblclick', e => { const [x, y] = local(e); zoomAt(x, y, 2); });
+
+function zoomCenter(f) { const r = svg.getBoundingClientRect(); zoomAt(r.width / 2, r.height / 2, f); }
+document.getElementById('zoom-in').addEventListener('click', () => zoomCenter(1.6));
+document.getElementById('zoom-out').addEventListener('click', () => zoomCenter(1 / 1.6));
+document.getElementById('zoom-fit').addEventListener('click', fit);
+
+for (const box of document.querySelectorAll('.layers input')) {
+  box.addEventListener('change', () => {
+    svg.classList.toggle('hide-' + box.dataset.layer, !box.checked);
+    if (box.checked && box.dataset.layer === 'dims') sizeBoxes();
+  });
+}
+
+new ResizeObserver(() => { if (!userMoved) fit(); }).observe(svg);
+window.addEventListener('beforeprint', fit);
+fit();
+sizeBoxes();
+document.fonts.ready.then(sizeBoxes);   // אחרי טעינת הגופן רוחב הכיתוב משתנה
+</script>
+</body>
+</html>
