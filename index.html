@@ -1,314 +1,38 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>פרויקט גמר הנדסאי חשמל – אולם אירועים באשדוד</title>
-<meta name="description" content="פרויקט גמר בהנדסאות חשמל: אולם אירועים באשדוד. שרטוטים, חישובים, דפי הספר ונתוני עזרה במקום אחד.">
-<meta name="theme-color" content="#174f91">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-:root {
-  color-scheme: light;
-  --font: "IBM Plex Sans Hebrew", "Noto Sans Hebrew", "Arial Hebrew", Arial, sans-serif;
-  --ink: #13203a;
-  --muted: #5d6f86;
-  --line: #d6dde6;
-  --bg: #eef2f6;
-  --blue: #174f91;
-}
-* { box-sizing: border-box; }
-html, body { margin: 0; }
-body { font-family: var(--font); color: var(--ink); background: var(--bg); line-height: 1.55; }
-a { color: var(--blue); }
-a:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; border-radius: 4px; }
-
-.top { background: #fff; border-bottom: 1px solid var(--line); }
-.wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
-.top .wrap { padding-top: 22px; padding-bottom: 20px; }
-.kicker { margin: 0; font-size: 14px; color: var(--muted); font-weight: 500; }
-h1 { margin: 2px 0 0; font-size: 32px; line-height: 1.2; color: var(--blue); }
-.sub { margin: 6px 0 0; font-size: 16px; color: #263b55; }
-
-main.wrap { padding-top: 22px; padding-bottom: 8px; }
-h2 { margin: 6px 0 12px; font-size: 20px; color: var(--blue); }
-section + section { margin-top: 30px; }
-
-/* ── שרטוט באתר ── */
-.sheet-card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, 46%); gap: 22px; align-items: center;
-  background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 20px; text-decoration: none; color: inherit;
-  transition: border-color .15s, box-shadow .15s; }
-.sheet-card:hover { border-color: #9fb3cc; box-shadow: 0 4px 18px rgba(23, 79, 145, .08); }
-.sheet-card h3 { margin: 8px 0 4px; font-size: 22px; color: var(--blue); }
-.sheet-card p { margin: 6px 0; color: #263b55; }
-.sheet-card .meta { color: var(--muted); font-size: 14px; }
-.badge { display: inline-block; font-size: 13px; font-weight: 700; color: #fff; background: var(--blue); border-radius: 999px; padding: 2px 11px; }
-.go { display: inline-block; margin-top: 10px; font-weight: 600; color: var(--blue); }
-.mini { display: block; width: 100%; height: auto; background: #f8fafc; border: 1px solid #e6ebf1; border-radius: 8px; }
-.mini * { vector-effect: non-scaling-stroke; }  /* לא עובר בירושה, לכן על כל רכיב */
-
-/* ── תיקיות ── */
-.folders { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
-.folder { background: #fff; border: 1px solid var(--line); border-top: 4px solid var(--accent, var(--blue)); border-radius: 10px; padding: 14px 16px 12px; display: flex; flex-direction: column; }
-.folder h3 { margin: 0; font-size: 17px; display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
-.folder .count { font-size: 13px; font-weight: 500; color: var(--muted); }
-.folder > p { margin: 4px 0 8px; font-size: 14px; color: var(--muted); }
-.files { list-style: none; margin: 0 0 10px; padding: 0; border-top: 1px solid #edf1f5; }
-.files li { display: flex; align-items: center; gap: 8px; padding: 6px 0; border-bottom: 1px solid #edf1f5; font-size: 14.5px; }
-.files li.note { color: var(--muted); font-size: 13.5px; }
-.files a { flex: 1; min-width: 0; text-decoration: none; overflow-wrap: anywhere; }
-.files a:hover { text-decoration: underline; }
-.ftype { flex: none; font-size: 11.5px; font-weight: 600; color: #fff; background: #6c8099; border-radius: 5px; padding: 1px 7px; }
-.ftype.pdf { background: #b23b3b; } .ftype.word { background: #2b5797; } .ftype.excel { background: #1f7a4a; }
-.ftype.page { background: var(--blue); } .ftype.img { background: #8a5a9e; } .ftype.cad { background: #a66816; }
-.fsize { flex: none; font-size: 12.5px; color: var(--muted); direction: ltr; }
-.actions { margin: auto 0 0; display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 14px; }
-.actions a { text-decoration: none; font-weight: 500; }
-.actions a:hover { text-decoration: underline; }
-
-.foot { padding-top: 26px; padding-bottom: 30px; font-size: 14px; color: var(--muted); }
-.foot p { margin: 4px 0; }
-
-@media (max-width: 760px) {
-  h1 { font-size: 26px; }
-  .sheet-card { grid-template-columns: minmax(0, 1fr); padding: 16px; }
-  .sheet-card .mini { order: -1; }
-  .folders { grid-template-columns: minmax(0, 1fr); }
-}
-</style>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#12294a">
+<meta name="description" content="פרויקט גמר בהנדסאי חשמל: אולם אירועים באשדוד. שיעורים על הפרויקט, שאלות הבנה והכנה להגנה.">
+<title>הפרויקט שלנו</title>
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/rubik-hebrew-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/project.css">
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/app.js"></script>
 </head>
 <body>
-
-<header class="top">
-  <div class="wrap">
-    <p class="kicker">פרויקט גמר · הנדסאי חשמל</p>
-    <h1>אולם אירועים באשדוד</h1>
-    <p class="sub">כל חומרי הפרויקט במקום אחד: שרטוטים, חישובים, דפי הספר ונתוני עזרה.</p>
-  </div>
-</header>
-
-<main class="wrap">
-  <section aria-labelledby="h-site">
-    <h2 id="h-site">שרטוטים באתר</h2>
-    <a class="sheet-card" href="שרטוטים/A-01-תוכנית-העמדה.html">
-      <div>
-        <span class="badge">A-01</span>
-        <h3>תוכנית העמדה</h3>
-        <p>גן, אולם, מטבח, מתחם החשמל, חניה וגג המטבח: חללים, מידות, ריהוט, ציוד ומיקום עקרוני של לוחות החשמל.</p>
-        <p>אפשר להגדיל ולהזיז, לבחור אילו שכבות מוצגות, ולראות את הנתונים של כל חלל.</p>
-        <p class="meta">גרסה A.8 · 17.11.2026</p>
-        <span class="go">לפתיחת השרטוט ←</span>
-      </div>
-      <!-- תצוגה מוקטנת של התוכנית, במטרים כמו בשרטוט עצמו -->
-      <svg class="mini" viewBox="-1.5 -11 89.5 58.5" aria-hidden="true">
-        <g stroke="#263b55" stroke-width="1">
-          <rect x="0" y="33" width="80" height="2" fill="#eef0f3" stroke="none"/>
-          <rect x="8" y="36" width="62.5" height="10" fill="#f1f4f7"/>
-          <rect x="3" y="-9.5" width="10" height="7.5" fill="#eeeaf6"/>
-          <rect x="20" y="-5" width="5" height="5" fill="#eeeaf6"/>
-          <rect x="34.97" y="-2" width="40.03" height="2" fill="#f5f2f9"/>
-          <rect x="40" y="-7" width="20" height="5" fill="#eeeaf6"/>
-          <rect x="60" y="-7" width="15" height="5" fill="#efeaf7"/>
-          <rect x="75" y="-7" width="5" height="7" fill="#e9f3ef" stroke="#7e8793"/>
-          <rect x="0" y="0" width="20" height="30" fill="#eaf5ed"/>
-          <rect x="20" y="0" width="40" height="30" fill="#edf4fc"/>
-          <rect x="60" y="0" width="15" height="30" fill="#fff3de"/>
-          <rect x="75" y="0" width="5" height="15" fill="#efeaf7"/>
-          <rect x="75" y="15" width="10" height="15" fill="#f6f0e5" stroke="#7e8793"/>
-        </g>
-        <g stroke="none">
-          <rect x="41" y="9.5" width="14" height="10" fill="#dfeaf8"/>
-          <rect x="55.4" y="10" width="4.6" height="9" fill="#d1deef"/>
-          <rect x="60" y="27" width="15" height="3" fill="#dff1f3"/>
-          <rect x="81.88" y="16.18" width="1.84" height="1.03" fill="#e4bf79"/>
-          <rect x="77.45" y="23.29" width="5.11" height="1.57" fill="#dfc99e"/>
-          <rect x="77.45" y="26.54" width="5.11" height="1.57" fill="#dfc99e"/>
-        </g>
-        <g fill="#fff" stroke="#c2d0e0" stroke-width="1">
-          <circle cx="25.5" cy="3.4" r="0.92"/><circle cx="31" cy="3.4" r="0.92"/><circle cx="36.5" cy="3.4" r="0.92"/><circle cx="43.5" cy="3.4" r="0.92"/>
-          <circle cx="25.5" cy="8.2" r="0.92"/><circle cx="31" cy="8.2" r="0.92"/><circle cx="36.5" cy="8.2" r="0.92"/>
-          <circle cx="25.5" cy="19.5" r="0.92"/><circle cx="31" cy="19.5" r="0.92"/><circle cx="36.5" cy="19.5" r="0.92"/>
-          <circle cx="25.5" cy="24.5" r="0.92"/><circle cx="31" cy="24.5" r="0.92"/><circle cx="36.5" cy="24.5" r="0.92"/>
-          <circle cx="43.5" cy="24.5" r="0.92"/><circle cx="49" cy="24.5" r="0.92"/><circle cx="54.5" cy="24.5" r="0.92"/>
-        </g>
-        <g fill="#cde8d5">
-          <circle cx="1.5" cy="9.3" r="0.85"/><circle cx="1.5" cy="16.6" r="0.85"/><circle cx="1.6" cy="22" r="0.85"/><circle cx="1.4" cy="28" r="0.85"/>
-          <circle cx="14" cy="1.5" r="0.85"/><circle cx="17.7" cy="2.1" r="0.85"/><circle cx="18.1" cy="14.5" r="0.85"/><circle cx="18.1" cy="24" r="0.85"/><circle cx="17.8" cy="28" r="0.85"/>
-        </g>
-        <polyline points="78.9,19.42 86.48,19.42 86.48,0 75.99,0 75.99,-1.77 56.3,-1.77 56.3,1.42" fill="none" stroke="#00a2ae" stroke-width="1.2" stroke-dasharray="4 3"/>
-        <g fill="#174f91">
-          <rect x="18.55" y="1.22" width="0.9" height="0.5"/><rect x="55.95" y="1.42" width="0.9" height="0.5"/>
-          <rect x="36.05" y="-1.48" width="0.9" height="0.5"/><rect x="3" y="-3.18" width="0.9" height="0.5"/>
-          <rect x="73.45" y="-8.28" width="0.9" height="0.5"/><rect x="60.64" y="1.13" width="0.9" height="0.5"/>
-          <rect x="78.73" y="0.49" width="0.9" height="0.5"/><rect x="77.35" y="18.55" width="3.1" height="0.78"/>
-        </g>
-      </svg>
-    </a>
-  </section>
-
-  <section aria-labelledby="h-files">
-    <h2 id="h-files">קבצי הפרויקט</h2>
-    <div class="folders" id="folders">
-      <article class="folder" data-folder="נתוני-עזרה" style="--accent:#14778a">
-        <h3>נתוני עזרה <span class="count"></span></h3>
-        <p>חומר רקע: דפי נתונים של רכיבים, קטלוגים של יצרנים, תקנות ותקנים, מאמרים והנחיות המכללה.</p>
-        <ul class="files" hidden></ul>
-        <p class="actions"><a href="https://github.com/asafkiri/Yoman-app/upload/main/נתוני-עזרה">העלאת קבצים</a><a href="https://github.com/asafkiri/Yoman-app/tree/main/נתוני-עזרה">התיקייה ב-GitHub</a></p>
-      </article>
-      <article class="folder" data-folder="טיוטות" style="--accent:#a66816">
-        <h3>טיוטות <span class="count"></span></h3>
-        <p>קבצים שעוד עובדים עליהם: דפים, שרטוטים וחישובים.</p>
-        <ul class="files" hidden></ul>
-        <p class="actions"><a href="https://github.com/asafkiri/Yoman-app/upload/main/טיוטות">העלאת קבצים</a><a href="https://github.com/asafkiri/Yoman-app/tree/main/טיוטות">התיקייה ב-GitHub</a></p>
-      </article>
-      <article class="folder" data-folder="דפים-מוכנים" style="--accent:#2b7a62">
-        <h3>דפים מוכנים <span class="count"></span></h3>
-        <p>דפים גמורים של ספר הפרויקט, מוכנים להגשה. כששם הקובץ מתחיל במספר הפרק (01, 02…), הדפים מופיעים לפי הסדר.</p>
-        <ul class="files" hidden></ul>
-        <p class="actions"><a href="https://github.com/asafkiri/Yoman-app/upload/main/דפים-מוכנים">העלאת קבצים</a><a href="https://github.com/asafkiri/Yoman-app/tree/main/דפים-מוכנים">התיקייה ב-GitHub</a></p>
-      </article>
-      <article class="folder" data-folder="שרטוטים" style="--accent:#174f91">
-        <h3>שרטוטים <span class="count"></span></h3>
-        <p>תוכניות חשמל, סכמות חד-קוויות, תרשימי מלבנים ותוכניות חיווט.</p>
-        <ul class="files" hidden></ul>
-        <p class="actions"><a href="https://github.com/asafkiri/Yoman-app/upload/main/שרטוטים">העלאת קבצים</a><a href="https://github.com/asafkiri/Yoman-app/tree/main/שרטוטים">התיקייה ב-GitHub</a></p>
-      </article>
-      <article class="folder" data-folder="חישובים" style="--accent:#675383">
-        <h3>חישובים <span class="count"></span></h3>
-        <p>עומסים, חתכי כבלים, מפל מתח וזרמי קצר, כולל קובצי Excel.</p>
-        <ul class="files" hidden></ul>
-        <p class="actions"><a href="https://github.com/asafkiri/Yoman-app/upload/main/חישובים">העלאת קבצים</a><a href="https://github.com/asafkiri/Yoman-app/tree/main/חישובים">התיקייה ב-GitHub</a></p>
-      </article>
-      <article class="folder" data-folder="תמונות" style="--accent:#6c8099">
-        <h3>תמונות <span class="count"></span></h3>
-        <p>צילומים מהעבודה, של רכיבים ומהמסך, לשימוש בדפי הפרויקט.</p>
-        <ul class="files" hidden></ul>
-        <p class="actions"><a href="https://github.com/asafkiri/Yoman-app/upload/main/תמונות">העלאת קבצים</a><a href="https://github.com/asafkiri/Yoman-app/tree/main/תמונות">התיקייה ב-GitHub</a></p>
-      </article>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="hbtn back-btn" id="back-btn" href="#/" hidden><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg><span>חזרה</span></a>
+    <a class="brand" href="#/"><img class="brand-logo" src="assets/icon.svg" alt="" width="30" height="30"><span class="brand-text">הפרויקט שלנו</span></a>
+    <div class="search" role="search">
+      <svg class="ico search-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+      <input id="search-input" type="search" placeholder="חיפוש מושג או מילה" autocomplete="off" spellcheck="false"
+             aria-label="חיפוש מושג או מילה" aria-controls="search-panel" aria-expanded="false">
+      <div id="search-panel" class="search-panel" role="listbox" aria-label="תוצאות חיפוש" hidden></div>
     </div>
-  </section>
+    <a class="hbtn home-btn" id="home-btn" href="#/" aria-label="לדף הבית" title="לדף הבית" hidden><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 11 12 4l8.5 7"/><path d="M6 9.5V20h4.5v-5.5h3V20H18V9.5"/></svg><span class="hbtn-text">ראשי</span></a>
+  </div>
+  <div class="read-progress" aria-hidden="true" hidden><span></span></div>
+</header>
+<main id="app" class="container" tabindex="-1">
+  <p class="loading">טוען…</p>
 </main>
-
-<footer class="foot wrap">
-  <p>קובץ שמעלים לאחת התיקיות מופיע כאן אחרי דקה או שתיים.</p>
-  <p><a href="https://github.com/asafkiri/Yoman-app">כל קובצי הפרויקט ב-GitHub</a></p>
-</footer>
-
-<script>
-/* רשימות הקבצים נטענות מ-GitHub, כך שקובץ חדש בתיקייה מופיע כאן בלי לערוך את הדף. */
-const REPO = 'asafkiri/Yoman-app', BRANCH = 'main';
-const GH = `https://github.com/${REPO}`;
-const CACHE = 'project-tree-v1', TTL = 60 * 1000;
-
-const TYPES = {
-  pdf: ['PDF', 'pdf'], doc: ['Word', 'word'], docx: ['Word', 'word'], rtf: ['Word', 'word'],
-  xls: ['Excel', 'excel'], xlsx: ['Excel', 'excel'], xlsm: ['Excel', 'excel'], csv: ['CSV', 'excel'],
-  ppt: ['PowerPoint', ''], pptx: ['PowerPoint', ''], dwg: ['AutoCAD', 'cad'], dxf: ['AutoCAD', 'cad'],
-  png: ['תמונה', 'img'], jpg: ['תמונה', 'img'], jpeg: ['תמונה', 'img'], gif: ['תמונה', 'img'],
-  webp: ['תמונה', 'img'], heic: ['תמונה', 'img'], svg: ['תמונה', 'img'],
-  html: ['דף באתר', 'page'], zip: ['ZIP', ''], txt: ['טקסט', ''], md: ['טקסט', ''],
-};
-
-const encodePath = p => p.split('/').map(encodeURIComponent).join('/');
-const size = n => n >= 1048576 ? `${(n / 1048576).toFixed(1)} MB` : n >= 1024 ? `${Math.round(n / 1024)} KB` : `${n} B`;
-const isHidden = p => p.split('/').some(s => s.startsWith('.')) || /(^|\/)README\.md$/i.test(p);
-
-async function loadTree() {
-  try {
-    const c = JSON.parse(sessionStorage.getItem(CACHE));
-    if (c && Date.now() - c.t < TTL) return c.files;
-  } catch { /* אין זיכרון זמני בדפדפן: טוענים מחדש */ }
-  const r = await fetch(`https://api.github.com/repos/${REPO}/git/trees/${BRANCH}?recursive=1`, { headers: { Accept: 'application/vnd.github+json' } });
-  if (!r.ok) throw new Error(`GitHub ${r.status}`);
-  const files = (await r.json()).tree.filter(e => e.type === 'blob' && !isHidden(e.path)).map(e => ({ path: e.path, size: e.size }));
-  try { sessionStorage.setItem(CACHE, JSON.stringify({ t: Date.now(), files })); } catch { /* לא חובה */ }
-  return files;
-}
-
-function item(f, folder) {
-  const li = document.createElement('li');
-  const name = f.path.slice(folder.length + 1);
-  const dot = name.lastIndexOf('.');
-  const ext = dot > 0 ? name.slice(dot + 1).toLowerCase() : '';
-  const [label, cls] = TYPES[ext] || [ext ? ext.toUpperCase() : 'קובץ', ''];
-  const a = document.createElement('a');
-  a.href = ext === 'md' ? `${GH}/blob/${BRANCH}/${encodePath(f.path)}` : encodePath(f.path);
-  a.title = name;
-  const t = document.createElement('span');
-  t.className = 'ftype ' + cls;
-  t.textContent = label;
-  const n = document.createElement('bdi');
-  n.textContent = dot > 0 ? name.slice(0, dot) : name;
-  a.append(n);
-  li.append(t, a);
-  if (ext !== 'html') {
-    const s = document.createElement('span');
-    s.className = 'fsize';
-    s.textContent = size(f.size);
-    li.append(s);
-  }
-  return li;
-}
-
-function note(ul, text) {
-  const li = document.createElement('li');
-  li.className = 'note';
-  li.textContent = text;
-  ul.append(li);
-}
-
-// תיקייה חדשה שנוספה למאגר מקבלת כרטיס משלה
-function addFolderCard(folder) {
-  const art = document.createElement('article');
-  art.className = 'folder';
-  art.dataset.folder = folder;
-  const title = folder.replace(/-/g, ' ');
-  art.innerHTML = '<h3><span></span> <span class="count"></span></h3><ul class="files" hidden></ul><p class="actions"><a>העלאת קבצים</a><a>התיקייה ב-GitHub</a></p>';
-  art.querySelector('h3 span').textContent = title;
-  const [up, open] = art.querySelectorAll('.actions a');
-  up.href = `${GH}/upload/${BRANCH}/${encodePath(folder)}`;
-  open.href = `${GH}/tree/${BRANCH}/${encodePath(folder)}`;
-  document.getElementById('folders').append(art);
-  return art;
-}
-
-async function fill() {
-  const cards = new Map([...document.querySelectorAll('.folder')].map(c => [c.dataset.folder, c]));
-  for (const c of cards.values()) {
-    const ul = c.querySelector('.files');
-    ul.hidden = false;
-    note(ul, 'טוען את רשימת הקבצים…');
-  }
-  let files;
-  try {
-    files = await loadTree();
-  } catch {
-    for (const c of cards.values()) {
-      const ul = c.querySelector('.files');
-      ul.replaceChildren();
-      note(ul, 'אי אפשר לטעון כרגע את רשימת הקבצים. הקבצים זמינים בתיקייה ב-GitHub.');
-    }
-    return;
-  }
-  for (const f of files) {
-    const top = f.path.includes('/') ? f.path.split('/')[0] : null;
-    if (top && !cards.has(top)) cards.set(top, addFolderCard(top));
-  }
-  const coll = new Intl.Collator('he', { numeric: true });
-  for (const [folder, c] of cards) {
-    const ul = c.querySelector('.files');
-    ul.replaceChildren();
-    ul.hidden = false;
-    const list = files.filter(f => f.path.startsWith(folder + '/')).sort((a, b) => coll.compare(a.path, b.path));
-    c.querySelector('.count').textContent = list.length === 1 ? 'קובץ אחד' : list.length ? `${list.length} קבצים` : '';
-    if (!list.length) note(ul, 'אין עדיין קבצים בתיקייה.');
-    for (const f of list) ul.append(item(f, folder));
-  }
-}
-
-fill();
-</script>
+<noscript><p class="container">האתר צריך JavaScript כדי להציג את השיעורים.</p></noscript>
 </body>
 </html>

@@ -3,16 +3,30 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>אולם אירועים באשדוד – תוכנית A-01</title>
+<title>תוכנית העמדה A-01 · הפרויקט שלנו</title>
 <meta name="description" content="פרויקט גמר הנדסאי חשמל: תוכנית העמדה מוצעת לאולם אירועים באשדוד – מידות, חללים ומיקום עקרוני של לוחות.">
-<meta name="theme-color" content="#174f91">
+<meta name="theme-color" content="#12294a">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
+/* the site's own font for the page (assets/fonts, SIL Open Font License); the plan keeps the font its labels were placed with */
+@font-face {
+  font-family: "Rubik"; font-style: normal; font-weight: 300 900; font-display: swap;
+  src: url("../assets/fonts/rubik-hebrew-wght-normal.woff2") format("woff2");
+  unicode-range: U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F;
+}
+@font-face {
+  font-family: "Rubik"; font-style: normal; font-weight: 300 900; font-display: swap;
+  src: url("../assets/fonts/rubik-latin-wght-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
 :root {
   color-scheme: light;
   --font: "IBM Plex Sans Hebrew", "Noto Sans Hebrew", "Arial Hebrew", Arial, sans-serif;
+  --font-ui: "Rubik", system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Hebrew", "Arial Hebrew", Arial, sans-serif;
+  --navy: #12294a;
   --ink: #13203a;
   --muted: #5d6f86;
   --line: #d6dde6;
@@ -23,7 +37,17 @@
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; }
-body { font-family: var(--font); color: var(--ink); background: var(--bg); line-height: 1.5; }
+body { font-family: var(--font-ui); color: var(--ink); background: var(--bg); line-height: 1.5; }
+
+/* ── הפס העליון, כמו בשאר האתר ── */
+.site-bar { background: var(--navy); color: #fff; box-shadow: 0 2px 12px rgba(8, 20, 40, .18); }
+.site-bar-inner { display: flex; align-items: center; gap: 10px; padding: 8px 14px; }
+.bar-btn { display: inline-flex; align-items: center; gap: 4px; min-height: 40px; padding: 0 7px 0 13px; border-radius: 999px; color: #fff; background: rgba(255, 255, 255, .13); text-decoration: none; font-weight: 700; font-size: 15px; white-space: nowrap; }
+.bar-btn:hover { background: rgba(255, 255, 255, .22); }
+.bar-btn svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.bar-brand { display: flex; align-items: center; gap: 9px; color: #fff; text-decoration: none; font-weight: 800; font-size: 18px; white-space: nowrap; }
+.bar-brand img { width: 30px; height: 30px; border-radius: 9px; display: block; }
+.bar-btn:focus-visible, .bar-brand:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 
 /* ── כותרת ── */
 .top { background: #fff; border-bottom: 1px solid var(--line); padding: 14px 20px 12px; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 8px 24px; }
@@ -55,7 +79,7 @@ h1 { margin: 2px 0 0; font-size: 26px; line-height: 1.2; color: var(--blue); fon
 .hint { font-size: 12.5px; color: var(--muted); margin-inline-start: auto; }
 
 /* ── השרטוט ── */
-.viewer { position: relative; height: calc(100vh - 205px); min-height: 460px; background: #fff; }
+.viewer { position: relative; height: calc(100vh - 261px); min-height: 460px; background: #fff; }  /* הפס העליון, הכותרת וסרגל הכלים נכנסים במסך */
 #plan { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
 #plan.dragging { cursor: grabbing; }
 #plan * { vector-effect: non-scaling-stroke; }
@@ -98,7 +122,7 @@ h1 { margin: 2px 0 0; font-size: 26px; line-height: 1.2; color: var(--blue); fon
 }
 @media print {
   body { background: #fff; }
-  .toolbar, .scale-note { display: none; }
+  .site-bar, .toolbar, .scale-note { display: none; }
   .layout { display: block; padding: 0; }
   .viewer { height: 170mm; }
   .sheet, .data { border: 0; }
@@ -108,9 +132,16 @@ h1 { margin: 2px 0 0; font-size: 26px; line-height: 1.2; color: var(--blue); fon
 </head>
 <body>
 
+<nav class="site-bar" aria-label="ניווט באתר">
+  <div class="site-bar-inner">
+    <a class="bar-btn" href="../#/"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg><span>חזרה לאתר</span></a>
+    <a class="bar-brand" href="../#/"><img src="../assets/icon.svg" alt="" width="30" height="30"><span>הפרויקט שלנו</span></a>
+  </div>
+</nav>
+
 <header class="top">
   <div>
-    <p class="kicker"><a href="../">פרויקט גמר · הנדסאי חשמל</a> / שרטוטים</p>
+    <p class="kicker"><a href="../#/">הפרויקט שלנו</a> / שרטוטים</p>
     <h1>אולם אירועים באשדוד</h1>
     <p class="sub">תוכנית מוצעת לפרויקט גמר – מידות, חללים ומיקום עקרוני של לוחות</p>
   </div>
@@ -142,7 +173,7 @@ h1 { margin: 2px 0 0; font-size: 26px; line-height: 1.2; color: var(--blue); fon
         <g id="cam"></g>
       </svg>
       <span class="scale-note" id="scale-note"></span>
-      <noscript><p style="padding:20px">כדי להציג את השרטוט צריך JavaScript. אפשר לפתוח את <a href="../טיוטות/A-01-תוכנית-העמדה.pdf">קובץ ה-PDF</a>.</p></noscript>
+      <noscript><p style="padding:20px">כדי להציג את השרטוט צריך JavaScript.</p></noscript>
     </div>
   </section>
 
@@ -209,7 +240,7 @@ h1 { margin: 2px 0 0; font-size: 26px; line-height: 1.2; color: var(--blue); fon
 
 <footer class="foot">
   <p><strong>תוכנית לימודית מוצעת – אינה תוכנית היתר או תוכנית לביצוע.</strong> מידות ופריסת ציוד: תוכנית העמדה לתיאום עם המנחה.</p>
-  <p>גיליון A-01 | 1/1 · גרסה A.8 · <a href="../טיוטות/A-01-תוכנית-העמדה.pdf">קובץ ה-PDF של הגרסה</a> · <a href="../">לדף הבית של הפרויקט</a></p>
+  <p>גיליון A-01 | 1/1 · גרסה A.8 · <a href="../#/">לאתר הפרויקט: שיעורים ושאלות להגנה</a></p>
 </footer>
 
 <script>

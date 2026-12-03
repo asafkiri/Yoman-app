@@ -1,0 +1,104 @@
+/* What the project site adds to the study site's style (style.css is the same file as in the english site). */
+
+/* topic and page heads carry a line icon instead of an emoji */
+.topic-icon .ico { width: 28px; height: 28px; stroke-width: 1.7; color: var(--accent, var(--teal)); }
+
+/* the stage the project is at, under the hero */
+.project-stage {
+  display: flex; align-items: flex-start; gap: 8px; margin: 14px 0 0; padding: 10px 14px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 12px; color: var(--muted); font-size: .92rem;
+}
+.project-stage .ico { width: 18px; height: 18px; margin-top: 2px; color: var(--teal); }
+.project-stage b { color: var(--text); }
+
+/* every defense question on one page */
+.defense-intro { margin: 0 0 18px; color: var(--muted); }
+.defense-group { margin-block: 0 26px; }
+.defense-group > h2 { display: flex; align-items: center; gap: 12px; margin: 0 0 12px; font-size: 1.15rem; }
+.defense-group > h2 .lesson-num { width: 38px; height: 38px; border-radius: 12px; font-size: 1rem; }
+.defense-group > h2 a { color: inherit; text-decoration: none; }
+.defense-group > h2 a:hover { text-decoration: underline; }
+.defense-group .self-qs { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px 14px 14px; padding-inline-start: 2.2em; box-shadow: var(--shadow); }
+.defense-ref { margin: 6px 0 0; font-size: .85rem; }
+.defense-ref a { color: var(--muted); }
+
+/* a heading that opens with a step number keeps a space between the number and its words */
+.lesson-body h3 > .step:first-child { margin-inline-end: 8px; }
+
+/* a lesson's link to the drawing or to the study site */
+.go-links { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.go-links .btn { font-size: .92rem; padding: 8px 14px; }
+
+/* ---------- plans drawn to scale, in the lessons
+   .building: the whole building, 10 units to a metre. .compound: the electrical compound, 40 units to a metre.
+   Lines keep the same width at any size; on a phone the plan keeps a readable size and scrolls sideways. */
+.plan-scroll { overflow-x: auto; overscroll-behavior-x: contain; }
+.plan-scroll > .dia { margin-inline: auto; }
+.plan-scroll > .dia.compound { max-width: 470px; }
+.plan-hint { display: none; }
+@media (max-width: 640px) {
+  .plan-scroll > .dia.building { min-width: 620px; }
+  .plan-scroll > .dia.compound { min-width: 420px; }
+  .plan-hint { display: block; }
+}
+.dia.plan-fig * { vector-effect: non-scaling-stroke; }
+.dia.plan-fig rect { stroke: color-mix(in srgb, var(--muted) 60%, transparent); stroke-width: 1; }
+.dia.plan-fig text {
+  fill: var(--text); font-weight: 600; text-anchor: middle;
+  paint-order: stroke; stroke: var(--halo, none); stroke-width: 4px; stroke-linejoin: round;
+}
+/* a label that mixes Hebrew with numbers or Latin reads right to left; its start is then its right end */
+.dia.plan-fig .rtl { direction: rtl; }
+.dia.plan-fig .a-start { text-anchor: start; }
+.dia.plan-fig .a-end { text-anchor: end; }
+.dia.plan-fig.building text { font-size: 18px; }
+.dia.plan-fig.building .big { font-size: 26px; font-weight: 800; }
+.dia.plan-fig.building .small { font-size: 15px; }
+.dia.plan-fig.building .tiny { font-size: 13px; font-weight: 500; }
+.dia.plan-fig.building .room-name { font-size: 16px; font-weight: 500; fill: var(--muted); }
+.dia.plan-fig.building .tag { font-size: 16px; font-weight: 700; fill: var(--blue); }
+.dia.plan-fig.compound text { font-size: 16px; }
+.dia.plan-fig.compound .eq { font-size: 15px; font-weight: 700; }
+.dia.plan-fig.compound .small { font-size: 14px; font-weight: 500; fill: var(--muted); }
+.dia.plan-fig .route-text { fill: var(--teal); font-weight: 700; }
+.dia.plan-fig .scale .tick { font-size: 15px; font-weight: 500; fill: var(--muted); }
+
+/* the spaces, in the colors of their kind */
+.dia.plan-fig .z-garden { fill: var(--ok-bg); }
+.dia.plan-fig .z-hall { fill: var(--blue-bg); }
+.dia.plan-fig .z-kitchen { fill: var(--amber-bg); }
+.dia.plan-fig .z-cold { fill: var(--teal-bg); }
+.dia.plan-fig .z-service { fill: var(--purple-bg); }
+.dia.plan-fig .z-corridor, .dia.plan-fig .z-site, .dia.plan-fig .z-road { fill: var(--surface-2); }
+.dia.plan-fig .z-parking { fill: var(--surface-2); stroke-dasharray: 5 4; }
+.dia.plan-fig .z-power { fill: color-mix(in srgb, var(--amber) 30%, var(--surface)); }
+/* a label over a line between two spaces hides the line behind it, in the color of its space */
+.dia.plan-fig .h-service { --halo: var(--purple-bg); }
+.dia.plan-fig .h-cold { --halo: var(--teal-bg); }
+.dia.plan-fig .h-power { --halo: color-mix(in srgb, var(--amber) 30%, var(--surface)); }
+
+/* boards, equipment, doors and the feeder */
+.dia.plan-fig .boards rect { fill: var(--blue); stroke: none; }
+.dia.plan-fig .ev { fill: var(--ok-bg); stroke: var(--ok); stroke-dasharray: 3 3; }
+.dia.plan-fig .scale rect { fill: var(--text); stroke: var(--text); }
+.dia.plan-fig .scale .hollow { fill: var(--surface); }
+.dia.plan-fig .wall { fill: color-mix(in srgb, var(--muted) 70%, var(--surface)); stroke: none; }
+.dia.plan-fig .room { fill: var(--surface); stroke: none; }
+.dia.plan-fig .door { fill: var(--amber); stroke: none; }
+.dia.plan-fig .eq-tr, .dia.plan-fig .eq-gen { fill: color-mix(in srgb, var(--amber) 22%, var(--surface)); stroke: var(--amber); stroke-width: 1.5; }
+.dia.plan-fig .eq-board { fill: var(--blue-bg); stroke: var(--blue); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.dia.plan-fig .eq-ups { fill: var(--teal-bg); stroke: var(--teal); stroke-width: 1.5; }
+.dia.plan-fig .eq-batt { fill: var(--teal-bg); stroke: var(--teal); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.dia.plan-fig .route { fill: none; stroke: var(--teal); stroke-width: 2.5; stroke-dasharray: 7 5; stroke-linejoin: round; }
+.dia.plan-fig .route-end { fill: var(--teal); stroke: none; }
+
+/* a key under a plan: the same marks as in the plan */
+.plan-key { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 8px 0 0; padding: 0; list-style: none; font-size: .88rem; color: var(--muted); }
+.plan-key li { display: inline-flex; align-items: center; gap: 6px; }
+.plan-key .mark { width: 22px; height: 12px; flex: none; border-radius: 2px; }
+.plan-key .mark.board { width: 12px; background: var(--blue); }
+.plan-key .mark.route { height: 0; border-top: 3px dashed var(--teal); border-radius: 0; }
+.plan-key .mark.door { height: 6px; background: var(--amber); }
+.plan-key .mark.panel-board { background: var(--blue-bg); border: 1.5px dashed var(--blue); }
+.plan-key .mark.power { background: var(--teal-bg); border: 1.5px solid var(--teal); }
+.plan-key .mark.machine { background: color-mix(in srgb, var(--amber) 22%, var(--surface)); border: 1.5px solid var(--amber); }

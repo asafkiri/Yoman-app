@@ -1,0 +1,349 @@
+<!--
+  הכרת הפרויקט · שיעור 2 · מתחם החשמל
+  המבנה כמו בשיעור 1: <section> עם id ו־data-title, נוסחאות ב־class="tex" / "tex-block", קישורים פנימיים ב־href="#id",
+  שאלות ההגנה ב־<ol class="self-qs">, והשאלות בסוף ב־quiz-data.
+  הנתונים מתוכנית ההעמדה A-01, גרסה A.8 (17.11.2026). האיורים נבנו מהקואורדינטות של השרטוט, במטרים. כל מספר חושב מחדש.
+-->
+
+<section id="where" data-title="איפה המתחם ומה יש בו">
+  <h2>איפה המתחם ומה יש בו</h2>
+  <p class="lead">מתחם החשמל נמצא בקצה המבנה, בין המטבח לדרך הגישה. מעליו בתוכנית נמצא חדר השטיפה. מבחוץ הוא 10 על 15 מ׳, כלומר 150 מ״ר ברוטו, ובתוכו ארבעה חדרים עם קירות של 0.20 מ׳.</p>
+  <figure class="figure wide" id="compound-plan">
+    <figcaption><span>מתחם החשמל לפי <bdi>A-01</bdi>, בקנה מידה</span></figcaption>
+    <div class="plan-scroll">
+    <svg class="dia plan-fig compound" viewBox="2932 532 560 688" role="img" aria-label="מתחם החשמל: עתודה למיתוג מתח גבוה וחדר שנאי למעלה, חדר לוחות ואל פסק באמצע, וחדר גנרטורים עם שני גנרטורים למטה. המטבח משמאל ודרך הגישה מימין.">
+    <rect class="z-kitchen" x="2932" y="532" width="68" height="668"/>
+    <rect class="z-service" x="3000" y="532" width="200" height="68"/>
+    <rect class="z-road" x="3400" y="532" width="92" height="688"/>
+    <rect class="wall" x="3000" y="600" width="400" height="600"/>
+    <rect class="room" x="3008" y="608" width="216" height="120"/>
+    <rect class="room" x="3232" y="608" width="160" height="120"/>
+    <rect class="room" x="3008" y="736" width="384" height="120"/>
+    <rect class="room" x="3008" y="864" width="384" height="328"/>
+    <g class="doors">
+    <rect class="door" x="3272" y="600" width="80" height="8"/>
+    <rect class="door" x="3040" y="728" width="40" height="8"/>
+    <rect class="door" x="3000" y="800" width="8" height="48"/>
+    <rect class="door" x="3392" y="800" width="8" height="48"/>
+    <rect class="door" x="3392" y="914.8" width="8" height="96"/>
+    <rect class="door" x="3392" y="1045.2" width="8" height="96"/>
+    </g>
+    <rect class="eq-tr" x="3275.2" y="647.2" width="73.6" height="41.2"/>
+    <rect class="eq-board" x="3094" y="742" width="124" height="31.2"/>
+    <rect class="eq-ups" x="3246" y="742" width="20.8" height="34"/>
+    <rect class="eq-batt" x="3286" y="742" width="94" height="36"/>
+    <rect class="eq-gen" x="3098" y="931.6" width="204.4" height="62.6"/>
+    <rect class="eq-gen" x="3098" y="1061.6" width="204.4" height="62.6"/>
+    <polyline class="route" points="3156,773.2 3156,776.8 3459.2,776.8 3459.2,550"/>
+    <path class="route-end" d="M3459.2 536.8 l8 16.8 h-16 z"/>
+    <text x="3116" y="662">עתודה למיתוג</text>
+    <text x="3116" y="684">מתח גבוה</text>
+    <text x="3312" y="636.8">חדר שנאי</text>
+    <text class="eq" x="3312" y="673.6">TR</text>
+    <text class="eq" x="3312" y="714">630 kVA</text>
+    <text class="eq" x="3156" y="800.8">MSB + DB-LIFE</text>
+    <text class="eq" x="3256.4" y="800.8">UPS</text>
+    <text class="eq" x="3332.8" y="800.8">מצברים / מעקף</text>
+    <text x="3200" y="842">לוחות מתח נמוך ואל פסק</text>
+    <text x="3200" y="904">חדר גנרטורים</text>
+    <text class="eq" x="3200" y="958.8">GEN 1</text>
+    <text class="small" x="3200" y="980.4">400 kVA PRP</text>
+    <text class="eq" x="3200" y="1088.8">GEN 2</text>
+    <text class="small" x="3200" y="1110.4">400 kVA PRP</text>
+    <text class="small" x="3200" y="1174">מעברים פנויים סביב שתי היחידות</text>
+    <text class="small" x="3100" y="572.8">חדר שטיפה</text>
+    <text class="small" x="3312" y="572.8">חוץ</text>
+    <text class="small" x="2966" y="1020" transform="rotate(-90 2966 1020)">מטבח</text>
+    <text class="small" x="3429.6" y="1020" transform="rotate(-90 3429.6 1020)">דרך גישה</text>
+    <text class="route-text a-end" x="3442" y="551.2">אל לוח האולם</text>
+    </svg>
+    </div>
+    <ul class="plan-key">
+      <li><span class="mark door"></span>פתח או דלת</li>
+      <li><span class="mark panel-board"></span>לוח חשמל</li>
+      <li><span class="mark power"></span>אל פסק ומצברים</li>
+      <li><span class="mark machine"></span>שנאי וגנרטורים</li>
+      <li><span class="mark route"></span>תוואי הזנה מושגי</li>
+    </ul>
+    <p class="plan-hint small muted">בטלפון אפשר לגלול את האיור הצידה.</p>
+  </figure>
+  <h3 id="rooms">ארבעת החדרים</h3>
+  <div class="table-wrap">
+    <table class="data">
+      <thead><tr><th>חדר</th><th class="num">מידות נטו [מ׳]</th><th class="num">שטח [מ״ר]</th><th>מה יש בו</th></tr></thead>
+      <tbody>
+        <tr><td>עתודה למיתוג מתח גבוה</td><td class="num">5.40 × 3.00</td><td class="num">16.20</td><td>מקום שמור לציוד המתח הגבוה</td></tr>
+        <tr><td>חדר שנאי</td><td class="num">4.00 × 3.00</td><td class="num">12.00</td><td>שנאי של 630 kVA</td></tr>
+        <tr><td>לוחות מתח נמוך ואל פסק</td><td class="num">9.60 × 3.00</td><td class="num">28.80</td><td>הלוח הראשי ולוח החירום, אל פסק, מצברים ומעקף</td></tr>
+        <tr><td>חדר גנרטורים</td><td class="num">9.60 × 8.20</td><td class="num">78.72</td><td>שני גנרטורים של 400 kVA</td></tr>
+        <tr><td><strong>סך הכול נטו</strong></td><td class="num"></td><td class="num"><strong>135.72</strong></td><td>הקירות תופסים את השאר: 14.28 מ״ר</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="tex-block">16.2 + 12 + 28.8 + 78.72 = 135.72\ \text{m}^2 \qquad 150 - 135.72 = 14.28\ \text{m}^2</div>
+  <h3 id="doors">הדלתות</h3>
+  <ul>
+    <li>מהמטבח נכנסים לחדר הלוחות והאל פסק. לחדר הזה יש גם דלת החוצה, אל דרך הגישה.</li>
+    <li>לעתודת המתח הגבוה נכנסים מחדר הלוחות.</li>
+    <li>לחדר השנאי ולחדר הגנרטורים יש פתחים נפרדים אל החוץ: דלת כפולה לשנאי, ושתי דלתות כפולות לגנרטורים.</li>
+  </ul>
+  <p class="callout" id="doors-why"><strong>למה זה חשוב:</strong> דרך פתח ישיר החוצה אפשר להכניס ולהוציא את הציוד הגדול, ולהגיע אליו בלי לעבור בחדרים אחרים. לחדר הגנרטורים צריך גם להכניס אוויר ולהוציא אותו. מה התקנות דורשות מהחדר כדאי לקרוא בספר החוק (ראו <a href="#generators">שני הגנרטורים</a>).</p>
+</section>
+
+<section id="transformer" data-title="השנאי">
+  <h2>השנאי</h2>
+  <p class="lead">השנאי מוריד את המתח הגבוה של הרשת למתח נמוך, <bdi>400 V</bdi> בין הפאזות. ההספק שלו: <strong>630 kVA</strong>.</p>
+  <p id="trihal">בשרטוט מופיע כמקור הקטלוג של <bdi>Schneider Trihal</bdi>, מסמך <bdi>NRJCAT21019EN</bdi>. <bdi>Trihal</bdi> הוא שנאי יבש: הליפופים שלו יצוקים בשרף, ואין בו שמן. החדר שלו סגור, ויש לו דלת כפולה ישירות החוצה.</p>
+  <h3 id="tr-current"><span class="step">1</span>הזרם הנקוב בצד המתח הנמוך</h3>
+  <div class="formula"><div class="tex-block">I_n = \frac{S}{\sqrt{3}\,U} = \frac{630\,000}{\sqrt{3}\cdot 400} \approx 909\ \mathrm{A}</div></div>
+  <p>זה הזרם שהשנאי מספק בהספק מלא. לפיו בוחרים את המפסק הראשי ואת פסי הצבירה של הלוח הראשי. כמה מהזרם הזה ינוצל בפועל, יראה חישוב העומסים.</p>
+  <h3 id="short-circuit"><span class="step">2</span>הערכה של זרם הקצר</h3>
+  <p>בקצר ממש אחרי השנאי, את הזרם מגביל בעיקר השנאי עצמו. הנתון שקובע אותו הוא <strong>מתח הקצר</strong> של השנאי, <span class="tex">u_k</span>, באחוזים. הערכה פשוטה:</p>
+  <div class="formula"><div class="tex-block">I_k \approx \frac{I_n}{u_k} = \frac{909}{0.06} \approx 15\,150\ \mathrm{A} \approx 15\ \mathrm{kA}</div></div>
+  <p class="note"><strong>זו דוגמה, לא נתון:</strong> הנחנו <span class="tex">u_k = 6\%</span>. את הערך האמיתי לוקחים מהקטלוג של השנאי שנבחר. בחישוב הזה הרשת שמזינה את השנאי נחשבת חזקה בלי גבול, ולכן זה הזרם הגדול ביותר האפשרי. המפסקים והלוחות בצד המתח הנמוך צריכים לעמוד בו.</p>
+</section>
+
+<section id="hv" data-title="עתודה למיתוג מתח גבוה">
+  <h2>עתודה למיתוג מתח גבוה</h2>
+  <p class="lead">חדר של 5.40 על 3.00 מ׳, ליד חדר השנאי, שמור לציוד המתח הגבוה.</p>
+  <p>בציוד הזה מחברים את השנאי לרשת המתח הגבוה ומנתקים אותו ממנה. בשרטוט כתוב שהחדר הוא ״לפי תצורת החיבור״: מתח החיבור ותצורת השנאי עוד לא נקבעו, ולכן גם הציוד שיעמוד בחדר עוד לא נבחר.</p>
+  <p class="callout"><strong>בהגנה:</strong> אם שואלים מה יש בחדר הזה, עונים שזו עתודה. הציוד ייבחר כשיתואם החיבור לרשת המתח הגבוה.</p>
+</section>
+
+<section id="msb" data-title="הלוח הראשי, לוח החירום והאל פסק">
+  <h2>הלוח הראשי, לוח החירום והאל פסק</h2>
+  <p class="lead">בחדר הלוחות עומדים בשורה אחת הלוח הראשי, לוח החירום, האל פסק והמצברים שלו.</p>
+  <ul>
+    <li><strong>הלוח הראשי (<bdi>MSB</bdi>)</strong> מקבל את ההזנה מהשנאי ומחלק אותה ללוחות המשנה במבנה.</li>
+    <li id="db-life"><strong>לוח החירום (<bdi>DB-LIFE</bdi>)</strong> עומד צמוד ללוח הראשי. ממנו מזינים צרכנים שחייבים להמשיך לעבוד גם כשהרשת נופלת. אילו צרכנים יעברו אליו עוד צריך לקבוע.</li>
+    <li id="ups"><strong>האל פסק (<bdi>UPS</bdi>)</strong> מזין את הצרכנים שלו מהמצברים, בלי הפסקה, כשהרשת נופלת. כך הם ממשיכים לעבוד עד שהגנרטורים מתניעים ולוקחים את העומס.</li>
+    <li id="bypass"><strong>המעקף</strong> מזין את הצרכנים ישירות, בלי האל פסק, למשל כשהאל פסק בתחזוקה.</li>
+  </ul>
+  <p class="note">בשרטוט כתוב בחדר הלוחות: ״מעבר כניסה ויציאה פנוי״. מידות הלוחות ומצברי האל פסק עוד לא נקבעו.</p>
+  <p class="source">בספר חוק ותקנות החשמל: לוחות עד 1000 וולט, עמ׳ 203, תקנה 6. אל פסק, עמ׳ 366, תקנה 11.</p>
+</section>
+
+<section id="generators" data-title="שני הגנרטורים">
+  <h2>שני הגנרטורים</h2>
+  <p class="lead">בחדר הגנרטורים, 9.60 על 8.20 מ׳, עומדים שני גנרטורים מדגם <bdi>Cummins C440D5</bdi>. כל אחד מדורג <strong><bdi>400 kVA PRP</bdi></strong>.</p>
+  <h3 id="ratings">מה זה PRP</h3>
+  <p>לגנרטור יש כמה דירוגי הספק, לפי האופן שבו הוא עובד. לפי התקן <bdi>ISO 8528-1</bdi>:</p>
+  <div class="table-wrap">
+    <table class="data">
+      <thead><tr><th>דירוג</th><th>מתי עובדים בו</th><th>מגבלה</th></tr></thead>
+      <tbody>
+        <tr><td><strong>PRP</strong> · Prime</td><td>עבודה רגילה, בעומס משתנה</td><td>בלי הגבלת שעות. הממוצע ב־24 שעות עד 70% מההספק המדורג</td></tr>
+        <tr><td><strong>ESP</strong> · Standby</td><td>רק בהפסקת חשמל</td><td>עד 200 שעות בשנה. הממוצע ב־24 שעות עד 70%</td></tr>
+        <tr><td><strong>COP</strong> · Continuous</td><td>עומס קבוע</td><td>בלי הגבלת שעות</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>לאותו גנרטור, הספק ה־ESP גבוה מהספק ה־PRP. לכן כשמשווים גנרטורים, בודקים תמיד באיזה דירוג מדובר. בשרטוט נבחר PRP.</p>
+  <h3 id="gen-current">הזרם וההספק של גנרטור אחד</h3>
+  <div class="formula"><div class="tex-block">I = \frac{400\,000}{\sqrt{3}\cdot 400} \approx 577\ \mathrm{A} \qquad P = 400\ \mathrm{kVA} \cdot 0.8 = 320\ \mathrm{kW}</div></div>
+  <p>מקדם הספק של 0.8 הוא הערך שבו מדרגים גנרטורים בדרך כלל. שני הגנרטורים יחד: 800 kVA, כ־1,155 A.</p>
+  <h3 id="gen-vs-tr">800 kVA של גנרטורים מול שנאי של 630 kVA</h3>
+  <p>שני הגנרטורים יחד חזקים מהשנאי. כדאי להתכונן לשאלה למה, ואת התשובה צריך לבסס על חישוב העומסים של הפרויקט. שיקולים שכדאי לבדוק:</p>
+  <ul>
+    <li><strong>גיבוי:</strong> אם גנרטור אחד בתקלה או בתחזוקה, השני ממשיך להזין את הצרכנים החשובים.</li>
+    <li><strong>מגבלת ה־70%:</strong> ב־PRP הממוצע היומי מוגבל ל־70% מההספק המדורג.</li>
+    <li><strong>התנעת מנועים:</strong> מנועים גדולים, כמו הצ׳ילר והמשאבות שעל הגג, מושכים זרם גבוה כשהם מתניעים.</li>
+  </ul>
+  <p class="note">אם שני הגנרטורים יזינו יחד את אותו לוח, צריך לסנכרן ביניהם. גם את זה עוד צריך לקבוע.</p>
+  <p class="source">בספר חוק ותקנות החשמל: גנרטורים, עמ׳ 311–313, תקנות 16–23. דף הנתונים של הגנרטור: Cummins, מסמך 5410699.</p>
+</section>
+
+<section id="sub-boards" data-title="לוחות המשנה ותוואי ההזנה">
+  <h2>לוחות המשנה ותוואי ההזנה</h2>
+  <p class="lead">מהלוח הראשי יוצאות הזנות לשבעה לוחות משנה, לוח לכל אזור במבנה. כל הלוחות מסומנים בשרטוט ״במיקום עקרוני״.</p>
+  <figure class="figure wide" id="boards-plan">
+    <figcaption><span>הלוחות במבנה ותוואי ההזנה לאולם, לפי <bdi>A-01</bdi></span></figcaption>
+    <div class="plan-scroll">
+    <svg class="dia plan-fig building" viewBox="-20 -110 940 430" role="img" aria-label="שבעת לוחות המשנה והלוח הראשי במבנה, ותוואי ההזנה המושגי מהלוח הראשי במתחם החשמל, דרך דרך הגישה והפרוזדור, אל לוח האולם.">
+    <rect class="z-road" x="850" y="-110" width="60" height="430"/>
+    <rect class="z-service" x="30" y="-95" width="50" height="75"/>
+    <rect class="z-service" x="80" y="-95" width="50" height="75"/>
+    <rect class="z-service" x="200" y="-50" width="50" height="50"/>
+    <rect class="z-corridor" x="349.7" y="-20" width="400.3" height="20"/>
+    <rect class="z-service" x="400" y="-70" width="100" height="50"/>
+    <rect class="z-service" x="500" y="-70" width="100" height="50"/>
+    <rect class="z-service" x="600" y="-70" width="75" height="50"/>
+    <rect class="z-service" x="675" y="-70" width="75" height="50"/>
+    <rect class="z-service" x="750" y="-70" width="50" height="70"/>
+    <rect class="z-garden" x="0" y="0" width="200" height="300"/>
+    <rect class="z-hall" x="200" y="0" width="400" height="300"/>
+    <rect class="z-kitchen" x="600" y="0" width="150" height="300"/>
+    <rect class="z-service" x="750" y="0" width="50" height="150"/>
+    <rect class="z-power" x="750" y="150" width="100" height="150"/>
+    <polyline class="route" points="789,193.3 789,194.2 864.8,194.2 864.8,0 759.9,0 759.9,-17.7 563,-17.7 563,14.2"/>
+    <g class="boards">
+    <rect x="183" y="8" width="12" height="12"/>
+    <rect x="557" y="10" width="12" height="12"/>
+    <rect x="358" y="-19" width="12" height="12"/>
+    <rect x="27.5" y="-36" width="12" height="12"/>
+    <rect x="732" y="-87" width="12" height="12"/>
+    <rect x="604.25" y="7.4" width="12" height="12"/>
+    <rect x="785.2" y="1.05" width="12" height="12"/>
+    <rect x="773.5" y="183" width="31" height="12"/>
+    </g>
+    <text class="room-name" x="100" y="175">גן</text>
+    <text class="room-name" x="400" y="175">אולם ראשי</text>
+    <text class="room-name" x="675" y="175">מטבח</text>
+    <text class="room-name h-power" x="800" y="256">מתחם חשמל</text>
+    <text class="room-name h-service" x="500" y="-39">שירותים</text>
+    <text class="room-name h-service" x="675" y="-39">מחסן</text>
+    <text class="room-name h-service" x="80" y="-64">משרדים</text>
+    <text class="room-name" x="775" y="-43">עובדים</text>
+    <text class="tag a-end" x="178" y="20.5">DB-GARDEN</text>
+    <text class="tag a-end" x="552" y="22.5">DB-HALL</text>
+    <text class="tag a-start" x="621" y="20">DB-KITCHEN</text>
+    <text class="tag a-end" x="352" y="-7.5">DB-WC</text>
+    <text class="tag h-service a-start" x="44" y="-24.5">DB-OFFICE</text>
+    <text class="tag a-end" x="727" y="-75.5">DB-STORES</text>
+    <text class="tag" x="775" y="77" transform="rotate(-90 775 77)">DB-WASH</text>
+    <text class="tag h-power" x="789" y="210.5">MSB</text>
+    <text class="room-name" x="893" y="150" transform="rotate(-90 893 150)">דרך גישה</text>
+    </svg>
+    </div>
+    <ul class="plan-key">
+      <li><span class="mark board"></span>לוח במיקום עקרוני (מוגדל באיור)</li>
+      <li><span class="mark route"></span>תוואי הזנה מושגי, מהלוח הראשי ללוח האולם</li>
+    </ul>
+    <p class="plan-hint small muted">בטלפון אפשר לגלול את האיור הצידה.</p>
+  </figure>
+  <div class="table-wrap">
+    <table class="data">
+      <thead><tr><th>לוח</th><th>האזור שהוא מזין</th></tr></thead>
+      <tbody>
+        <tr><td><bdi>DB-HALL</bdi></td><td>האולם הראשי</td></tr>
+        <tr><td><bdi>DB-GARDEN</bdi></td><td>הגן וקבלת הפנים</td></tr>
+        <tr><td><bdi>DB-KITCHEN</bdi></td><td>המטבח</td></tr>
+        <tr><td><bdi>DB-WASH</bdi></td><td>חדר השטיפה</td></tr>
+        <tr><td><bdi>DB-WC</bdi></td><td>השירותים</td></tr>
+        <tr><td><bdi>DB-OFFICE</bdi></td><td>המשרדים</td></tr>
+        <tr><td><bdi>DB-STORES</bdi></td><td>המחסנים</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note" id="no-board"><strong>שימו לב:</strong> בשרטוט אין עדיין לוח למיזוג שעל גג המטבח, לעמדות הטעינה ולמתחם העובדים. צריך להחליט מאיזה לוח יוזנו.</p>
+  <h3 id="feeder">תוואי ההזנה לאולם</h3>
+  <p>הקו המקווקו בשרטוט הוא <strong>תוואי הזנה מושגי</strong>: הוא מראה מאיפה לאיפה עוברת ההזנה, ולא את המסלול המדויק של הכבל. הוא יוצא מהלוח הראשי אל דרך הגישה, עובר לאורך המבנה ואחר כך לאורך הפרוזדור שמעל האולם, ונכנס לאולם עד <bdi>DB-HALL</bdi>. סכום שבעת הקטעים שלו:</p>
+  <div class="tex-block">0.09 + 7.58 + 19.42 + 10.49 + 1.77 + 19.69 + 3.19 = 62.23\ \mathrm{m}</div>
+  <p>כלומר כ־62 מ׳ בתוכנית. הכבל עצמו יהיה ארוך יותר: הוא עולה ויורד בין הלוחות לתעלות, ומשאירים בו רזרבה. את האורך הזה צריך בחישוב חתך הכבל ומפל המתח.</p>
+</section>
+
+<section id="todo" data-title="מה עוד פתוח">
+  <h2>מה עוד פתוח</h2>
+  <p class="lead">התוכנית היא שלב ההעמדה. בשרטוט עצמו כתוב מה עוד צריך להשלים:</p>
+  <ul id="open">
+    <li>מתח החיבור לרשת ותצורת השנאי.</li>
+    <li>מידות הלוחות ומצברי האל פסק.</li>
+    <li>חישובי אוורור, אש, אקוסטיקה וקונסטרוקציה.</li>
+    <li>פרטי פתחים, תאורה, נגישות ומילוט.</li>
+    <li>עומסי המים החמים, האוורור והתאורה של מתחם העובדים.</li>
+    <li>תיאום הנשיאה והמעטפת של ציוד המיזוג שעל הגג.</li>
+  </ul>
+  <p>ועוד שתי החלטות שעולות מהשרטוט: אילו צרכנים יעברו ללוח החירום ולאל פסק, ומאיזה לוח יוזנו המיזוג, עמדות הטעינה ומתחם העובדים.</p>
+  <h3 id="next-steps">השלבים הבאים בתכנון</h3>
+  <p>בפרויקט גמר בחשמל מתכננים בדרך כלל לפי הסדר הזה. את הסדר ואת ההיקף קובעים עם המנחה.</p>
+  <ol>
+    <li><strong>טבלת עומסים:</strong> כל הצרכנים בכל לוח, וההספק המרבי של כל המבנה.</li>
+    <li><strong>בדיקת השנאי והגנרטורים</strong> מול ההספק המרבי.</li>
+    <li><strong>חתכי כבלים ומפל מתח</strong> לכל הזנה, לפי הזרם והאורך.</li>
+    <li><strong>זרמי קצר</strong> בכל לוח.</li>
+    <li><strong>בחירת ההגנות:</strong> מפסקים, ממסרי פחת והתיאום ביניהם.</li>
+    <li><strong>תוכנית חד־קווית</strong> של הלוח הראשי ושל לוחות המשנה.</li>
+    <li><strong>תאורה, תאורת חירום והארקה.</strong></li>
+  </ol>
+  <p>כשתגיעו לכל שלב, אפשר להוסיף לאתר שיעור עליו, עם החישובים של הפרויקט.</p>
+</section>
+
+<section id="defense" data-title="לקראת ההגנה">
+  <h2>לקראת ההגנה</h2>
+  <p class="lead">שאלות שהבוחן יכול לשאול על מתחם החשמל. כדאי לענות בקול, ורק אחר כך לפתוח את התשובה.</p>
+  <ol class="self-qs">
+    <li data-ref="rooms"><p>תארו את מתחם החשמל: אילו חדרים יש בו, ומה יש בכל חדר?</p><details><summary>תשובה</summary><p>ארבעה חדרים, 135.72 מ״ר נטו מתוך 150 ברוטו: עתודה למיתוג מתח גבוה, חדר שנאי עם שנאי של 630 kVA, חדר לוחות מתח נמוך עם הלוח הראשי, לוח החירום, האל פסק והמצברים, וחדר גנרטורים עם שני גנרטורים של 400 kVA. מהמטבח נכנסים לחדר הלוחות, ולחדר השנאי ולחדר הגנרטורים יש פתחים נפרדים החוצה.</p></details></li>
+    <li data-ref="tr-current"><p>מה הזרם הנקוב של השנאי בצד המתח הנמוך?</p><details><summary>תשובה</summary><p><span class="tex">I_n = \frac{630\,000}{\sqrt{3}\cdot 400} \approx 909\ \mathrm{A}</span>. לפיו בוחרים את המפסק הראשי ואת פסי הצבירה של הלוח הראשי.</p></details></li>
+    <li data-ref="short-circuit"><p>איך מעריכים את זרם הקצר אחרי השנאי?</p><details><summary>תשובה</summary><p><span class="tex">I_k \approx I_n / u_k</span>. עם <span class="tex">u_k = 6\%</span> יוצא כ־15 kA. זו הנחה שצריך לבדוק בקטלוג של השנאי, וזו הערכה עליונה, כי הרשת שמזינה את השנאי נחשבת חזקה בלי גבול.</p></details></li>
+    <li data-ref="ratings"><p>מה ההבדל בין PRP ל־ESP?</p><details><summary>תשובה</summary><p>PRP: עבודה בעומס משתנה, בלי הגבלת שעות, וממוצע של עד 70% ב־24 שעות. ESP: רק בהפסקות חשמל, עד 200 שעות בשנה. לאותו גנרטור דירוג ה־ESP גבוה יותר, ולכן משווים תמיד באותו דירוג.</p></details></li>
+    <li data-ref="gen-vs-tr"><p>למה שני גנרטורים של 400 kVA, כשהשנאי הוא 630 kVA?</p><details><summary>תשובה</summary><p>את התשובה מבססים על חישוב העומסים. שיקולים: גיבוי כשגנרטור אחד לא זמין, מגבלת ה־70% בממוצע של PRP, וזרמי ההתנעה של מנועים גדולים כמו הצ׳ילר. כדאי לסגור עם המנחה מה ההנחה בפרויקט.</p></details></li>
+    <li data-ref="ups"><p>מה התפקיד של האל פסק, ולמה צריך מעקף?</p><details><summary>תשובה</summary><p>האל פסק מזין את הצרכנים שלו מהמצברים, בלי הפסקה, עד שהגנרטורים מתניעים ולוקחים את העומס. המעקף מאפשר להזין את הצרכנים ישירות כשהאל פסק בתחזוקה או בתקלה.</p></details></li>
+    <li data-ref="doors-why"><p>למה לחדר השנאי ולחדר הגנרטורים יש פתחים נפרדים החוצה?</p><details><summary>תשובה</summary><p>כך אפשר להכניס ולהוציא את הציוד הגדול ולהגיע אליו בלי לעבור בחדרים אחרים. לחדר הגנרטורים צריך גם אוויר לשריפה ולקירור. את הדרישות המדויקות בודקים בתקנות הגנרטורים, בספר החוק בעמ׳ 311–313.</p></details></li>
+  </ol>
+</section>
+
+<footer class="lesson-sources" id="sources">
+  <h2>מקורות</h2>
+  <ul>
+    <li>תוכנית העמדה <bdi>A-01</bdi>, אולם אירועים באשדוד, גרסה A.8 (17.11.2026): המידות, הציוד, הדלתות, הלוחות, תוואי ההזנה ונתוני התכנון להשלמה.</li>
+    <li>ספר חוק ותקנות החשמל: גנרטורים, עמ׳ 311–313, תקנות 16–23; לוחות עד 1000 וולט, עמ׳ 203, תקנה 6; אל פסק, עמ׳ 366, תקנה 11. כך הם מופיעים בשרטוט.</li>
+    <li>קטלוג <bdi>Schneider Trihal</bdi>, <bdi>NRJCAT21019EN</bdi>, ודף הנתונים של <bdi>Cummins</bdi>, מסמך 5410699. כך הם מופיעים בשרטוט.</li>
+    <li>דירוגי ההספק של גנרטורים: התקן <bdi>ISO 8528-1</bdi>.</li>
+  </ul>
+  <p>האיורים בנויים מהקואורדינטות של השרטוט. החישובים בשיעור נעשו מחדש, ו־<span class="tex">u_k = 6\%</span> הוא הנחה לדוגמה.</p>
+</footer>
+
+<script type="application/json" id="quiz-data">
+[
+  {
+    "q": "שטח מתחם החשמל נטו הוא 150 מ״ר.",
+    "a": false,
+    "explain": "לא. 150 מ״ר הם השטח ברוטו, לפי המידות מבחוץ, 10 על 15 מ׳. ארבעת החדרים נטו: \\(16.2 + 12 + 28.8 + 78.72 = 135.72\\ \\text{m}^2\\). השאר, 14.28 מ״ר, הם הקירות.",
+    "ref": "rooms"
+  },
+  {
+    "q": "הזרם הנקוב של השנאי בצד 400 V הוא בערך 909 A.",
+    "a": true,
+    "explain": "כן. \\(I_n = \\frac{630\\,000}{\\sqrt{3} \\cdot 400} \\approx 909\\ \\mathrm{A}\\).",
+    "ref": "tr-current"
+  },
+  {
+    "q": "בהנחה ש־\\(u_k = 6\\%\\), זרם הקצר אחרי השנאי הוא בערך 15 kA.",
+    "a": true,
+    "explain": "כן. \\(I_k \\approx I_n / u_k = 909 / 0.06 \\approx 15\\ \\mathrm{kA}\\). את \\(u_k\\) האמיתי לוקחים מהקטלוג של השנאי.",
+    "ref": "short-circuit"
+  },
+  {
+    "q": "הכניסה מהמטבח מובילה לחדר הגנרטורים.",
+    "a": false,
+    "explain": "לא. מהמטבח נכנסים לחדר הלוחות והאל פסק. לחדר הגנרטורים ולחדר השנאי יש פתחים נפרדים אל החוץ.",
+    "ref": "doors"
+  },
+  {
+    "q": "PRP הוא דירוג לעבודה רק בהפסקות חשמל, עד 200 שעות בשנה.",
+    "a": false,
+    "explain": "לא. זה ESP. ב־PRP עובדים בלי הגבלת שעות בעומס משתנה, והממוצע ב־24 שעות עד 70%.",
+    "ref": "ratings"
+  },
+  {
+    "q": "שני הגנרטורים יחד מספקים פחות הספק מהשנאי.",
+    "a": false,
+    "explain": "לא. יחד הם 800 kVA, והשנאי 630 kVA. את ההבדל צריך להסביר מחישוב העומסים.",
+    "ref": "gen-vs-tr"
+  },
+  {
+    "q": "גנרטור של 400 kVA, במקדם הספק 0.8, מספק 320 kW.",
+    "a": true,
+    "explain": "כן. \\(P = 400 \\cdot 0.8 = 320\\ \\mathrm{kW}\\).",
+    "ref": "gen-current"
+  },
+  {
+    "q": "האל פסק מזין את הצרכנים שלו בזמן שהגנרטורים עוד מתניעים.",
+    "a": true,
+    "explain": "כן. הוא מזין מהמצברים בלי הפסקה, עד שהגנרטורים לוקחים את העומס.",
+    "ref": "ups"
+  },
+  {
+    "q": "המיקום של לוחות המשנה בשרטוט הוא סופי.",
+    "a": false,
+    "explain": "לא. מלבן כחול הוא לוח במיקום עקרוני. המיקום והמידות ייקבעו בתכנון המפורט.",
+    "ref": "sub-boards"
+  },
+  {
+    "q": "תוואי ההזנה לאולם הוא כ־62 מ׳ בתוכנית, והכבל עצמו יהיה ארוך יותר.",
+    "a": true,
+    "explain": "כן. סכום הקטעים בתוכנית הוא 62.23 מ׳. הכבל עולה ויורד בין הלוחות לתעלות, ומשאירים בו רזרבה.",
+    "ref": "feeder"
+  }
+]
+</script>
