@@ -1,9 +1,9 @@
-// Checks the content the site is built from: every lesson file exists, every question, concept and
-// defense question points at a real place, every formula renders in KaTeX, and the site offers no file
-// uploads and no file downloads. Run with: node --test
+// Checks the content the site is built from: the catalog, the questions an examiner may ask with their
+// answers and formulas, and that the site has no lessons, no file uploads and no file downloads.
+// Run with: node --test
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { createRequire } from 'node:module';
 
 const root = new URL('../', import.meta.url);
@@ -11,175 +11,87 @@ const read = path => readFileSync(new URL(path, root), 'utf8');
 const katex = createRequire(import.meta.url)('../assets/katex/katex.min.js');
 const catalog = JSON.parse(read('content/catalog.json'));
 
-// ids the app itself puts on its pages
-const RESERVED_IDS = ['app', 'quiz', 'lesson-root', 'lesson-concepts', 'lesson-top', 'podcast', 'toc-sheet', 'toc-sheet-title',
-  'search-input', 'search-panel', 'back-btn', 'home-btn', 'retry', 'learn-heading', 'defense-heading'];
-
 const decode = s => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&');
-const inlineTex = s => [...s.matchAll(/\\\(([\s\S]+?)\\\)/g)].map(m => m[1]);
 const withoutComments = s => s.replace(/<!--[\s\S]*?-->/g, '');
+const invisible = s => [...s.matchAll(/\p{Cf}/gu)].map(m => `U+${m[0].codePointAt(0).toString(16).toUpperCase().padStart(4, '0')} at ${m.index}`);
 
-function parseLesson(source) {
-  const html = withoutComments(source);
-  const quizMatch = html.match(/<script type="application\/json" id="quiz-data">([\s\S]*?)<\/script>/);
-  const selfQs = [...html.matchAll(/<ol class="self-qs">([\s\S]*?)<\/ol>/g)].map(m => m[1]);
-  return {
-    html,
-    ids: [...html.matchAll(/\sid="([^"]+)"/g)].map(m => m[1]),
-    sections: [...html.matchAll(/<section id="([^"]+)" data-title="([^"]+)"/g)].map(m => ({ id: m[1], title: m[2] })),
-    quiz: quizMatch ? JSON.parse(quizMatch[1]) : [],
-    selfQs,
-    defense: selfQs.reduce((n, list) => n + (list.match(/<li\b/g) || []).length, 0),
-    tex: [...html.matchAll(/<(span|div)\b[^>]*\bclass="(?:[^"]*\s)?tex(?:-block)?(?:\s[^"]*)?"[^>]*>([\s\S]*?)<\/\1>/g)].map(m => decode(m[2])),
-    localLinks: [...html.matchAll(/href="#([^"/][^"]*)"/g)].map(m => m[1]),
-    lessonLinks: [...html.matchAll(/href="#\/([^"]*)"/g)].map(m => m[1]),
-    fileLinks: [...html.matchAll(/href="([^"#][^"]*)"/g)].map(m => m[1]).filter(h => !/^(https?:|mailto:)/.test(h)),
-    invisible: [...source.matchAll(/\p{Cf}/gu)].map(m => `U+${m[0].codePointAt(0).toString(16).toUpperCase().padStart(4, '0')} at ${m.index}`)
-  };
-}
+// content/questions.html: the subjects, each a <section id data-title> with its list of questions
+const QUESTIONS = 'content/questions.html';
+const questionsSource = read(QUESTIONS);
+const questionsHtml = withoutComments(questionsSource);
+const SUBJECT = /<section id="([^"]*)" data-title="([^"]*)">([\s\S]*?)<\/section>/g;
+const subjects = [...questionsHtml.matchAll(SUBJECT)].map(m => ({ id: m[1], title: m[2], body: m[3] }));
+const questionsOf = s => [...s.body.matchAll(/<li\b([^>]*)>([\s\S]*?)<\/li>/g)].map(m => ({ attrs: m[1], html: m[2] }));
 
-const lessons = catalog.topics.flatMap(t => t.lessons.map(l => ({ t, l, key: `${t.id}/${l.n}` })));
-const parsed = new Map(lessons.map(({ l, key }) => [key, parseLesson(read(l.file))]));
-
-test('catalog: site, topics, lessons and drawings are complete', () => {
-  assert.ok(catalog.site && catalog.site.title, 'site title');
-  const topicIds = new Set();
-  for (const t of catalog.topics) {
-    assert.match(t.id, /^[a-z0-9-]+$/, `topic id "${t.id}"`);
-    assert.ok(t.id !== 'defense', 'the address #/defense belongs to the page of defense questions');
-    assert.ok(!topicIds.has(t.id), `topic id "${t.id}" appears twice`);
-    topicIds.add(t.id);
-    assert.ok(t.title, `${t.id}: title`);
-    const numbers = new Set();
-    for (const l of t.lessons) {
-      assert.ok(Number.isInteger(l.n) && !numbers.has(l.n), `${t.id}: lesson number ${l.n}`);
-      numbers.add(l.n);
-      assert.ok(l.title, `${t.id}/${l.n}: title`);
-      // a lesson about the project has no date of its own ("date": null)
-      if (l.date !== null) assert.match(l.date, /^\d{4}-\d{2}-\d{2}$/, `${t.id}/${l.n}: date`);
-      assert.ok(existsSync(new URL(l.file, root)), `${l.file} exists`);
-      for (const p of [].concat(l.audio || [])) {
-        const file = typeof p === 'string' ? p : p && p.file;
-        assert.ok(file && existsSync(new URL(file, root)), `${t.id}/${l.n}: podcast ${file} exists`);
-      }
-    }
-  }
+test('catalog: the site and its drawings', () => {
+  assert.ok(catalog.site && catalog.site.title && catalog.site.subtitle, 'site title and subtitle');
+  // the partners asked for questions an examiner may ask, not for lessons
+  for (const key of ['topics', 'lessons', 'concepts']) assert.ok(!(key in catalog), `the site has no ${key}`);
   for (const d of catalog.drawings || []) {
-    assert.ok(d.sheet && d.title, `drawing ${d.file}: sheet and title`);
+    assert.ok(d.sheet && d.title && d.file, `drawing ${d.file}: sheet, title and file`);
     assert.ok(existsSync(new URL(d.file, root)), `drawing ${d.file} exists`);
   }
+  assert.deepEqual(invisible(JSON.stringify(catalog)), [], 'catalog: invisible format characters');
 });
 
-test('lessons: unique ids, titled sections, links that land', () => {
-  for (const [key, p] of parsed) {
-    const seen = new Set();
-    for (const id of p.ids) {
-      assert.ok(!seen.has(id), `${key}: id "${id}" appears twice`);
-      assert.ok(!RESERVED_IDS.includes(id), `${key}: id "${id}" is used by the app`);
-      seen.add(id);
-    }
-    assert.ok(p.sections.length > 0, `${key}: has sections`);
-    for (const link of p.localLinks) assert.ok(seen.has(link), `${key}: link #${link} has no target`);
-    // a lesson is shown inside index.html, so a link to a file is relative to the site's root
-    for (const link of p.fileLinks) assert.ok(existsSync(new URL(link, root)), `${key}: link ${link} goes to a file that does not exist`);
+test('content: the catalog and the questions, and no lessons', () => {
+  assert.deepEqual(readdirSync(new URL('content/', root)).sort(), ['catalog.json', 'questions.html']);
+});
+
+test('questions: subjects with an id and a title, each a list of questions', () => {
+  assert.ok(subjects.length > 0, 'at least one subject');
+  assert.equal(questionsHtml.replace(SUBJECT, '').trim(), '', 'everything is inside a subject');
+  const ids = new Set();
+  for (const s of subjects) {
+    // a subject's address is #/defense/<id>
+    assert.match(s.id, /^[a-z0-9]+(-[a-z0-9]+)*$/, `subject id "${s.id}"`);
+    assert.ok(!ids.has(s.id), `subject id "${s.id}" appears twice`);
+    ids.add(s.id);
+    assert.ok(s.title.trim(), `${s.id}: title`);
+    // the list, and after it where the subject's numbers come from, if anything
+    assert.match(s.body, /^\s*<ol class="self-qs">[\s\S]*<\/ol>\s*(<p class="defense-sources">[\s\S]*?<\/p>\s*)?$/, `${s.id}: a list of questions, then its sources if any`);
   }
+  // right-to-left marks and the like are invisible in an editor and change how text is shown; <bdi> does that job
+  assert.deepEqual(invisible(questionsSource), [], `${QUESTIONS}: invisible format characters`);
 });
 
-test('lessons: links to other lessons land, and no invisible direction marks', () => {
-  for (const [key, p] of parsed) {
-    for (const link of p.lessonLinks) {
-      if (link === '' || link === 'defense') continue;
-      const [topicId, n, anchor] = link.split('/');
-      const target = parsed.get(`${topicId}/${n}`);
-      assert.ok(target, `${key}: link #/${link} goes to a lesson that does not exist`);
-      if (anchor) assert.ok(target.ids.includes(anchor), `${key}: link #/${link} has no target`);
-    }
-    // right-to-left marks and the like are invisible in an editor and change how text is shown; <bdi> does that job
-    assert.deepEqual(p.invisible, [], `${key}: invisible format characters`);
-  }
-});
-
-test('defense questions: each with an answer and a place that explains it, counted right in the catalog', () => {
-  for (const { l, key } of lessons) {
-    const p = parsed.get(key);
-    // the home page counts them from the catalog, the defense page from the lessons
-    assert.equal(p.defense, l.defense || 0, `${key}: "defense" in the catalog is ${l.defense}, the lesson has ${p.defense}`);
-    for (const list of p.selfQs) {
-      for (const [, attrs, item] of list.matchAll(/<li\b([^>]*)>([\s\S]*?)<\/li>/g)) {
-        assert.match(item, /^<p>[\s\S]+?<\/p><details><summary>תשובה<\/summary><p>[\s\S]+<\/p><\/details>$/, `${key}: a question, then its answer folded under "תשובה"`);
-        // the questions of all lessons are also shown together on one page, where an id would repeat
-        assert.doesNotMatch(item, /\sid="/, `${key}: no ids inside a defense question`);
-        // the defense page links each question to the part of the lesson that explains its answer
-        const ref = attrs.match(/^\s+data-ref="([^"]+)"\s*$/);
-        assert.ok(ref, `${key}: <li${attrs}> names the place that explains the answer in data-ref, and nothing else`);
-        assert.ok(p.ids.includes(ref[1]), `${key}: data-ref "${ref[1]}" exists in the lesson`);
-      }
-    }
-  }
-});
-
-test('questions: yes or no, with an explanation and a place in the lesson', () => {
-  for (const [key, p] of parsed) {
-    assert.ok(p.quiz.length > 0, `${key}: has questions`);
-    const ids = new Set(p.ids);
-    p.quiz.forEach((q, i) => {
-      const at = `${key} question ${i + 1}`;
-      assert.ok(typeof q.q === 'string' && q.q.trim(), `${at}: text`);
-      assert.equal(typeof q.a, 'boolean', `${at}: answer is true (yes) or false (no)`);
-      assert.ok(typeof q.explain === 'string' && q.explain.trim(), `${at}: explanation`);
-      assert.ok(ids.has(q.ref), `${at}: ref "${q.ref}" exists in the lesson`);
+test('questions: each a question, then its answer folded under "תשובה"', () => {
+  for (const s of subjects) {
+    const list = s.body.match(/<ol class="self-qs">([\s\S]*)<\/ol>/)[1];
+    assert.equal(list.replace(/<li\b[^>]*>[\s\S]*?<\/li>/g, '').trim(), '', `${s.id}: the list holds only questions`);
+    const questions = questionsOf(s);
+    assert.ok(questions.length > 0, `${s.id}: has questions`);
+    questions.forEach((q, i) => {
+      const at = `${s.id} question ${i + 1}`;
+      // the site gives each question its id, for the address #/defense/<subject>/<n>
+      assert.equal(q.attrs, '', `${at}: <li> with nothing in it`);
+      assert.doesNotMatch(q.html, /\sid="/, `${at}: no ids inside a question`);
+      assert.match(q.html, /^<p>[\s\S]+?<\/p><details><summary>תשובה<\/summary><p>[\s\S]+<\/p><\/details>$/, `${at}: a question, then its answer`);
     });
   }
 });
 
-test('concepts: unique terms that point to a real place', () => {
-  const terms = new Set();
-  for (const c of catalog.concepts) {
-    assert.ok(!terms.has(c.term), `concept "${c.term}" appears twice`);
-    terms.add(c.term);
-    assert.ok(c.def && c.def.trim(), `${c.term}: definition`);
-    assert.ok(!/\p{Cf}/u.test(JSON.stringify(c)), `${c.term}: invisible format characters`);
-    assert.ok(Array.isArray(c.aliases), `${c.term}: aliases is a list`);
-    const places = Array.isArray(c.where) ? c.where : [c.where];
-    assert.ok(places.length > 0, `${c.term}: has a place`);
-    const lessonsSeen = new Set();
-    for (const where of places) {
-      const [topicId, n, anchor] = where.split('/');
-      const key = `${topicId}/${n}`;
-      assert.ok(!lessonsSeen.has(key), `${c.term}: two places in ${key}`);
-      lessonsSeen.add(key);
-      const p = parsed.get(key);
-      assert.ok(p, `${c.term}: lesson ${key} exists`);
-      assert.ok(p.ids.includes(anchor), `${c.term}: "${anchor}" exists in ${key}`);
-    }
+test('questions: links land', () => {
+  const routes = new Set(['#/', '#/defense']);
+  for (const s of subjects) {
+    routes.add(`#/defense/${s.id}`);
+    questionsOf(s).forEach((q, i) => routes.add(`#/defense/${s.id}/${i + 1}`));
   }
-});
-
-test('drawings in lessons: SVG drawn anew, each one described', () => {
-  for (const [key, p] of parsed) {
-    assert.doesNotMatch(p.html, /<img\b/, `${key}: a drawing is drawn as SVG, not put in as a picture`);
-    for (const [svg] of p.html.matchAll(/<svg\b[^>]*>/g)) {
-      assert.match(svg, /\srole="img"/, `${key}: ${svg.slice(0, 60)} has role="img"`);
-      assert.match(svg, /\saria-label="[^"]{20,}"/, `${key}: ${svg.slice(0, 60)} says in words what it shows`);
-    }
+  for (const [, href] of questionsHtml.matchAll(/href="([^"]*)"/g)) {
+    if (/^https?:/.test(href)) continue;
+    if (href.startsWith('#')) assert.ok(routes.has(href), `link ${href}: the site has the home page and the questions`);
+    else assert.ok(existsSync(new URL(href, root)), `link ${href} goes to a file that does not exist`);
   }
 });
 
 test('formulas: every piece of TeX renders', () => {
-  const all = [];
-  for (const [key, p] of parsed) {
-    p.tex.forEach(t => all.push([key, t]));
-    p.quiz.forEach((q, i) => [...inlineTex(q.q), ...inlineTex(q.explain)].forEach(t => all.push([`${key} question ${i + 1}`, t])));
-  }
-  catalog.concepts.forEach(c => inlineTex(c.def).forEach(t => all.push([`concept ${c.term}`, t])));
+  const all = [...questionsHtml.matchAll(/<(span|div)\b[^>]*\bclass="(?:[^"]*\s)?tex(?:-block)?(?:\s[^"]*)?"[^>]*>([\s\S]*?)<\/\1>/g)].map(m => decode(m[2]));
   assert.ok(all.length > 0);
-  for (const [where, t] of all) {
-    assert.doesNotThrow(() => katex.renderToString(t, { throwOnError: true }), `${where}: ${t}`);
-  }
+  for (const t of all) assert.doesNotThrow(() => katex.renderToString(t, { throwOnError: true }), t);
 });
 
 // the content is prepared inside the site; visitors neither upload files nor download them
-const PAGES = ['index.html', 'assets/app.js', ...catalog.topics.flatMap(t => t.lessons.map(l => l.file)), ...(catalog.drawings || []).map(d => d.file)];
+const PAGES = ['index.html', 'assets/app.js', QUESTIONS, ...(catalog.drawings || []).map(d => d.file)];
 
 test('the site has no file uploads and no file downloads', () => {
   for (const page of PAGES) {
@@ -191,8 +103,7 @@ test('the site has no file uploads and no file downloads', () => {
 
 test('the drawing pages lead back to the site', () => {
   for (const d of catalog.drawings || []) {
-    const source = read(d.file);
-    assert.match(source, /href="\.\.\/#\/"/, `${d.file}: a link back to the site`);
+    assert.match(read(d.file), /href="\.\.\/#\/"/, `${d.file}: a link back to the site`);
   }
 });
 
