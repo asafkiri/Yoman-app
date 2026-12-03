@@ -1,9 +1,11 @@
 /* הפרויקט שלנו: the whole site in one script, built on the study site at asafkiri.github.io/english.
    content/catalog.json holds the site's name, the stage the project is at and the drawings;
-   content/questions.html holds the questions an examiner may ask, by subject (see README.md).
-   The site has no lessons: only the questions with their short answers, and the drawings.
+   content/questions.html holds the questions an examiner may ask, by subject (see README.md);
+   content/products.json holds the product data, a folder of reference data from the partners' product booklet.
+   The site has no lessons: only the questions with their short answers, the product data and the drawings.
    Addresses: #/ home, #/defense every question on one page,
-   #/defense/<subject> and #/defense/<subject>/<n> the same page at a subject or at one question. */
+   #/defense/<subject> and #/defense/<subject>/<n> the same page at a subject or at one question,
+   #/products the product data, and #/products/<n> the same page at one item. */
 (function () {
   'use strict';
 
@@ -17,7 +19,9 @@
   let catalog = null;
   let subjects = [];      // [{id, title, questions: [{html, ask, answer}], sources}]
   let entries = [];       // every question, folded for search
-  let onDefense = false;  // the page of questions is on screen
+  let products = null;    // {title, booklet, products: [{kind, model, codes, qty, unit, feed, check, notes, spec, final, source}]}
+  let items = [];         // every product, folded for search
+  let onPage = null;      // "defense" or "products" while that page is on screen
 
   /* ---------- small helpers */
 
@@ -33,29 +37,68 @@
     });
   }
 
-  // Ranges and amounts with Latin units ("630 kVA", "3.00 × 4.00", "C01–C03") read left to right.
-  // Inside Hebrew text the bidi algorithm would turn "3.00 × 4.00" around, so each such run is isolated in <bdi dir="ltr">.
-  // A point or a comma belongs to the run only between two characters of it: the comma in "A-01, גרסה" stays in the sentence.
-  const LTR_RUN = /[A-Za-z\d](?:[\w²³°Ωµ]|[.,](?=\w))*(?:\s?[–\-×]\s?[A-Za-z\d](?:[\w²³°Ωµ]|[.,](?=\w))*)+(?:\s[A-Za-zΩµ][A-Za-z²³\/Ω]*)?|\d(?:\d|[.,](?=\d))*\s[A-Za-zΩµ][A-Za-z²³\/Ω]*/g;
+  // Numbers with Latin units and Latin data inside Hebrew read left to right: "630 kVA", "5.40 × 3.00", "+4°C",
+  // "400 V / 50 Hz / 3N", "P1 = 11/0.933". The bidi algorithm would turn some of them around, so each run of words
+  // with no Hebrew letter in it and a digit in it is isolated in <bdi dir="ltr">. Punctuation at the edges of a run
+  // belongs to the sentence (the comma in "A-01, גרסה"), and so does a bracket whose pair is outside the run.
+  const LTR_RUN = /[^\s֐-׿]+(?:\s+[^\s֐-׿]+)*/g;
+  const HEBREW = /[א-ת]/;
+  const LIST_BREAK = /[,;]\s+(?=[^\s,;]*\d)/g;
+  const EDGE = /[.,;:!?·|/—–…]/;
   const NOT_PROSE = '.katex, .tex-raw, svg, script, style, bdi, code, pre, textarea';
+  const OPEN = '([{', CLOSE = ')]}';
+  const tally = (s, c) => s.split(c).length - 1;
+  // a bracket with more of its kind than of its pair in the part
+  function unpaired(part, c) {
+    const i = OPEN.indexOf(c), j = CLOSE.indexOf(c);
+    if (i >= 0) return tally(part, c) > tally(part, CLOSE[i]);
+    if (j >= 0) return tally(part, c) > tally(part, OPEN[j]);
+    return false;
+  }
+  // [start, end) of the part of a run that reads left to right
+  function ltrPart(run) {
+    let start = 0, end = run.length;
+    while (start < end) {
+      const part = run.slice(start, end), first = run[start], last = run[end - 1];
+      if (/\s/.test(first) || EDGE.test(first) || CLOSE.includes(first) || unpaired(part, first)) start++;
+      else if (/\s/.test(last) || EDGE.test(last) || OPEN.includes(last) || unpaired(part, last)) end--;
+      else break;
+    }
+    return [start, end];
+  }
   function isolateNumbers(root) {
     const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
     const nodes = [];
     for (let n = walker.nextNode(); n; n = walker.nextNode()) {
-      LTR_RUN.lastIndex = 0;
-      if (/\d/.test(n.data) && LTR_RUN.test(n.data) && !n.parentElement.closest(NOT_PROSE)) nodes.push(n);
+      if (/\d/.test(n.data) && !n.parentElement.closest(NOT_PROSE)) nodes.push(n);
     }
     for (const node of nodes) {
       const text = node.data, frag = document.createDocumentFragment();
+      const hebrew = HEBREW.test(text);
       let last = 0;
       for (const m of text.matchAll(LTR_RUN)) {
-        if (!/\d/.test(m[0])) continue;
-        frag.append(text.slice(last, m.index));
-        const bdi = document.createElement('bdi');
-        bdi.dir = 'ltr';
-        bdi.textContent = m[0];
-        frag.append(bdi);
-        last = m.index + m[0].length;
+        // in a Hebrew sentence "50 kW, 400 V" is a list: each value reads left to right, and the list right to left
+        const pieces = [];
+        let from = 0;
+        if (hebrew) for (const b of m[0].matchAll(LIST_BREAK)) { pieces.push([from, b.index]); from = b.index + b[0].length; }
+        pieces.push([from, m[0].length]);
+        for (const [a, z] of pieces) {
+          let [s, e] = ltrPart(m[0].slice(a, z));
+          s += a; e += a;
+          // the hyphen in "ל-50 kW" joins the Hebrew letter to the number
+          if (m[0][s] === '-' && HEBREW.test(text[m.index + s - 1] || '')) s++;
+          const run = m[0].slice(s, e);
+          if (!/\d/.test(run)) continue;
+          frag.append(text.slice(last, m.index + s));
+          const bdi = document.createElement('bdi');
+          bdi.dir = 'ltr';
+          // a short run, like a number with its unit, stays on one line; in a longer one a line may break,
+          // but not between a number and the unit after it ("0.892808 kW")
+          if (run.length <= 18) bdi.className = 'no-break';
+          bdi.textContent = run.replace(/(\d) (?=[A-Za-zµΩ°])/g, '$1 ');
+          frag.append(bdi);
+          last = m.index + e;
+        }
       }
       if (!last) continue;
       frag.append(text.slice(last));
@@ -78,7 +121,9 @@
     calendar: '<rect x="4" y="5.5" width="16" height="14.5" rx="2.5"/><path d="M4 10.5h16M8.5 3.5v4M15.5 3.5v4"/>',
     ruler: '<path d="M3.5 3.5v17h17z"/><path d="M7.5 11.5v5h5"/>',
     building: '<path d="M3.5 20.5h17M5.5 20.5V9l6.5-4.5L18.5 9v11.5"/><path d="M9.5 20.5v-5h5v5"/>',
-    mic: '<rect x="9" y="3.5" width="6" height="10.5" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5v3M8.5 20.5h7"/>'
+    mic: '<rect x="9" y="3.5" width="6" height="10.5" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5v3M8.5 20.5h7"/>',
+    box: '<path d="M3.5 7.5 12 3.5l8.5 4v9L12 20.5l-8.5-4z"/><path d="M3.5 7.5 12 11.5l8.5-4M12 11.5v9"/>',
+    alert: '<path d="M12 4 2.8 19.5h18.4z"/><path d="M12 10v4.2M12 16.8v.2"/>'
   };
   const icon = (name, cls) => `<svg class="ico${cls ? ' ' + cls : ''}" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${ICONS[name]}</svg>`;
 
@@ -132,12 +177,13 @@
   }
 
   function showHome() {
-    onDefense = false;
+    onPage = null;
     setTitle(null);
     setChrome('home');
     const site = catalog.site;
     const drawings = catalog.drawings || [];
     const total = subjects.reduce((sum, s) => sum + s.questions.length, 0);
+    const kinds = products.products.length;
     app.innerHTML = `
       <header class="home-hero">
         <p class="hero-hello">${greeting()}</p>
@@ -146,17 +192,19 @@
         <span class="hero-emblem" aria-hidden="true">${icon('building')}</span>
         <ul class="hero-stats">
           <li><b>${total}</b> ${total === 1 ? 'שאלה' : 'שאלות'} להגנה</li>
-          <li><b>${subjects.length}</b> ${subjects.length === 1 ? 'נושא' : 'נושאים'}</li>
+          <li><b>${kinds}</b> ${kinds === 1 ? 'מוצר' : 'מוצרים'} בנתוני העזר</li>
           ${drawings.length ? `<li><b>${drawings.length}</b> ${drawings.length === 1 ? 'שרטוט' : 'שרטוטים'}</li>` : ''}
         </ul>
       </header>
       ${site.stage ? `<p class="project-stage">${icon('calendar')}<span><b>השלב עכשיו:</b> ${esc(site.stage)}</span></p>` : ''}
       <div class="home-groups">
-        <section aria-labelledby="defense-heading">
-          <h2 id="defense-heading">שאלות שהבוחן יכול לשאול</h2>
+        <section aria-labelledby="folders-heading">
+          <h2 id="folders-heading">התיקיות</h2>
           <div class="folder-grid">
-            ${subjects.map(s => folderTile(`#/defense/${s.id}`, 'purple', icon('mic'), 'שאלות להגנה', s.title,
-              `${count(s.questions.length, 'שאלה אחת', 'שאלות')} עם תשובות`)).join('')}
+            ${folderTile('#/defense', 'purple', icon('mic'), 'שאלות להגנה', 'שאלות שהבוחן יכול לשאול',
+              `${count(total, 'שאלה אחת', 'שאלות')} עם תשובות, ${subjects.length === 1 ? 'בנושא אחד' : `ב־${subjects.length} נושאים`}`)}
+            ${folderTile('#/products', 'teal', icon('box'), 'נתוני עזר', products.title,
+              `${count(kinds, 'מוצר אחד', 'מוצרים')}: כמות, הספק ונתוני היצרן`)}
           </div>
         </section>
         ${drawings.length ? `<section aria-labelledby="drawings-heading">
@@ -183,8 +231,8 @@
   function showDefense(place) {
     setTitle('שאלות שהבוחן יכול לשאול');
     // a move inside the page keeps the answers that are open
-    if (onDefense && document.getElementById('defense-top')) { goToPlace(place); return; }
-    onDefense = true;
+    if (onPage === 'defense' && document.getElementById('defense-top')) { goToPlace(place); return; }
+    onPage = 'defense';
     setChrome('other', { href: '#/', label: 'חזרה לדף הבית' });
     const total = subjects.reduce((sum, s) => sum + s.questions.length, 0);
     const where = subjects.length === 1 ? 'בנושא אחד' : `ב־${subjects.length} נושאים`;
@@ -208,6 +256,72 @@
     goToPlace(place);
   }
 
+  // the product data, item by item, in the order of the booklet; n: the item to show, or nothing for the top of the page
+  const CHECKS = {
+    diff: ['הבדל בין מקורות', 'נמצא הבדל בין הטבלה למקור, או בין מקורות היצרן'],
+    assume: ['הנחת תכנון', 'חלק מהנתונים הם הנחת תכנון או טעונים השלמה']
+  };
+  function showProducts(n) {
+    setTitle(products.title);
+    const place = n ? `p-${n}` : null;
+    // a move inside the page keeps the items that are open
+    if (onPage === 'products' && document.getElementById('products-top')) { openItem(place); goToPlace(place); return; }
+    onPage = 'products';
+    setChrome('other', { href: '#/', label: 'חזרה לדף הבית' });
+    const list = products.products;
+    const checks = list.map((p, i) => ({ p, n: i + 1 })).filter(x => CHECKS[x.p.check]);
+    app.innerHTML = `
+      <header class="page-head topic-head" id="products-top" style="--accent: var(--teal)">
+        <span class="topic-icon" aria-hidden="true">${icon('box')}</span>
+        <div>
+          <h1 tabindex="-1">${esc(products.title)}</h1>
+          <p class="muted">${count(list.length, 'מוצר אחד', 'מוצרים')} · נתוני עזר</p>
+        </div>
+      </header>
+      <p class="defense-intro">מתוך ״${esc(products.booklet)}״. הכמות וההספק ליחידה הם כפי שנרשמו בטבלת ההספקים A.7, וטבלת ההספקים עוד משתנה. ליד כל מוצר: נתוני היצרן, מה מסומן במפרט, ומאיפה הנתון. בגופי התאורה כתוב גם מה נקבע בתכנון התאורה הסופי.</p>
+      ${checks.length ? `<section class="product-checks" aria-labelledby="checks-heading">
+        <h2 id="checks-heading">${icon('alert')}מה עוד צריך לבדוק</h2>
+        <ul>${checks.map(({ p, n }) => `<li><a href="#/products/${n}">${n} · ${esc(p.kind)}</a>: ${CHECKS[p.check][0]}</li>`).join('')}</ul>
+      </section>` : ''}
+      <ol class="product-list">${list.map(productCard).join('')}</ol>`;
+    isolateNumbers(app);
+    openItem(place);
+    goToPlace(place);
+  }
+
+  function productCard(p, i) {
+    const n = i + 1;
+    return `<li class="card product" id="p-${n}">
+      <div class="product-head">
+        <span class="lesson-num">${n}</span>
+        <div class="product-name">
+          <h2>${esc(p.kind)}</h2>
+          <p class="product-model"><bdi dir="ltr">${esc(p.model)}</bdi></p>
+        </div>
+      </div>
+      <dl class="product-facts">
+        <div><dt>כמות בטבלה</dt><dd>${p.qty}</dd></div>
+        <div><dt>הספק ליחידה</dt><dd>${esc(p.unit)}</dd></div>
+        <div><dt>הזנה</dt><dd>${esc(p.feed)}</dd></div>
+      </dl>
+      <p class="chips product-codes" aria-label="קודים בטבלה">${p.codes.map(c => `<span class="chip"><bdi dir="ltr">${esc(c)}</bdi></span>`).join('')}</p>
+      ${CHECKS[p.check] ? `<p class="product-check">${icon('alert')}<span>${CHECKS[p.check][1]}</span></p>` : ''}
+      ${p.final ? `<p class="product-final">${esc(p.final)}</p>` : ''}
+      <details class="product-more">
+        <summary>נתוני היצרן והמקור</summary>
+        <ul>${p.notes.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+        ${(p.spec || []).map(x => `<p class="product-spec"><b>מסומן במפרט:</b> ${esc(x)}</p>`).join('')}
+        <p class="product-source">מקור: ${esc(p.source)}</p>
+      </details>
+    </li>`;
+  }
+
+  // an item reached from its address or from search opens its details
+  function openItem(place) {
+    const details = place && document.querySelector(`#${place} details`);
+    if (details) details.open = true;
+  }
+
   // shows a place on the page and lights it up for a moment; no place: the top of the page
   function goToPlace(place) {
     const el = place && document.getElementById(place);
@@ -220,13 +334,13 @@
   }
 
   function showNotFound() {
-    onDefense = false;
+    onPage = null;
     setTitle('לא נמצא');
     setChrome('other', { href: '#/', label: 'חזרה לדף הבית' });
     app.innerHTML = `<section class="empty-state">
       <div class="empty-emoji" aria-hidden="true">🧭</div>
       <h1 tabindex="-1">הדף הזה לא קיים</h1>
-      <p class="muted">ייתכן שהקישור השתנה. כל השאלות מחכות בדף הבית.</p>
+      <p class="muted">ייתכן שהקישור השתנה. השאלות ונתוני המוצרים מחכים בדף הבית.</p>
       <a class="btn" href="#/">${icon('home')}לדף הבית</a>
     </section>`;
     window.scrollTo(0, 0);
@@ -297,7 +411,25 @@
       const b = findIn(e.answerFolded, q);
       if (b) inAnswer.push({ e, term: esc(e.ask), snippet: marked(e.answer, b, true) });
     }
-    return inAsk.concat(inAnswer).slice(0, 8);
+    return inAsk.concat(inAnswer);
+  }
+  // the product data: what the item is, its model and its codes, then its notes
+  function indexProducts() {
+    items = products.products.map((p, i) => {
+      const head = `${p.kind} · ${p.model} · ${p.codes.join(' ')}`;
+      const body = [p.final || '', ...p.notes, ...(p.spec || [])].join(' ').trim();
+      return { p, n: i + 1, head, body, headFolded: normalize(head), bodyFolded: normalize(body) };
+    });
+  }
+  function searchProducts(q) {
+    const inHead = [], inBody = [];
+    for (const e of items) {
+      const a = findIn(e.headFolded, q);
+      if (a) { inHead.push({ e, term: marked(e.head, a, e.head.length > 90), snippet: '' }); continue; }
+      const b = findIn(e.bodyFolded, q);
+      if (b) inBody.push({ e, term: esc(`${e.p.kind} · ${e.p.model}`), snippet: marked(e.body, b, true) });
+    }
+    return inHead.concat(inBody);
   }
 
   let active = -1;
@@ -305,12 +437,18 @@
     const raw = searchInput.value;
     const q = norm(raw);
     if (q.length < 2) { closeSearch(); return; }
-    const found = searchQuestions(q);
-    searchPanel.innerHTML = found.length
-      ? '<div class="sp-group">שאלות</div>' + found.map(({ e, term, snippet }) =>
-        `<a class="sp-item" role="option" href="#/defense/${esc(e.s.id)}/${e.n}">
+    // eight results at most; the product data gets at least three places when it has them
+    const asked = searchQuestions(q), listed = searchProducts(q);
+    const shownProducts = listed.slice(0, Math.min(listed.length, Math.max(3, 8 - asked.length)));
+    const shownQuestions = asked.slice(0, 8 - shownProducts.length);
+    const item = (href, term, snippet, where) => `<a class="sp-item" role="option" href="${href}">
           <span class="sp-term">${term}</span>${snippet ? `<span class="sp-snippet">${snippet}</span>` : ''}
-          <span class="sp-where">${esc(e.s.title)} · שאלה ${e.n}</span></a>`).join('')
+          <span class="sp-where">${where}</span></a>`;
+    searchPanel.innerHTML = shownQuestions.length || shownProducts.length
+      ? (shownQuestions.length ? '<div class="sp-group">שאלות</div>' + shownQuestions.map(({ e, term, snippet }) =>
+          item(`#/defense/${esc(e.s.id)}/${e.n}`, term, snippet, `${esc(e.s.title)} · שאלה ${e.n}`)).join('') : '')
+        + (shownProducts.length ? `<div class="sp-group">${esc(products.title)}</div>` + shownProducts.map(({ e, term, snippet }) =>
+          item(`#/products/${e.n}`, term, snippet, `מוצר ${e.n} · <bdi dir="ltr">${esc(e.p.codes.slice(0, 3).join(', '))}${e.p.codes.length > 3 ? ', …' : ''}</bdi>`)).join('') : '')
       : `<div class="sp-empty">לא נמצא ״${esc(raw.trim())}״. אפשר לנסות מילה קצרה יותר, או מילה אחרת.</div>`;
     isolateNumbers(searchPanel);
     searchPanel.hidden = false;
@@ -374,6 +512,12 @@
       return showNotFound();
     }
     if (!parts.length) return showHome();
+    if (parts[0] === 'products') {
+      if (parts.length === 1) return showProducts(null);
+      const n = Number(parts[1]);
+      if (parts.length > 2 || !Number.isInteger(n) || n < 1 || n > products.products.length) return showNotFound();
+      return showProducts(n);
+    }
     if (parts[0] !== 'defense' || parts.length > 3) return showNotFound();
     if (parts.length === 1) return showDefense(null);
     const subject = subjects.find(s => s.id === parts[1]);
@@ -391,11 +535,13 @@
 
   const get = (url, as) => fetch(url, { cache: 'no-cache' })
     .then(r => { if (!r.ok) throw new Error(String(r.status)); return r[as](); });
-  Promise.all([get('content/catalog.json', 'json'), get('content/questions.html', 'text')])
-    .then(([data, questions]) => {
+  Promise.all([get('content/catalog.json', 'json'), get('content/questions.html', 'text'), get('content/products.json', 'json')])
+    .then(([data, questions, productData]) => {
       catalog = data;
       subjects = readQuestions(questions);
+      products = productData;
       indexQuestions();
+      indexProducts();
       document.querySelector('.brand-text').textContent = catalog.site.title;
       route();
     })

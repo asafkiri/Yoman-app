@@ -1,4 +1,4 @@
-// Checks the content the site is built from: the catalog, the questions an examiner may ask with their
+// Checks the content the site is built from: the catalog, the product data, the questions an examiner may ask with their
 // answers and formulas, and that the site has no lessons, no file uploads and no file downloads.
 // Run with: node --test
 import { test } from 'node:test';
@@ -34,8 +34,37 @@ test('catalog: the site and its drawings', () => {
   assert.deepEqual(invisible(JSON.stringify(catalog)), [], 'catalog: invisible format characters');
 });
 
-test('content: the catalog and the questions, and no lessons', () => {
-  assert.deepEqual(readdirSync(new URL('content/', root)).sort(), ['catalog.json', 'questions.html']);
+test('content: the catalog, the questions and the product data, and no lessons', () => {
+  assert.deepEqual(readdirSync(new URL('content/', root)).sort(), ['catalog.json', 'products.json', 'questions.html']);
+});
+
+// content/products.json: reference data from the partners' product booklet, item by item, as plain text
+const PRODUCTS = 'content/products.json';
+const productData = JSON.parse(read(PRODUCTS));
+const KEYS = ['kind', 'model', 'codes', 'qty', 'unit', 'feed', 'check', 'notes', 'spec', 'final', 'source'];
+
+test('product data: each item with its codes, quantity, power, feed, notes and source', () => {
+  assert.ok(productData.title && productData.booklet, 'title and booklet');
+  assert.ok(Array.isArray(productData.products) && productData.products.length > 0, 'items');
+  productData.products.forEach((p, i) => {
+    const at = `item ${i + 1}`;
+    for (const key of Object.keys(p)) assert.ok(KEYS.includes(key), `${at}: unknown field ${key}`);
+    for (const key of ['kind', 'model', 'source']) assert.ok(typeof p[key] === 'string' && p[key].trim(), `${at}: ${key}`);
+    assert.ok(Array.isArray(p.codes) && p.codes.length > 0, `${at}: codes`);
+    for (const c of p.codes) assert.match(c, /^[A-Z][A-Z0-9_-]*$/, `${at}: code ${c}`);
+    assert.ok(Number.isInteger(p.qty) && p.qty > 0, `${at}: quantity`);
+    assert.match(p.unit, /^\d+(\.\d+)? kW$/, `${at}: power per unit`);
+    assert.ok(['חד־מופעי', 'תלת־מופעי'].includes(p.feed), `${at}: feed`);
+    assert.ok(p.check === undefined || ['diff', 'assume'].includes(p.check), `${at}: check`);
+    assert.ok(Array.isArray(p.notes) && p.notes.length > 0, `${at}: notes`);
+    assert.ok(p.spec === undefined || (Array.isArray(p.spec) && p.spec.length > 0), `${at}: spec`);
+    assert.ok(p.final === undefined || (typeof p.final === 'string' && p.final.trim()), `${at}: final`);
+  });
+  // plain text: the site escapes it and isolates Latin and numbers by itself; no links to files or to anything else
+  const text = JSON.stringify(productData);
+  assert.doesNotMatch(text, /<[a-z/]/i, 'no markup');
+  assert.doesNotMatch(text, /https?:|www\.[^,\s]*\.(pdf|docx?|xlsx?|dwg|zip)\b/i, 'no links');
+  assert.deepEqual(invisible(text), [], `${PRODUCTS}: invisible format characters`);
 });
 
 test('questions: subjects with an id and a title, each a list of questions', () => {
@@ -72,14 +101,15 @@ test('questions: each a question, then its answer folded under "תשובה"', ()
 });
 
 test('questions: links land', () => {
-  const routes = new Set(['#/', '#/defense']);
+  const routes = new Set(['#/', '#/defense', '#/products']);
   for (const s of subjects) {
     routes.add(`#/defense/${s.id}`);
     questionsOf(s).forEach((q, i) => routes.add(`#/defense/${s.id}/${i + 1}`));
   }
+  productData.products.forEach((p, i) => routes.add(`#/products/${i + 1}`));
   for (const [, href] of questionsHtml.matchAll(/href="([^"]*)"/g)) {
     if (/^https?:/.test(href)) continue;
-    if (href.startsWith('#')) assert.ok(routes.has(href), `link ${href}: the site has the home page and the questions`);
+    if (href.startsWith('#')) assert.ok(routes.has(href), `link ${href}: the site has the home page, the questions and the product data`);
     else assert.ok(existsSync(new URL(href, root)), `link ${href} goes to a file that does not exist`);
   }
 });
@@ -91,7 +121,7 @@ test('formulas: every piece of TeX renders', () => {
 });
 
 // the content is prepared inside the site; visitors neither upload files nor download them
-const PAGES = ['index.html', 'assets/app.js', QUESTIONS, ...(catalog.drawings || []).map(d => d.file)];
+const PAGES = ['index.html', 'assets/app.js', QUESTIONS, PRODUCTS, ...(catalog.drawings || []).map(d => d.file)];
 
 test('the site has no file uploads and no file downloads', () => {
   for (const page of PAGES) {
