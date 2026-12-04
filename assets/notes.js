@@ -1,4 +1,4 @@
-// Per-browser project checklist. Never put note contents in links, requests or the shared search index.
+// Shared notes and the pre-existing private notes stored on this device.
 const ProjectNotes = (() => {
   'use strict';
   const key = 'yoman-app.project-notes.v1';
@@ -22,19 +22,26 @@ const ProjectNotes = (() => {
 
   function summary() {
     try {
-      const n = read().filter(item => !item.done).length;
-      return n ? (n === 1 ? 'משימה אחת פתוחה במכשיר הזה' : n + ' משימות פתוחות במכשיר הזה') : 'רשימה אישית במכשיר הזה בלבד';
-    } catch { return 'יש לבדוק את השמירה במכשיר הזה'; }
+      const count = read().filter(note => !note.done).length;
+      if (count === 1) return 'משימה אחת פתוחה במכשיר הזה';
+      if (count) return count + ' משימות פתוחות במכשיר הזה';
+    } catch { /* The local view shows storage failures. */ }
+    return 'רשימה משותפת והערות במכשיר';
   }
 
-  function show(root, icon) {
+  function show(root, icon, shared = true) {
     root.innerHTML = `
       <header class="page-head topic-head" style="--accent:var(--amber)">
         <span class="topic-icon" aria-hidden="true">${icon}</span>
         <div><h1 tabindex="-1">הערות ומשימות</h1><p class="muted">תיקונים שזכרנו והערות שקיבלנו מהמנחה</p></div>
       </header>
       <section class="project-notes" aria-label="רשימת המעקב">
-        <p class="notes-privacy"><strong>רק במכשיר ובדפדפן הזה.</strong> ההערות לא נשלחות לאתר, לא מסתנכרנות עם השותף ולא נכנסות לספר הפרויקט. מי שמשתמש באותו דפדפן יכול לקרוא אותן. ניקוי נתוני האתר או סיום גלישה פרטית עלולים למחוק אותן.</p>
+        <nav class="note-actions" aria-label="בחירת רשימה">
+          <button type="button" data-mode ${shared ? '' : 'hidden'}>הערות במכשיר הזה</button>
+          <button type="button" data-mode ${shared ? 'hidden' : ''}>הערות משותפות</button>
+        </nav>
+        <p data-cloud-status class="muted" role="status" ${shared ? '' : 'hidden'}></p>
+        <p class="notes-privacy" ${shared ? 'hidden' : ''}><strong>רק במכשיר ובדפדפן הזה.</strong> ההערות לא נשלחות לאתר, לא מסתנכרנות עם השותף ולא נכנסות לספר הפרויקט. מי שמשתמש באותו דפדפן יכול לקרוא אותן. ניקוי נתוני האתר או סיום גלישה פרטית עלולים למחוק אותן.</p>
         <button type="button" class="note-primary" data-new>＋ הוספת הערה</button>
         <form class="note-form" hidden autocomplete="off">
           <h2>הערה חדשה</h2>
@@ -52,7 +59,7 @@ const ProjectNotes = (() => {
           <div class="note-actions"><button class="note-primary" type="submit">שמירה</button><button type="button" data-cancel>ביטול</button></div>
         </form>
         <p class="note-warning" role="alert" hidden></p>
-        <p class="note-message" role="status"></p>
+        <p class="note-message" role="status" data-message></p>
         <div data-lists>
           <h2 class="list-title" data-open-title></h2>
           <div class="note-list" data-open-list></div>
@@ -63,8 +70,14 @@ const ProjectNotes = (() => {
     const find = selector => panel.querySelector(selector);
     const add = find('[data-new]'), form = find('form'), body = find('textarea'), topic = find('input');
     const origin = find('select[data-origin]'), state = find('select[data-state]');
-    const warning = find('[role="alert"]'), message = find('[role="status"]');
+    const warning = find('[role="alert"]'), message = find('[data-message]');
     let editing = null;
+    let cloud, entriesFromCloud, saving = false;
+    const cloudStatus = find('[data-cloud-status]');
+    find('button[data-mode]:not([hidden])').onclick = () => {
+      if (saving || (!form.hidden && !confirm('לעבור לרשימה השנייה ולבטל את העריכה?'))) return;
+      show(root, icon, !shared);
+    };
     const node = (tag, text, cls) => {
       const el = document.createElement(tag);
       el.textContent = text;
@@ -99,7 +112,29 @@ const ProjectNotes = (() => {
       form.scrollIntoView({ block: 'start' });
       body.focus({ preventScroll: true });
     }
-    function save(previous, next, notice) {
+    async function save(previous, next, notice) {
+      if (saving) return;
+      if (shared) {
+        saving = true;
+        form.querySelector('button[type="submit"]').disabled = true;
+        draw();
+        try {
+          if (!await cloud.save(previous, next)) {
+            warn('ההערה עודכנה במכשיר אחר. בטלו את העריכה ופתחו את ההערה המעודכנת.');
+            return;
+          }
+          finish();
+          warn();
+          message.textContent = next ? 'השינוי נשמר ברשימה המשותפת.' : 'ההערה נמחקה מהרשימה המשותפת.';
+        } catch {
+          warn('השינוי לא נשמר בענן. בדקו את החיבור ונסו שוב.');
+        } finally {
+          saving = false;
+          form.querySelector('button[type="submit"]').disabled = false;
+          draw();
+        }
+        return;
+      }
       try {
         // Re-read so an edit in another tab cannot silently erase unrelated changes.
         const entries = read();
@@ -126,7 +161,7 @@ const ProjectNotes = (() => {
     function action(label, cls, run) {
       const button = node('button', label, cls);
       button.type = 'button';
-      button.disabled = !form.hidden;
+      button.disabled = !form.hidden || saving;
       button.onclick = run;
       return button;
     }
@@ -144,27 +179,34 @@ const ProjectNotes = (() => {
           save(item, { ...item, done: !item.done }, item.done ? 'ההערה חזרה לרשימה הפתוחה.' : 'העברנו את ההערה לרשימת ״טיפלנו״ למטה.')),
         action('עריכה', '', () => edit(item)),
         action('מחיקה', 'note-delete', () => {
-          if (confirm('למחוק את ההערה מהמכשיר? לא ניתן לשחזר אותה.')) save(item, null, 'ההערה נמחקה.');
+          if (confirm(shared ? 'למחוק את ההערה מהרשימה המשותפת?' : 'למחוק את ההערה מהמכשיר? לא ניתן לשחזר אותה.')) save(item, null, 'ההערה נמחקה.');
         })
       );
-      el.append(meta, text, actions);
+      el.append(meta, text);
+      el.append(actions);
       return el;
     }
     function draw() {
       let entries;
-      try { entries = read(); }
+      if (shared && !entriesFromCloud) {
+        add.hidden = true;
+        find('[data-lists]').hidden = true;
+        return;
+      }
+      try { entries = shared ? entriesFromCloud : read(); }
       catch {
         add.disabled = true;
         find('[data-lists]').hidden = true;
         warn('לא הצלחנו לקרוא את ההערות במכשיר הזה. בדקו את הרשאות השמירה של הדפדפן ופתחו שוב את התיקייה.');
         return;
       }
-      add.disabled = false;
+      add.hidden = !form.hidden;
+      add.disabled = saving;
       find('[data-lists]').hidden = false;
       const open = entries.filter(n => !n.done), done = entries.filter(n => n.done);
       find('[data-open-title]').textContent = 'מה עדיין פתוח (' + open.length + ')';
       find('summary').textContent = 'טיפלנו (' + done.length + ')';
-      find('[data-open-list]').replaceChildren(...(open.length ? open.map(card) : [node('p', entries.length ? 'כל המשימות טופלו.' : 'עוד אין הערות. להוספת התזכורת הראשונה לחצו על ״הוספת הערה״.', 'muted')]));
+      find('[data-open-list]').replaceChildren(...(open.length ? open.map(card) : [node('p', entries.length ? 'כל המשימות טופלו.' : 'עוד אין הערות ברשימה.', 'muted')]));
       find('[data-done-list]').replaceChildren(...(done.length ? done.map(card) : [node('p', 'כאן יופיעו הערות אחרי שתסמנו ״בוצע״.', 'muted')]));
     }
     add.onclick = () => edit(null);
@@ -181,7 +223,35 @@ const ProjectNotes = (() => {
         origin: origin.value, state: state.value, done: editing?.done || false };
       save(editing, next, 'ההערה נשמרה במכשיר הזה.');
     };
-    panel.addEventListener('notes-refresh', draw);
+    if (!shared) panel.addEventListener('notes-refresh', draw);
+    else {
+      body.maxLength = 4000;
+      topic.maxLength = 160;
+      cloudStatus.textContent = 'טוען את ההערות המשותפות…';
+      import('./notes-cloud.mjs').then(api => {
+        if (!panel.isConnected) return;
+        cloud = api;
+        let listError = false;
+        function status() {
+          if (listError) cloudStatus.textContent = 'לא הצלחנו לטעון את הרשימה המשותפת. אפשר לרענן ולנסות שוב.';
+          else cloudStatus.textContent = 'כל מי שנכנס לאתר יכול לקרוא ולערוך את ההערות המשותפות.';
+          draw();
+        }
+        const stopNotes = api.watchNotes(entries => {
+          entriesFromCloud = entries;
+          listError = false;
+          status();
+        }, () => { listError = true; status(); });
+        const observer = new MutationObserver(() => {
+          if (panel.isConnected) return;
+          stopNotes();
+          observer.disconnect();
+        });
+        observer.observe(root, { childList: true });
+      }).catch(() => {
+        cloudStatus.textContent = 'לא הצלחנו להתחבר לרשימה המשותפת. אפשר לרענן או לפתוח את ההערות במכשיר הזה.';
+      });
+    }
     draw();
   }
   // Refresh an already-open list when the same browser changes it in another tab.
