@@ -923,7 +923,7 @@
         ...chapters.flatMap(([title],i) => findIn(normalize(title),q) ? [{href:'#/book/'+(i+1),term:esc(title),snippet:'',where:'פרק '+(i+1)}] : [])
       ] },
       { label: 'הערות ומשימות', found: findIn(normalize('הערות ומשימות לפרויקט תזכורות תיקונים מעקב מנחה מרצה'), q)
-        ? [{ href: '#/notes', term: 'הערות ומשימות', snippet: '', where: 'במכשיר הזה בלבד' }] : [] },
+        ? [{ href: '#/notes', term: 'הערות ומשימות', snippet: '', where: 'הערות הפרויקט' }] : [] },
       { label: 'שאלות', found: searchQuestions(q) },
       { label: 'מסמכים', found: searchDocuments(q) },
       { label: products.title, found: searchProducts(q) }

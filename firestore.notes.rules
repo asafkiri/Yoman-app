@@ -1,0 +1,41 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function ownsEditorRecord(email) {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email == email
+        && request.auth.token.firebase.sign_in_provider == 'google.com';
+    }
+
+    function canEditNotes() {
+      return request.auth != null
+        && request.auth.token.email is string
+        && ownsEditorRecord(request.auth.token.email)
+        && get(/databases/$(database)/documents/yomanNoteEditors/$(request.auth.token.email)).data.enabled == true;
+    }
+
+    function validNote() {
+      let note = request.resource.data;
+      return note.keys().hasOnly(['text', 'topic', 'origin', 'state', 'done', 'createdAt'])
+        && note.text is string && note.text.size() > 0 && note.text.size() <= 4000
+        && note.topic is string && note.topic.size() <= 160
+        && note.origin in ['team', 'mentor']
+        && note.state in ['open', 'check']
+        && note.done is bool
+        && note.createdAt is int;
+    }
+
+    match /yomanProjectNotes/{id} {
+      allow read: if true;
+      allow create: if canEditNotes() && validNote();
+      allow update: if canEditNotes() && validNote()
+        && request.resource.data.createdAt == resource.data.createdAt;
+      allow delete: if canEditNotes();
+    }
+
+    match /yomanNoteEditors/{email} {
+      allow get: if ownsEditorRecord(email);
+    }
+  }
+}

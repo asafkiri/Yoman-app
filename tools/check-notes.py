@@ -23,6 +23,7 @@ def exercise(browser, url):
     page.on("pageerror", lambda error: errors.append(str(error)))
     page.goto(url, wait_until="networkidle")
     page.locator('a[href="#/notes"]').tap()
+    page.get_by_role('button', name='הערות במכשיר הזה').tap()
     page.locator('[data-new]').tap()
     marker = 'local-note-example'
     note = marker + ' <b>הערה</b>\nלבדוק את התאורה'
@@ -39,6 +40,7 @@ def exercise(browser, url):
     assert page.url == url + '#/notes'
     assert not any(marker in str(request) for request in requests)
     page.reload(wait_until='networkidle')
+    page.get_by_role('button', name='הערות במכשיר הזה').tap()
     assert card.locator('p').inner_text() == note
     page.fill('#search-input', marker)
     assert page.locator('#search-panel a').count() == 0
@@ -55,10 +57,12 @@ def exercise(browser, url):
     page.locator('#home-btn').tap()
     assert 'משימה אחת פתוחה' in page.locator('a[href="#/notes"]').inner_text()
     page.locator('a[href="#/notes"]').tap()
+    page.get_by_role('button', name='הערות במכשיר הזה').tap()
 
     other = browser.new_context()
     second = other.new_page()
     second.goto(url + '#/notes', wait_until='networkidle')
+    second.get_by_role('button', name='הערות במכשיר הזה').click()
     assert second.locator('[data-new]').is_visible()
     assert second.locator('.note-card').count() == 0
     other.close()
@@ -69,6 +73,7 @@ def exercise(browser, url):
     page.once('dialog', lambda d: d.accept())
     card.locator('.note-delete').tap()
     page.reload(wait_until='networkidle')
+    page.get_by_role('button', name='הערות במכשיר הזה').tap()
     assert card.count() == 0
 
     # A failed write must leave the draft available to copy or retry.
