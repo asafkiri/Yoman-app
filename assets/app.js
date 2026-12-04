@@ -168,11 +168,16 @@
 
   /* ---------- the questions, by subject */
 
-  // the words of a part of a page, without its formulas and drawings, for search; drop: more to leave out
+  // Keep numbers searchable when a calculation moves out of the prose.
+  // Omit TeX commands, drawings and labels from the search excerpts.
   function words(el, drop) {
     if (!el) return '';
     const copy = el.cloneNode(true);
-    copy.querySelectorAll(`.tex, .tex-block, svg${drop ? ', ' + drop : ''}`).forEach(n => n.remove());
+    copy.querySelectorAll(`svg${drop ? ', ' + drop : ''}`).forEach(n => n.remove());
+    copy.querySelectorAll('.tex, .tex-block').forEach(n => {
+      const values = n.textContent.match(/\d+(?:\.\d+)?/g);
+      n.replaceWith(values ? ' ' + values.join(' · ') + ' ' : '');
+    });
     copy.querySelectorAll('p, li, h3, th, td, figcaption').forEach(n => n.after(' '));
     return copy.textContent.replace(/\s+/g, ' ').trim();
   }
@@ -285,7 +290,7 @@
         </div>
       </header>
       <p class="defense-intro">לפי <a href="https://www.gov.il/BlobFolder/dynamiccollectorresultitem/protecting-final-project/he/11-4-52.pdf#page=6" target="_blank" rel="noopener">נוהל ההגנה של מה״ט</a>, כל שותף נבחן בנפרד. אחרי הצגה של עשר דקות, הבוחנים החיצוניים שואלים על העבודה. כל שותף צריך להסביר את חלקו ולהכיר את הפרויקט כולו. הוועדה רשאית לשאול גם על חומר לימוד שקשור לתכנון.</p>
-      <p class="defense-intro">אלה שאלות תרגול שכתבנו לפי התכנון שלנו. השאלות בפועל תלויות בבוחנים.</p>
+      <p class="defense-intro">אלה שאלות תרגול לפי התכנון שלנו. השאלות בפועל תלויות בבוחנים. בתחילת כל תשובה הדגשנו מה אפשר לומר בעל פה. בהמשך הסברנו איך הגענו לתשובה.</p>
       ${highlights.length ? `<nav class="defense-priority" id="defense-priority" aria-labelledby="priority-heading">
         <h2 id="priority-heading"><span class="defense-star" aria-hidden="true">★</span> נושאים שהמרצה הזכיר</h2>
         ${highlights.join('')}
