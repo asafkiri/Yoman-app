@@ -1,12 +1,14 @@
 /* הפרויקט שלנו: the whole site in one script, built on the study site at asafkiri.github.io/english.
    content/catalog.json holds the site's name, the stage the project is at and the drawings;
    content/questions.html holds the questions an examiner may ask, by subject (see README.md);
-   content/ready.html holds the pages ready for submission: the partners' final documents, written again in the site;
+   content/documents.json holds the document folders, by subject: each document page by page, as in the partners' file,
+   drawn as SVG in content/documents/<document>-<n>.svg (tools/sheets/build.py draws them);
    content/products.json holds the product data, a folder of reference data from the partners' product booklet.
-   The site has no lessons: only the questions with their short answers, the ready pages, the product data and the drawings.
+   The site has no lessons: only the questions with their short answers, the documents, the product data and the drawings.
    Addresses: #/ home, #/defense every question on one page,
    #/defense/<subject> and #/defense/<subject>/<n> the same page at a subject or at one question,
-   #/ready the ready pages, #/ready/<page> one of them, and #/ready/<page>/<n> the same page at its part n,
+   #/<folder> the documents of a folder, one after another, and #/<folder>/<document> and #/<folder>/<document>/<n>
+   the same page at a document or at its page n,
    #/products the product data, and #/products/<n> the same page at one item. */
 (function () {
   'use strict';
@@ -21,11 +23,11 @@
   let catalog = null;
   let subjects = [];      // [{id, title, questions: [{html, ask, answer}], sources}]
   let entries = [];       // every question, folded for search
-  let docs = [];          // the ready pages: [{id, title, subject, meta, summary, html, parts: [{title, text}]}]
-  let pieces = [];        // every part of every ready page, folded for search
+  let folders = [];       // the document folders: [{id, title, about, color, icon, docs: [{id, title, meta, summary, pages: [{file, title, w, h, text}]}]}]
+  let pages = [];         // every page of every document, folded for search
   let products = null;    // {title, booklet, products: [{kind, model, codes, qty, unit, feed, check, notes, spec, final, source}]}
   let items = [];         // every product, folded for search
-  let onPage = null;      // "defense", "products" or "ready/<page>" while that page is on screen
+  let onPage = null;      // "defense", "products" or "folder/<folder>" while that page is on screen
 
   /* ---------- small helpers */
 
@@ -134,7 +136,12 @@
     box: '<path d="M3.5 7.5 12 3.5l8.5 4v9L12 20.5l-8.5-4z"/><path d="M3.5 7.5 12 11.5l8.5-4M12 11.5v9"/>',
     alert: '<path d="M12 4 2.8 19.5h18.4z"/><path d="M12 10v4.2M12 16.8v.2"/>',
     back: '<path d="M9 5l7 7-7 7"/>',
-    file: '<path d="M6 3.5h8.5l3.5 3.5v13.5H6z"/><path d="M14.5 3.5V7H18M9 11.5h6M9 15h6M9 18.5h4"/>'
+    file: '<path d="M6 3.5h8.5l3.5 3.5v13.5H6z"/><path d="M14.5 3.5V7H18M9 11.5h6M9 15h6M9 18.5h4"/>',
+    bulb: '<path d="M9.5 17.5h5M10.5 20.5h3"/><path d="M12 3.5a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3.5z"/>',
+    bolt: '<path d="M13.5 3 5.5 13.5h6l-1 7.5 8-10.5h-6z"/>',
+    table: '<rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M3.5 9.5h17M3.5 14.5h17M9.5 9.5v10"/>',
+    plus: '<path d="M12 5.5v13M5.5 12h13"/>',
+    minus: '<path d="M5.5 12h13"/>'
   };
   const icon = (name, cls) => `<svg class="ico${cls ? ' ' + cls : ''}" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${ICONS[name]}</svg>`;
 
@@ -143,6 +150,7 @@
   // page: "home" or "other"; back: {href, label}, or nothing on the home page
   function setChrome(page, back) {
     document.body.dataset.page = page;
+    if (page !== 'docs' && pageWatch) { pageWatch.disconnect(); pageWatch = null; }
     backBtn.hidden = !back;
     if (back) {
       backBtn.setAttribute('href', back.href);
@@ -152,7 +160,7 @@
     homeBtn.hidden = page === 'home';
   }
 
-  /* ---------- the questions, by subject, and the ready pages */
+  /* ---------- the questions, by subject */
 
   // the words of a part of a page, without its formulas and drawings, for search; drop: more to leave out
   function words(el, drop) {
@@ -181,33 +189,6 @@
     });
   }
 
-  // content/ready.html: each <article id data-title data-subject data-summary> is a page, and each <section> in it a part
-  function readReady(html) {
-    const doc = new DOMParser().parseFromString(html, 'text/html');
-    return [...doc.querySelectorAll('article[id][data-title]')].map(article => ({
-      id: article.id,
-      title: article.dataset.title,
-      subject: article.dataset.subject || '',
-      meta: (article.dataset.meta || '').split(' · ').filter(Boolean),
-      summary: article.dataset.summary || '',
-      html: article.innerHTML,
-      parts: [...article.querySelectorAll(':scope > section')].map(section => {
-        const h2 = section.querySelector(':scope > h2');
-        return {
-          title: h2 ? (h2.querySelector('.sec-title') || h2).textContent.replace(/\s+/g, ' ').trim() : '',
-          text: words(section, ':scope > h2')
-        };
-      })
-    }));
-  }
-
-  // "א", "א וב", "א, ב וג": a list in Hebrew
-  function listHe(list) {
-    if (list.length < 2) return list[0] || '';
-    const last = list[list.length - 1];
-    return `${list.slice(0, -1).join(', ')} ${/^[א-ת]/.test(last) ? 'ו' : 'ו־'}${last}`;
-  }
-
   /* ---------- pages */
 
   function greeting() {
@@ -223,7 +204,7 @@
     const drawings = catalog.drawings || [];
     const total = subjects.reduce((sum, s) => sum + s.questions.length, 0);
     const kinds = products.products.length;
-    const readySubjects = [...new Set(docs.map(d => d.subject))];
+    const docCount = folders.reduce((sum, f) => sum + f.docs.length, 0);
     app.innerHTML = `
       <header class="home-hero">
         <p class="hero-hello">${greeting()}</p>
@@ -232,7 +213,7 @@
         <span class="hero-emblem" aria-hidden="true">${icon('building')}</span>
         <ul class="hero-stats">
           <li><b>${total}</b> ${total === 1 ? 'שאלה' : 'שאלות'} להגנה</li>
-          ${docs.length ? `<li><b>${docs.length}</b> ${docs.length === 1 ? 'דף מוכן' : 'דפים מוכנים'} להגשה</li>` : ''}
+          ${docCount ? `<li><b>${docCount}</b> ${docCount === 1 ? 'מסמך' : 'מסמכים'} בתיקיות</li>` : ''}
           <li><b>${kinds}</b> ${kinds === 1 ? 'מוצר' : 'מוצרים'} בנתוני העזר</li>
           ${drawings.length ? `<li><b>${drawings.length}</b> ${drawings.length === 1 ? 'שרטוט' : 'שרטוטים'}</li>` : ''}
         </ul>
@@ -244,8 +225,8 @@
           <div class="folder-grid">
             ${folderTile('#/defense', 'purple', icon('mic'), 'שאלות להגנה', 'שאלות שהבוחן יכול לשאול',
               `${count(total, 'שאלה אחת', 'שאלות')} עם תשובות, ${subjects.length === 1 ? 'בנושא אחד' : `ב־${subjects.length} נושאים`}`)}
-            ${docs.length ? folderTile('#/ready', 'blue', icon('file'), 'מוכן להגשה', listHe(readySubjects),
-              `${count(docs.length, 'דף אחד', 'דפים')} עם הטבלאות, החישובים והשרטוטים`) : ''}
+            ${folders.map(f => folderTile(`#/${f.id}`, f.color, icon(ICONS[f.icon] ? f.icon : 'file'), f.title, f.about,
+              `${count(f.docs.length, 'מסמך אחד', 'מסמכים')} · ${count(pageCount(f), 'עמוד אחד', 'עמודים')}`)).join('')}
             ${folderTile('#/products', 'teal', icon('box'), 'נתוני עזר', products.title,
               `${count(kinds, 'מוצר אחד', 'מוצרים')}: כמות, הספק ונתוני היצרן`)}
           </div>
@@ -299,70 +280,176 @@
     goToPlace(place);
   }
 
-  // the ready pages, by subject
-  function showReady() {
-    onPage = null;
-    setTitle('מוכן להגשה');
-    setChrome('other', { href: '#/', label: 'חזרה לדף הבית' });
+  /* ---------- the document folders: each document page by page, as in the partners' file */
+
+  const ZOOMS = [1, 1.25, 1.5, 2, 2.5, 3, 4];
+  const MOST = 1.5;            // pixels a point at most when the page fits the screen: an A4 page is up to 893px wide
+  let zoom = 1;                // times the width that fits
+  let zoomFolder = null;       // the folder the zoom was set in; another folder starts fitted
+  let pageWatch = null;        // loads the pages that come near the screen
+  const sheets = new Map();    // file name: the promise of its SVG
+
+  const pageCount = f => f.docs.reduce((sum, d) => sum + d.pages.length, 0);
+  const pageLabel = (d, p, n) => `${d.title}, עמוד ${n} מתוך ${d.pages.length}${p.title ? `: ${p.title}` : ''}`;
+
+  // pages in a row with one title make one link: "עמ׳ 1–5 טבלה 3.1"
+  function pageGroups(d) {
     const groups = [];
-    docs.forEach((d, i) => {
-      let g = groups.find(x => x.subject === d.subject);
-      if (!g) groups.push(g = { subject: d.subject, list: [] });
-      g.list.push({ d, n: i + 1 });
+    d.pages.forEach((p, k) => {
+      const last = groups[groups.length - 1];
+      if (last && last.title === p.title) last.to = k + 1;
+      else groups.push({ title: p.title, from: k + 1, to: k + 1 });
     });
-    const chips = d => d.meta.length ? `<span class="chips">${d.meta.map(m => `<span class="chip">${esc(m)}</span>`).join('')}</span>` : '';
-    app.innerHTML = `
-      <header class="page-head topic-head" style="--accent: var(--blue)">
-        <span class="topic-icon" aria-hidden="true">${icon('file')}</span>
-        <div>
-          <h1 tabindex="-1">מוכן להגשה</h1>
-          <p class="muted">${count(docs.length, 'דף אחד', 'דפים')} · המסמכים הסופיים, כתובים בתוך האתר</p>
-        </div>
-      </header>
-      <p class="defense-intro">המסמכים שכבר סופיים להגשה, עם הטבלאות, החישובים והשרטוטים שבהם. כשמסמך נוסף יהיה סופי, הוא יצטרף לכאן.</p>
-      ${groups.map(g => `
-        <h2 class="list-title">${esc(g.subject)}</h2>
-        <ol class="lesson-list">${g.list.map(({ d, n }) => `
-          <li><a class="card lesson-card ready-card" href="#/ready/${esc(d.id)}">
-            <span class="lesson-num">${n}</span>
-            <span class="lesson-info">
-              <span class="lesson-title">${esc(d.title)}</span>
-              ${chips(d)}
-              <span class="lesson-summary">${esc(d.summary)}</span>
-            </span>
-          </a></li>`).join('')}
-        </ol>`).join('')}`;
-    isolateNumbers(app);
-    window.scrollTo(0, 0);
+    return groups.filter(g => g.title);
   }
 
-  // one ready page; n: its part to show, or nothing for the top of the page
-  function showDoc(d, n) {
-    setTitle(d.title);
-    const place = n ? `s-${n}` : null;
-    if (onPage === `ready/${d.id}` && document.getElementById('doc-top')) { goToPlace(place); return; }
-    onPage = `ready/${d.id}`;
-    setChrome('other', { href: '#/ready', label: 'חזרה לדפים המוכנים' });
-    const i = docs.indexOf(d), prev = docs[i - 1], next = docs[i + 1];
+  // the documents of a folder, one after another; place: the id to show, or nothing for the top of the page
+  function showFolder(f, place) {
+    setTitle(f.title);
+    if (onPage === `folder/${f.id}` && document.getElementById('folder-top')) { goToPlace(place); return; }
+    onPage = `folder/${f.id}`;
+    if (zoomFolder !== f.id) zoom = 1;
+    zoomFolder = f.id;
+    setChrome('docs', { href: '#/', label: 'חזרה לדף הבית' });
+    const link = (d, n) => `#/${esc(f.id)}/${esc(d.id)}${n ? '/' + n : ''}`;
     app.innerHTML = `
-      <header class="lesson-head" id="doc-top">
-        <div class="lesson-kicker"><a href="#/ready">מוכן להגשה</a> · ${esc(d.subject)}</div>
-        <h1 tabindex="-1">${esc(d.title)}</h1>
-        ${d.meta.length ? `<div class="chips head-chips">${d.meta.map(m => `<span class="chip">${esc(m)}</span>`).join('')}</div>` : ''}
+      <header class="page-head topic-head doc-narrow" id="folder-top" style="--accent: var(--${esc(f.color)})">
+        <span class="topic-icon" aria-hidden="true">${icon(ICONS[f.icon] ? f.icon : 'file')}</span>
+        <div>
+          <h1 tabindex="-1">${esc(f.title)}</h1>
+          <p class="muted">${count(f.docs.length, 'מסמך אחד', 'מסמכים')} · ${count(pageCount(f), 'עמוד אחד', 'עמודים')}</p>
+        </div>
       </header>
-      <div class="lesson-body ready-doc">${d.html}</div>
-      <nav class="lesson-nav" aria-label="דפים מוכנים נוספים">
-        ${prev ? `<a class="card nav-card prev" href="#/ready/${esc(prev.id)}">
-          <span class="nc-dir">${icon('back')}הדף הקודם</span><span class="nc-title">${esc(prev.title)}</span></a>` : ''}
-        ${next ? `<a class="card nav-card next" href="#/ready/${esc(next.id)}">
-          <span class="nc-dir">הדף הבא${icon('forward')}</span><span class="nc-title">${esc(next.title)}</span></a>` : ''}
-      </nav>
-      <p class="to-list"><a href="#/ready">לכל הדפים המוכנים</a></p>`;
-    app.querySelectorAll('.ready-doc > section').forEach((s, k) => { s.id = `s-${k + 1}`; });
-    renderMath(app);
+      ${f.docs.length > 1 ? `<nav class="doc-narrow doc-jump" aria-label="המסמכים בתיקייה">
+        <ol>${f.docs.map(d => `<li><a href="${link(d)}">${esc(d.title)}</a></li>`).join('')}</ol>
+      </nav>` : ''}
+      <div class="doc-tools" role="toolbar" aria-label="תצוגת העמודים">
+        <p class="doc-where"><span class="dw-doc"></span><span class="dw-page"></span></p>
+        <div class="zoom">
+          <button type="button" class="icon-btn" data-zoom="out" aria-label="הקטנה" title="הקטנה">${icon('minus')}</button>
+          <button type="button" class="zoom-level" data-zoom="fit" aria-label="התאמה לרוחב המסך" title="התאמה לרוחב המסך">100%</button>
+          <button type="button" class="icon-btn" data-zoom="in" aria-label="הגדלה" title="הגדלה">${icon('plus')}</button>
+        </div>
+      </div>
+      ${f.docs.map(d => `
+        <section class="doc" id="d-${esc(d.id)}" aria-labelledby="dh-${esc(d.id)}">
+          <div class="doc-narrow doc-title">
+            <h2 id="dh-${esc(d.id)}">${esc(d.title)}</h2>
+            <p class="chips">${[...d.meta, count(d.pages.length, 'עמוד אחד', 'עמודים')].map(m => `<span class="chip">${esc(m)}</span>`).join('')}</p>
+            <p class="doc-summary">${esc(d.summary)}</p>
+            ${d.pages.length > 1 && pageGroups(d).length ? `<ul class="page-links">${pageGroups(d).map(g => `
+              <li><a href="${link(d, g.from)}"><span class="pl-num">${g.from === g.to ? `עמ׳ ${g.from}` : `עמ׳ ${g.from}–${g.to}`}</span>${esc(g.title)}</a></li>`).join('')}
+            </ul>` : ''}
+          </div>
+          <div class="doc-pages">${d.pages.map((p, k) => `
+            <figure class="doc-page" id="p-${esc(d.id)}-${k + 1}" data-doc="${esc(d.title)}" data-page="עמוד ${k + 1} מתוך ${d.pages.length}">
+              <figcaption>עמוד ${k + 1} מתוך ${d.pages.length}${p.title ? ` · ${esc(p.title)}` : ''}</figcaption>
+              <div class="doc-paper" data-file="${esc(p.file)}" data-w="${p.w}" role="img" aria-label="${esc(pageLabel(d, p, k + 1))}" style="aspect-ratio: ${p.w} / ${p.h}"></div>
+            </figure>`).join('')}
+          </div>
+        </section>`).join('')}`;
     isolateNumbers(app);
+    app.querySelector('.doc-tools').addEventListener('click', onZoom);
+    layoutPages();
+    watchPages();
     goToPlace(place);
+    showWhere();
   }
+
+  // every page as wide as the screen allows, up to MOST pixels a point, times the zoom
+  function layoutPages() {
+    app.querySelectorAll('.doc-pages').forEach(list => {
+      const cs = getComputedStyle(list);
+      const room = list.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+      list.querySelectorAll('.doc-paper').forEach(page => {
+        page.style.width = `${Math.floor(Math.min(room, Number(page.dataset.w) * MOST) * zoom)}px`;
+      });
+    });
+    const level = app.querySelector('.zoom-level');
+    if (!level) return;
+    level.textContent = `${Math.round(zoom * 100)}%`;
+    app.querySelector('[data-zoom="out"]').disabled = zoom === ZOOMS[0];
+    app.querySelector('[data-zoom="in"]').disabled = zoom === ZOOMS[ZOOMS.length - 1];
+  }
+
+  // where the eye reads: a third of the way down the part of the screen under the bars
+  function readingLine() {
+    const tools = app.querySelector('.doc-tools');
+    const top = header.offsetHeight + (tools ? tools.offsetHeight : 0);
+    return top + (window.innerHeight - top) / 3;
+  }
+
+  // a change of size keeps in place the point of the page that is at the reading line
+  function keepPlace(change) {
+    const line = readingLine();
+    const page = [...app.querySelectorAll('.doc-paper')].find(p => p.getBoundingClientRect().bottom > line);
+    if (!page) { change(); return; }
+    const list = page.closest('.doc-pages');
+    let r = page.getBoundingClientRect(), box = list.getBoundingClientRect();
+    const y = (line - r.top) / r.height, x = ((box.left + box.right) / 2 - r.left) / r.width;
+    change();
+    r = page.getBoundingClientRect();
+    box = list.getBoundingClientRect();
+    window.scrollBy(0, r.top + y * r.height - line);
+    list.scrollLeft += r.left + x * r.width - (box.left + box.right) / 2;
+  }
+
+  function onZoom(e) {
+    const b = e.target.closest('button[data-zoom]');
+    if (!b) return;
+    const i = ZOOMS.indexOf(zoom);
+    const next = b.dataset.zoom === 'fit' ? 1 : ZOOMS[Math.max(0, Math.min(ZOOMS.length - 1, i + (b.dataset.zoom === 'in' ? 1 : -1)))];
+    if (next === zoom) return;
+    keepPlace(() => { zoom = next; layoutPages(); });
+    showWhere();
+  }
+
+  // the bar says which document and page are at the reading line
+  function showWhere() {
+    const where = app.querySelector('.doc-where');
+    if (!where) return;
+    const line = readingLine();
+    let at = null;
+    for (const fig of app.querySelectorAll('.doc-page')) {
+      if (fig.getBoundingClientRect().top > line) break;
+      at = fig;
+    }
+    at = at || app.querySelector('.doc-page');
+    if (!at) return;
+    where.querySelector('.dw-doc').textContent = at.dataset.doc;
+    where.querySelector('.dw-page').textContent = at.dataset.page;
+  }
+
+  // the pages are drawn when they come near the screen
+  function watchPages() {
+    if (pageWatch) pageWatch.disconnect();
+    pageWatch = new IntersectionObserver(seen => {
+      for (const e of seen) if (e.isIntersecting) { pageWatch.unobserve(e.target); drawPage(e.target); }
+    }, { rootMargin: '1500px 0px' });
+    app.querySelectorAll('.doc-paper').forEach(page => pageWatch.observe(page));
+  }
+  function drawPage(page) {
+    const file = page.dataset.file;
+    if (!sheets.has(file)) sheets.set(file, get(`content/documents/${encodeURIComponent(file)}`, 'text'));
+    sheets.get(file)
+      .then(svg => { if (page.isConnected) page.innerHTML = svg; })
+      .catch(() => {
+        sheets.delete(file);
+        if (page.isConnected) page.innerHTML = '<p class="doc-error">לא הצלחתי לטעון את העמוד. כדאי לבדוק את החיבור לאינטרנט ולרענן את הדף.</p>';
+      });
+  }
+
+  let whereSoon = false, lastWidth = window.innerWidth;
+  window.addEventListener('scroll', () => {
+    if (whereSoon || !document.querySelector('.doc-tools')) return;
+    whereSoon = true;
+    requestAnimationFrame(() => { whereSoon = false; showWhere(); });
+  }, { passive: true });
+  window.addEventListener('resize', () => {
+    if (window.innerWidth === lastWidth) return;
+    lastWidth = window.innerWidth;
+    if (app.querySelector('.doc-pages')) keepPlace(layoutPages);
+  });
 
   // the product data, item by item, in the order of the booklet; n: the item to show, or nothing for the top of the page
   const CHECKS = {
@@ -448,7 +535,7 @@
     app.innerHTML = `<section class="empty-state">
       <div class="empty-emoji" aria-hidden="true">🧭</div>
       <h1 tabindex="-1">הדף הזה לא קיים</h1>
-      <p class="muted">ייתכן שהקישור השתנה. השאלות, הדפים המוכנים ונתוני המוצרים מחכים בדף הבית.</p>
+      <p class="muted">ייתכן שהקישור השתנה. השאלות, המסמכים ונתוני המוצרים מחכים בדף הבית.</p>
       <a class="btn" href="#/">${icon('home')}לדף הבית</a>
     </section>`;
     window.scrollTo(0, 0);
@@ -523,27 +610,36 @@
     }
     return inAsk.concat(inAnswer);
   }
-  // the ready pages: a page by its title, then a part by its title, then a part by its words
-  function indexReady() {
-    docs.forEach(d => { d.titleFolded = normalize(d.title); });
-    pieces = docs.flatMap(d => d.parts.map((p, k) => ({
-      d, n: k + 1, title: p.title, body: p.text, titleFolded: normalize(p.title), bodyFolded: normalize(p.text)
-    })));
-  }
-  function searchReady(q) {
-    const pages = [], inTitle = [], inBody = [];
-    for (const d of docs) {
-      const a = findIn(d.titleFolded, q);
-      if (a) pages.push({ href: `#/ready/${esc(d.id)}`, term: marked(d.title, a, false), snippet: '', where: esc(d.subject) });
+  // the documents: a document by its title, then a page by its title, then a page by its words
+  function indexDocuments() {
+    pages = [];
+    for (const f of folders) {
+      for (const d of f.docs) {
+        d.titleFolded = normalize(d.title);
+        d.pages.forEach((p, k) => {
+          const body = p.text.replace(/\n/g, ' · ');
+          pages.push({ f, d, n: k + 1, title: p.title, body, titleFolded: normalize(p.title), bodyFolded: normalize(body) });
+        });
+      }
     }
-    for (const e of pieces) {
-      const found = (term, snippet) => ({ href: `#/ready/${esc(e.d.id)}/${e.n}`, term, snippet, where: esc(e.d.title) });
-      const a = findIn(e.titleFolded, q);
+  }
+  function searchDocuments(q) {
+    const inDoc = [], inTitle = [], inBody = [];
+    for (const f of folders) {
+      for (const d of f.docs) {
+        const a = findIn(d.titleFolded, q);
+        if (a) inDoc.push({ href: `#/${esc(f.id)}/${esc(d.id)}`, term: marked(d.title, a, false), snippet: '', where: esc(f.title) });
+      }
+    }
+    for (const e of pages) {
+      const found = (term, snippet) => ({ href: `#/${esc(e.f.id)}/${esc(e.d.id)}/${e.n}`, term, snippet, where: `${esc(e.d.title)} · עמוד ${e.n}` });
+      // pages in a row with one title: the first of them
+      const a = e.title && e.title !== (e.d.pages[e.n - 2] || {}).title && findIn(e.titleFolded, q);
       if (a) { inTitle.push(found(marked(e.title, a, false), '')); continue; }
       const b = findIn(e.bodyFolded, q);
-      if (b) inBody.push(found(esc(e.title), marked(e.body, b, true)));
+      if (b) inBody.push(found(esc(e.title || e.d.title), marked(e.body, b, true)));
     }
-    return pages.concat(inTitle, inBody);
+    return inDoc.concat(inTitle, inBody);
   }
   // the product data: what the item is, its model and its codes, then its notes
   function indexProducts() {
@@ -573,7 +669,7 @@
     if (q.length < 2) { closeSearch(); return; }
     const groups = [
       { label: 'שאלות', found: searchQuestions(q) },
-      { label: 'מוכן להגשה', found: searchReady(q) },
+      { label: 'מסמכים', found: searchDocuments(q) },
       { label: products.title, found: searchProducts(q) }
     ];
     // eight results at most, given out in turn, so that every folder with a result shows some
@@ -650,14 +746,15 @@
       return showNotFound();
     }
     if (!parts.length) return showHome();
-    if (parts[0] === 'ready') {
-      if (parts.length === 1) return showReady();
-      const d = docs.find(x => x.id === parts[1]);
+    const folder = folders.find(f => f.id === parts[0]);
+    if (folder) {
+      if (parts.length === 1) return showFolder(folder, null);
+      const d = folder.docs.find(x => x.id === parts[1]);
       if (!d || parts.length > 3) return showNotFound();
-      if (parts.length === 2) return showDoc(d, null);
+      if (parts.length === 2) return showFolder(folder, `d-${d.id}`);
       const n = Number(parts[2]);
-      if (!Number.isInteger(n) || n < 1 || n > d.parts.length) return showNotFound();
-      return showDoc(d, n);
+      if (!Number.isInteger(n) || n < 1 || n > d.pages.length) return showNotFound();
+      return showFolder(folder, `p-${d.id}-${n}`);
     }
     if (parts[0] === 'products') {
       if (parts.length === 1) return showProducts(null);
@@ -683,14 +780,14 @@
   const get = (url, as) => fetch(url, { cache: 'no-cache' })
     .then(r => { if (!r.ok) throw new Error(String(r.status)); return r[as](); });
   Promise.all([get('content/catalog.json', 'json'), get('content/questions.html', 'text'),
-    get('content/ready.html', 'text'), get('content/products.json', 'json')])
-    .then(([data, questions, ready, productData]) => {
+    get('content/documents.json', 'json'), get('content/products.json', 'json')])
+    .then(([data, questions, documents, productData]) => {
       catalog = data;
       subjects = readQuestions(questions);
-      docs = readReady(ready);
+      folders = documents.folders;
       products = productData;
       indexQuestions();
-      indexReady();
+      indexDocuments();
       indexProducts();
       document.querySelector('.brand-text').textContent = catalog.site.title;
       route();

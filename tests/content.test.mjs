@@ -1,5 +1,5 @@
 // Checks the content the site is built from: the catalog, the questions an examiner may ask with their answers and formulas,
-// the pages ready for submission, the product data, and that the site has no lessons, no file uploads and no file downloads.
+// the document folders with their pages, the product data, and that the site has no lessons, no file uploads and no file downloads.
 // Run with: node --test
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -34,8 +34,8 @@ test('catalog: the site and its drawings', () => {
   assert.deepEqual(invisible(JSON.stringify(catalog)), [], 'catalog: invisible format characters');
 });
 
-test('content: the catalog, the questions, the ready pages and the product data, and no lessons', () => {
-  assert.deepEqual(readdirSync(new URL('content/', root)).sort(), ['catalog.json', 'products.json', 'questions.html', 'ready.html']);
+test('content: the catalog, the questions, the documents and the product data, and no lessons', () => {
+  assert.deepEqual(readdirSync(new URL('content/', root)).sort(), ['catalog.json', 'documents', 'documents.json', 'products.json', 'questions.html']);
 });
 
 // content/products.json: reference data from the partners' product booklet, item by item, as plain text
@@ -100,62 +100,109 @@ test('questions: each a question, then its answer folded under "תשובה"', ()
   }
 });
 
-// content/ready.html: the partners' final documents, each an <article> whose parts are <section>s
-const READY = 'content/ready.html';
-const readySource = read(READY);
-const readyHtml = withoutComments(readySource);
-const ARTICLE = /<article\b([^>]*)>([\s\S]*?)<\/article>/g;
-const ATTRS = ['id', 'data-title', 'data-subject', 'data-meta', 'data-summary'];
-const docs = [...readyHtml.matchAll(ARTICLE)].map(m => {
-  const attrs = Object.fromEntries([...m[1].matchAll(/([\w-]+)="([^"]*)"/g)].map(a => [a[1], a[2]]));
-  return { attrs, id: attrs.id, body: m[2], parts: (m[2].match(/<section>/g) || []).length };
-});
+// content/documents.json: the document folders, by subject; each document page by page, as in the partners' file,
+// each page drawn as SVG in content/documents/<document>-<n>.svg by tools/sheets/build.py
+const DOCUMENTS = 'content/documents.json';
+const documentsSource = read(DOCUMENTS);
+const { folders } = JSON.parse(documentsSource);
+const COLORS = ['teal', 'blue', 'purple', 'amber', 'ok', 'bad'];
+const ICON_NAMES = Object.keys(Object.fromEntries([...read('assets/app.js').match(/const ICONS = \{([\s\S]*?)\n  \};/)[1]
+  .matchAll(/^\s*(\w+):/gm)].map(m => [m[1], 1])));
+const ROUTES = ['defense', 'products'];  // the addresses the site gives its other pages
+const SLUG = /^[a-z0-9]+(-[a-z0-9]+)*$/;
+const pageFiles = folders.flatMap(f => f.docs.flatMap(d => d.pages.map(p => p.file)));
 
-test('ready pages: each with an id, a title, a subject and a summary, then its parts', () => {
-  assert.ok(docs.length > 0, 'at least one page');
-  assert.equal(readyHtml.replace(ARTICLE, '').trim(), '', 'everything is inside a page');
-  const ids = new Set();
-  for (const d of docs) {
-    for (const key of Object.keys(d.attrs)) assert.ok(ATTRS.includes(key), `${d.id}: unknown attribute ${key}`);
-    // a page's address is #/ready/<id>, and its part n is at #/ready/<id>/<n>
-    assert.match(d.id || '', /^[a-z0-9]+(-[a-z0-9]+)*$/, `page id "${d.id}"`);
-    assert.ok(!ids.has(d.id), `page id "${d.id}" appears twice`);
-    ids.add(d.id);
-    for (const key of ['data-title', 'data-subject', 'data-summary']) assert.ok((d.attrs[key] || '').trim(), `${d.id}: ${key}`);
-    // a lead line if any, the parts, each opening with its heading, then where the numbers come from, if anything
-    assert.match(d.body, /^\s*(<p class="lead">[^<]*<\/p>\s*)?(<section>\s*<h2>[\s\S]*?<\/section>\s*)+(<p class="defense-sources">[\s\S]*?<\/p>\s*)?$/,
-      `${d.id}: a lead line, its parts, then its sources`);
-    assert.doesNotMatch(d.body, /\sid="/, `${d.id}: no ids inside a page`);
-    // figures are drawn in the page; the partners' files are not part of the site
-    assert.doesNotMatch(d.body, /<(img|iframe|object|embed)\b/i, `${d.id}: figures are drawn as SVG`);
-    for (const [svg] of d.body.matchAll(/<svg\b[^>]*>/g)) {
-      assert.match(svg, /class="dia\b/, `${d.id}: a drawing with the class dia`);
-      assert.match(svg, /role="img" aria-label="[^"]+"/, `${d.id}: a drawing says what it shows`);
+test('documents: folders by subject, each with its documents, each document with its pages', () => {
+  assert.ok(Array.isArray(folders) && folders.length > 0, 'folders');
+  const folderIds = new Set(), docIds = new Set();
+  for (const f of folders) {
+    // a folder's address is #/<folder>
+    assert.match(f.id, SLUG, `folder id "${f.id}"`);
+    assert.ok(!folderIds.has(f.id) && !ROUTES.includes(f.id), `folder id "${f.id}" is taken`);
+    folderIds.add(f.id);
+    for (const key of ['title', 'about']) assert.ok(typeof f[key] === 'string' && f[key].trim(), `${f.id}: ${key}`);
+    assert.ok(COLORS.includes(f.color), `${f.id}: color ${f.color}`);
+    assert.ok(ICON_NAMES.includes(f.icon), `${f.id}: icon ${f.icon}, one of ${ICON_NAMES.join(', ')}`);
+    assert.ok(Array.isArray(f.docs) && f.docs.length > 0, `${f.id}: documents`);
+    for (const d of f.docs) {
+      // a document's address is #/<folder>/<document>, and its page n is at #/<folder>/<document>/<n>
+      assert.match(d.id, SLUG, `document id "${d.id}"`);
+      assert.ok(!docIds.has(d.id), `document id "${d.id}" appears twice`);
+      docIds.add(d.id);
+      for (const key of ['title', 'summary']) assert.ok(typeof d[key] === 'string' && d[key].trim(), `${d.id}: ${key}`);
+      assert.ok(Array.isArray(d.meta) && d.meta.every(m => typeof m === 'string' && m.trim()), `${d.id}: meta, a list of short texts`);
+      assert.ok(Array.isArray(d.pages) && d.pages.length > 0, `${d.id}: pages`);
+      d.pages.forEach((p, k) => {
+        const at = `${d.id} page ${k + 1}`;
+        assert.equal(p.file, `${d.id}-${k + 1}.svg`, `${at}: file`);
+        assert.ok(typeof p.title === 'string', `${at}: title`);
+        assert.ok(p.w > 0 && p.h > 0, `${at}: size`);
+        assert.ok(typeof p.text === 'string', `${at}: the words of the page, for search`);
+      });
     }
   }
-  assert.deepEqual(invisible(readySource), [], `${READY}: invisible format characters`);
+  // plain text: the site escapes it; no markup and no links
+  assert.doesNotMatch(documentsSource, /<[a-z/]/i, 'no markup');
+  assert.doesNotMatch(documentsSource, /https?:/, 'no links');
+  assert.deepEqual(invisible(documentsSource), [], `${DOCUMENTS}: invisible format characters`);
+});
+
+test('document pages: one SVG for each page, drawn in the site, with nothing from outside it', () => {
+  assert.deepEqual(readdirSync(new URL('content/documents/', root)).sort(), [...pageFiles].sort(), 'content/documents holds the pages, and only them');
+  for (const f of folders) {
+    for (const d of f.docs) {
+      d.pages.forEach(p => {
+        const at = `content/documents/${p.file}`;
+        const svg = read(at);
+        const head = svg.match(/^<svg xmlns="http:\/\/www\.w3\.org\/2000\/svg" class="paper" viewBox="0 0 ([\d.]+) ([\d.]+)"[^>]*>/);
+        assert.ok(head, `${at}: an <svg class="paper"> with its viewBox`);
+        assert.ok(Math.abs(head[1] - p.w) < 0.01 && Math.abs(head[2] - p.h) < 0.01, `${at}: the size in ${DOCUMENTS}`);
+        // the page is drawn in the file: no pictures, no links, no scripts, no styles of its own
+        assert.doesNotMatch(svg, /<(image|img|use|foreignObject|script|style|a|iframe)\b/i, `${at}: only shapes and text`);
+        assert.doesNotMatch(svg, /\s(href|xlink:href|style|on\w+)=/i, `${at}: no links, styles or scripts in attributes`);
+        assert.doesNotMatch(svg, /url\((?!#)/, `${at}: nothing from outside the page`);
+        // the pages of a folder are on one page of the site: each id starts with the page's own name
+        for (const [, id] of svg.matchAll(/\sid="([^"]*)"/g)) assert.ok(id.startsWith(p.file.replace(/\.svg$/, '-')), `${at}: id ${id}`);
+        for (const [, cls] of svg.matchAll(/<text class="([^"]*)"/g)) assert.ok(['b', 'i', 'h', 'hb'].includes(cls), `${at}: font class ${cls}`);
+        assert.deepEqual(invisible(svg), [], `${at}: invisible format characters`);
+      });
+    }
+  }
+});
+
+test('fonts: every font the styles name is in assets/fonts, with its license', () => {
+  for (const css of ['assets/style.css', 'assets/project.css']) {
+    for (const [, url] of read(css).matchAll(/url\("?([^")]+)"?\)/g)) {
+      if (url.startsWith('data:')) continue;
+      assert.ok(existsSync(new URL(url, new URL(css, root))), `${css}: ${url}`);
+    }
+  }
+  for (const license of ['OFL.txt', 'LICENSE-DejaVu.txt', 'LICENSE-Liberation.txt']) assert.ok(existsSync(new URL(`assets/fonts/${license}`, root)), license);
 });
 
 test('links land', () => {
-  const routes = new Set(['#/', '#/defense', '#/ready', '#/products']);
+  const routes = new Set(['#/', '#/defense', '#/products']);
   for (const s of subjects) {
     routes.add(`#/defense/${s.id}`);
     questionsOf(s).forEach((q, i) => routes.add(`#/defense/${s.id}/${i + 1}`));
   }
-  for (const d of docs) {
-    routes.add(`#/ready/${d.id}`);
-    for (let n = 1; n <= d.parts; n++) routes.add(`#/ready/${d.id}/${n}`);
+  for (const f of folders) {
+    routes.add(`#/${f.id}`);
+    for (const d of f.docs) {
+      routes.add(`#/${f.id}/${d.id}`);
+      d.pages.forEach((p, k) => routes.add(`#/${f.id}/${d.id}/${k + 1}`));
+    }
   }
   productData.products.forEach((p, i) => routes.add(`#/products/${i + 1}`));
-  for (const [, href] of (questionsHtml + readyHtml).matchAll(/href="([^"]*)"/g)) {
+  for (const [, href] of questionsHtml.matchAll(/href="([^"]*)"/g)) {
     if (/^https?:/.test(href)) continue;
-    if (href.startsWith('#')) assert.ok(routes.has(href), `link ${href}: the site has the home page, the questions, the ready pages and the product data`);
+    if (href.startsWith('#')) assert.ok(routes.has(href), `link ${href}: the site has the home page, the questions, the documents and the product data`);
     else assert.ok(existsSync(new URL(href, root)), `link ${href} goes to a file that does not exist`);
   }
 });
 
 test('formulas: every piece of TeX renders', () => {
-  for (const [file, html] of [[QUESTIONS, questionsHtml], [READY, readyHtml]]) {
+  for (const [file, html] of [[QUESTIONS, questionsHtml]]) {
     const all = [...html.matchAll(/<(span|div)\b[^>]*\bclass="(?:[^"]*\s)?tex(?:-block)?(?:\s[^"]*)?"[^>]*>([\s\S]*?)<\/\1>/g)].map(m => decode(m[2]));
     assert.ok(all.length > 0, `${file}: formulas`);
     for (const t of all) assert.doesNotThrow(() => katex.renderToString(t, { throwOnError: true }), `${file}: ${t}`);
@@ -163,7 +210,7 @@ test('formulas: every piece of TeX renders', () => {
 });
 
 // the content is prepared inside the site; visitors neither upload files nor download them
-const PAGES = ['index.html', 'assets/app.js', QUESTIONS, READY, PRODUCTS, ...(catalog.drawings || []).map(d => d.file)];
+const PAGES = ['index.html', 'assets/app.js', QUESTIONS, DOCUMENTS, PRODUCTS, ...(catalog.drawings || []).map(d => d.file)];
 
 test('the site has no file uploads and no file downloads', () => {
   for (const page of PAGES) {
