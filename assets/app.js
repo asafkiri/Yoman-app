@@ -1,10 +1,12 @@
 /* הפרויקט שלנו: the whole site in one script, built on the study site at asafkiri.github.io/english.
    content/catalog.json holds the site's name, the stage the project is at and the drawings;
    content/questions.html holds the questions an examiner may ask, by subject (see README.md);
+   content/ready.html holds the pages ready for submission: the partners' final documents, written again in the site;
    content/products.json holds the product data, a folder of reference data from the partners' product booklet.
-   The site has no lessons: only the questions with their short answers, the product data and the drawings.
+   The site has no lessons: only the questions with their short answers, the ready pages, the product data and the drawings.
    Addresses: #/ home, #/defense every question on one page,
    #/defense/<subject> and #/defense/<subject>/<n> the same page at a subject or at one question,
+   #/ready the ready pages, #/ready/<page> one of them, and #/ready/<page>/<n> the same page at its part n,
    #/products the product data, and #/products/<n> the same page at one item. */
 (function () {
   'use strict';
@@ -19,9 +21,11 @@
   let catalog = null;
   let subjects = [];      // [{id, title, questions: [{html, ask, answer}], sources}]
   let entries = [];       // every question, folded for search
+  let docs = [];          // the ready pages: [{id, title, subject, meta, summary, html, parts: [{title, text}]}]
+  let pieces = [];        // every part of every ready page, folded for search
   let products = null;    // {title, booklet, products: [{kind, model, codes, qty, unit, feed, check, notes, spec, final, source}]}
   let items = [];         // every product, folded for search
-  let onPage = null;      // "defense" or "products" while that page is on screen
+  let onPage = null;      // "defense", "products" or "ready/<page>" while that page is on screen
 
   /* ---------- small helpers */
 
@@ -40,11 +44,13 @@
   // Numbers with Latin units and Latin data inside Hebrew read left to right: "630 kVA", "5.40 × 3.00", "+4°C",
   // "400 V / 50 Hz / 3N", "P1 = 11/0.933". The bidi algorithm would turn some of them around, so each run of words
   // with no Hebrew letter in it and a digit in it is isolated in <bdi dir="ltr">. Punctuation at the edges of a run
-  // belongs to the sentence (the comma in "A-01, גרסה"), and so does a bracket whose pair is outside the run.
+  // belongs to the sentence (the comma in "A-01, גרסה"), and so does a sign standing alone at an edge
+  // ("לאורך × 7 שורות", "= 84 גופים"), and a bracket whose pair is outside the run.
   const LTR_RUN = /[^\s֐-׿]+(?:\s+[^\s֐-׿]+)*/g;
   const HEBREW = /[א-ת]/;
   const LIST_BREAK = /[,;]\s+(?=[^\s,;]*\d)/g;
   const EDGE = /[.,;:!?·|/—–…]/;
+  const SIGN_FIRST = /^[×=≈+−⇒]+(?=\s)/, SIGN_LAST = /(?<=\s)[×=≈+−⇒]+$/;
   const NOT_PROSE = '.katex, .tex-raw, svg, script, style, bdi, code, pre, textarea';
   const OPEN = '([{', CLOSE = ')]}';
   const tally = (s, c) => s.split(c).length - 1;
@@ -60,8 +66,11 @@
     let start = 0, end = run.length;
     while (start < end) {
       const part = run.slice(start, end), first = run[start], last = run[end - 1];
+      let sign;
       if (/\s/.test(first) || EDGE.test(first) || CLOSE.includes(first) || unpaired(part, first)) start++;
       else if (/\s/.test(last) || EDGE.test(last) || OPEN.includes(last) || unpaired(part, last)) end--;
+      else if ((sign = SIGN_FIRST.exec(part))) start += sign[0].length;
+      else if ((sign = SIGN_LAST.exec(part))) end -= sign[0].length;
       else break;
     }
     return [start, end];
@@ -123,7 +132,9 @@
     building: '<path d="M3.5 20.5h17M5.5 20.5V9l6.5-4.5L18.5 9v11.5"/><path d="M9.5 20.5v-5h5v5"/>',
     mic: '<rect x="9" y="3.5" width="6" height="10.5" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5v3M8.5 20.5h7"/>',
     box: '<path d="M3.5 7.5 12 3.5l8.5 4v9L12 20.5l-8.5-4z"/><path d="M3.5 7.5 12 11.5l8.5-4M12 11.5v9"/>',
-    alert: '<path d="M12 4 2.8 19.5h18.4z"/><path d="M12 10v4.2M12 16.8v.2"/>'
+    alert: '<path d="M12 4 2.8 19.5h18.4z"/><path d="M12 10v4.2M12 16.8v.2"/>',
+    back: '<path d="M9 5l7 7-7 7"/>',
+    file: '<path d="M6 3.5h8.5l3.5 3.5v13.5H6z"/><path d="M14.5 3.5V7H18M9 11.5h6M9 15h6M9 18.5h4"/>'
   };
   const icon = (name, cls) => `<svg class="ico${cls ? ' ' + cls : ''}" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${ICONS[name]}</svg>`;
 
@@ -141,19 +152,20 @@
     homeBtn.hidden = page === 'home';
   }
 
-  /* ---------- the questions, by subject */
+  /* ---------- the questions, by subject, and the ready pages */
+
+  // the words of a part of a page, without its formulas and drawings, for search; drop: more to leave out
+  function words(el, drop) {
+    if (!el) return '';
+    const copy = el.cloneNode(true);
+    copy.querySelectorAll(`.tex, .tex-block, svg${drop ? ', ' + drop : ''}`).forEach(n => n.remove());
+    copy.querySelectorAll('p, li, h3, th, td, figcaption').forEach(n => n.after(' '));
+    return copy.textContent.replace(/\s+/g, ' ').trim();
+  }
 
   // content/questions.html: each <section id data-title> is a subject, with its questions in <ol class="self-qs">
   function readQuestions(html) {
     const doc = new DOMParser().parseFromString(html, 'text/html');
-    // the words of a part of a question, without its formulas, for search
-    const words = (el, drop) => {
-      if (!el) return '';
-      const copy = el.cloneNode(true);
-      copy.querySelectorAll(`.tex, .tex-block${drop ? ', ' + drop : ''}`).forEach(n => n.remove());
-      copy.querySelectorAll('p').forEach(n => n.after(' '));
-      return copy.textContent.replace(/\s+/g, ' ').trim();
-    };
     return [...doc.querySelectorAll('section[id][data-title]')].map(section => {
       const sources = section.querySelector('.defense-sources');
       return {
@@ -167,6 +179,33 @@
         sources: sources ? sources.outerHTML : ''
       };
     });
+  }
+
+  // content/ready.html: each <article id data-title data-subject data-summary> is a page, and each <section> in it a part
+  function readReady(html) {
+    const doc = new DOMParser().parseFromString(html, 'text/html');
+    return [...doc.querySelectorAll('article[id][data-title]')].map(article => ({
+      id: article.id,
+      title: article.dataset.title,
+      subject: article.dataset.subject || '',
+      meta: (article.dataset.meta || '').split(' · ').filter(Boolean),
+      summary: article.dataset.summary || '',
+      html: article.innerHTML,
+      parts: [...article.querySelectorAll(':scope > section')].map(section => {
+        const h2 = section.querySelector(':scope > h2');
+        return {
+          title: h2 ? (h2.querySelector('.sec-title') || h2).textContent.replace(/\s+/g, ' ').trim() : '',
+          text: words(section, ':scope > h2')
+        };
+      })
+    }));
+  }
+
+  // "א", "א וב", "א, ב וג": a list in Hebrew
+  function listHe(list) {
+    if (list.length < 2) return list[0] || '';
+    const last = list[list.length - 1];
+    return `${list.slice(0, -1).join(', ')} ${/^[א-ת]/.test(last) ? 'ו' : 'ו־'}${last}`;
   }
 
   /* ---------- pages */
@@ -184,6 +223,7 @@
     const drawings = catalog.drawings || [];
     const total = subjects.reduce((sum, s) => sum + s.questions.length, 0);
     const kinds = products.products.length;
+    const readySubjects = [...new Set(docs.map(d => d.subject))];
     app.innerHTML = `
       <header class="home-hero">
         <p class="hero-hello">${greeting()}</p>
@@ -192,6 +232,7 @@
         <span class="hero-emblem" aria-hidden="true">${icon('building')}</span>
         <ul class="hero-stats">
           <li><b>${total}</b> ${total === 1 ? 'שאלה' : 'שאלות'} להגנה</li>
+          ${docs.length ? `<li><b>${docs.length}</b> ${docs.length === 1 ? 'דף מוכן' : 'דפים מוכנים'} להגשה</li>` : ''}
           <li><b>${kinds}</b> ${kinds === 1 ? 'מוצר' : 'מוצרים'} בנתוני העזר</li>
           ${drawings.length ? `<li><b>${drawings.length}</b> ${drawings.length === 1 ? 'שרטוט' : 'שרטוטים'}</li>` : ''}
         </ul>
@@ -203,6 +244,8 @@
           <div class="folder-grid">
             ${folderTile('#/defense', 'purple', icon('mic'), 'שאלות להגנה', 'שאלות שהבוחן יכול לשאול',
               `${count(total, 'שאלה אחת', 'שאלות')} עם תשובות, ${subjects.length === 1 ? 'בנושא אחד' : `ב־${subjects.length} נושאים`}`)}
+            ${docs.length ? folderTile('#/ready', 'blue', icon('file'), 'מוכן להגשה', listHe(readySubjects),
+              `${count(docs.length, 'דף אחד', 'דפים')} עם הטבלאות, החישובים והשרטוטים`) : ''}
             ${folderTile('#/products', 'teal', icon('box'), 'נתוני עזר', products.title,
               `${count(kinds, 'מוצר אחד', 'מוצרים')}: כמות, הספק ונתוני היצרן`)}
           </div>
@@ -251,6 +294,71 @@
           <ol class="self-qs">${s.questions.map((q, k) => `<li id="q-${esc(s.id)}-${k + 1}">${q.html}</li>`).join('')}</ol>
           ${s.sources}
         </section>`).join('')}`;
+    renderMath(app);
+    isolateNumbers(app);
+    goToPlace(place);
+  }
+
+  // the ready pages, by subject
+  function showReady() {
+    onPage = null;
+    setTitle('מוכן להגשה');
+    setChrome('other', { href: '#/', label: 'חזרה לדף הבית' });
+    const groups = [];
+    docs.forEach((d, i) => {
+      let g = groups.find(x => x.subject === d.subject);
+      if (!g) groups.push(g = { subject: d.subject, list: [] });
+      g.list.push({ d, n: i + 1 });
+    });
+    const chips = d => d.meta.length ? `<span class="chips">${d.meta.map(m => `<span class="chip">${esc(m)}</span>`).join('')}</span>` : '';
+    app.innerHTML = `
+      <header class="page-head topic-head" style="--accent: var(--blue)">
+        <span class="topic-icon" aria-hidden="true">${icon('file')}</span>
+        <div>
+          <h1 tabindex="-1">מוכן להגשה</h1>
+          <p class="muted">${count(docs.length, 'דף אחד', 'דפים')} · המסמכים הסופיים, כתובים בתוך האתר</p>
+        </div>
+      </header>
+      <p class="defense-intro">המסמכים שכבר סופיים להגשה, עם הטבלאות, החישובים והשרטוטים שבהם. כשמסמך נוסף יהיה סופי, הוא יצטרף לכאן.</p>
+      ${groups.map(g => `
+        <h2 class="list-title">${esc(g.subject)}</h2>
+        <ol class="lesson-list">${g.list.map(({ d, n }) => `
+          <li><a class="card lesson-card ready-card" href="#/ready/${esc(d.id)}">
+            <span class="lesson-num">${n}</span>
+            <span class="lesson-info">
+              <span class="lesson-title">${esc(d.title)}</span>
+              ${chips(d)}
+              <span class="lesson-summary">${esc(d.summary)}</span>
+            </span>
+          </a></li>`).join('')}
+        </ol>`).join('')}`;
+    isolateNumbers(app);
+    window.scrollTo(0, 0);
+  }
+
+  // one ready page; n: its part to show, or nothing for the top of the page
+  function showDoc(d, n) {
+    setTitle(d.title);
+    const place = n ? `s-${n}` : null;
+    if (onPage === `ready/${d.id}` && document.getElementById('doc-top')) { goToPlace(place); return; }
+    onPage = `ready/${d.id}`;
+    setChrome('other', { href: '#/ready', label: 'חזרה לדפים המוכנים' });
+    const i = docs.indexOf(d), prev = docs[i - 1], next = docs[i + 1];
+    app.innerHTML = `
+      <header class="lesson-head" id="doc-top">
+        <div class="lesson-kicker"><a href="#/ready">מוכן להגשה</a> · ${esc(d.subject)}</div>
+        <h1 tabindex="-1">${esc(d.title)}</h1>
+        ${d.meta.length ? `<div class="chips head-chips">${d.meta.map(m => `<span class="chip">${esc(m)}</span>`).join('')}</div>` : ''}
+      </header>
+      <div class="lesson-body ready-doc">${d.html}</div>
+      <nav class="lesson-nav" aria-label="דפים מוכנים נוספים">
+        ${prev ? `<a class="card nav-card prev" href="#/ready/${esc(prev.id)}">
+          <span class="nc-dir">${icon('back')}הדף הקודם</span><span class="nc-title">${esc(prev.title)}</span></a>` : ''}
+        ${next ? `<a class="card nav-card next" href="#/ready/${esc(next.id)}">
+          <span class="nc-dir">הדף הבא${icon('forward')}</span><span class="nc-title">${esc(next.title)}</span></a>` : ''}
+      </nav>
+      <p class="to-list"><a href="#/ready">לכל הדפים המוכנים</a></p>`;
+    app.querySelectorAll('.ready-doc > section').forEach((s, k) => { s.id = `s-${k + 1}`; });
     renderMath(app);
     isolateNumbers(app);
     goToPlace(place);
@@ -340,7 +448,7 @@
     app.innerHTML = `<section class="empty-state">
       <div class="empty-emoji" aria-hidden="true">🧭</div>
       <h1 tabindex="-1">הדף הזה לא קיים</h1>
-      <p class="muted">ייתכן שהקישור השתנה. השאלות ונתוני המוצרים מחכים בדף הבית.</p>
+      <p class="muted">ייתכן שהקישור השתנה. השאלות, הדפים המוכנים ונתוני המוצרים מחכים בדף הבית.</p>
       <a class="btn" href="#/">${icon('home')}לדף הבית</a>
     </section>`;
     window.scrollTo(0, 0);
@@ -402,16 +510,40 @@
       s, n: k + 1, ask: q.ask, answer: q.answer, askFolded: normalize(q.ask), answerFolded: normalize(q.answer)
     })));
   }
+  // each search gives {href, term, snippet, where}, where term, snippet and where are HTML
   // questions that say it come first, then questions whose answer says it
   function searchQuestions(q) {
     const inAsk = [], inAnswer = [];
     for (const e of entries) {
+      const found = (term, snippet) => ({ href: `#/defense/${esc(e.s.id)}/${e.n}`, term, snippet, where: `${esc(e.s.title)} · שאלה ${e.n}` });
       const a = findIn(e.askFolded, q);
-      if (a) { inAsk.push({ e, term: marked(e.ask, a, false), snippet: '' }); continue; }
+      if (a) { inAsk.push(found(marked(e.ask, a, false), '')); continue; }
       const b = findIn(e.answerFolded, q);
-      if (b) inAnswer.push({ e, term: esc(e.ask), snippet: marked(e.answer, b, true) });
+      if (b) inAnswer.push(found(esc(e.ask), marked(e.answer, b, true)));
     }
     return inAsk.concat(inAnswer);
+  }
+  // the ready pages: a page by its title, then a part by its title, then a part by its words
+  function indexReady() {
+    docs.forEach(d => { d.titleFolded = normalize(d.title); });
+    pieces = docs.flatMap(d => d.parts.map((p, k) => ({
+      d, n: k + 1, title: p.title, body: p.text, titleFolded: normalize(p.title), bodyFolded: normalize(p.text)
+    })));
+  }
+  function searchReady(q) {
+    const pages = [], inTitle = [], inBody = [];
+    for (const d of docs) {
+      const a = findIn(d.titleFolded, q);
+      if (a) pages.push({ href: `#/ready/${esc(d.id)}`, term: marked(d.title, a, false), snippet: '', where: esc(d.subject) });
+    }
+    for (const e of pieces) {
+      const found = (term, snippet) => ({ href: `#/ready/${esc(e.d.id)}/${e.n}`, term, snippet, where: esc(e.d.title) });
+      const a = findIn(e.titleFolded, q);
+      if (a) { inTitle.push(found(marked(e.title, a, false), '')); continue; }
+      const b = findIn(e.bodyFolded, q);
+      if (b) inBody.push(found(esc(e.title), marked(e.body, b, true)));
+    }
+    return pages.concat(inTitle, inBody);
   }
   // the product data: what the item is, its model and its codes, then its notes
   function indexProducts() {
@@ -424,10 +556,12 @@
   function searchProducts(q) {
     const inHead = [], inBody = [];
     for (const e of items) {
+      const codes = `${esc(e.p.codes.slice(0, 3).join(', '))}${e.p.codes.length > 3 ? ', …' : ''}`;
+      const found = (term, snippet) => ({ href: `#/products/${e.n}`, term, snippet, where: `מוצר ${e.n} · <bdi dir="ltr">${codes}</bdi>` });
       const a = findIn(e.headFolded, q);
-      if (a) { inHead.push({ e, term: marked(e.head, a, e.head.length > 90), snippet: '' }); continue; }
+      if (a) { inHead.push(found(marked(e.head, a, e.head.length > 90), '')); continue; }
       const b = findIn(e.bodyFolded, q);
-      if (b) inBody.push({ e, term: esc(`${e.p.kind} · ${e.p.model}`), snippet: marked(e.body, b, true) });
+      if (b) inBody.push(found(esc(`${e.p.kind} · ${e.p.model}`), marked(e.body, b, true)));
     }
     return inHead.concat(inBody);
   }
@@ -437,18 +571,22 @@
     const raw = searchInput.value;
     const q = norm(raw);
     if (q.length < 2) { closeSearch(); return; }
-    // eight results at most; the product data gets at least three places when it has them
-    const asked = searchQuestions(q), listed = searchProducts(q);
-    const shownProducts = listed.slice(0, Math.min(listed.length, Math.max(3, 8 - asked.length)));
-    const shownQuestions = asked.slice(0, 8 - shownProducts.length);
-    const item = (href, term, snippet, where) => `<a class="sp-item" role="option" href="${href}">
+    const groups = [
+      { label: 'שאלות', found: searchQuestions(q) },
+      { label: 'מוכן להגשה', found: searchReady(q) },
+      { label: products.title, found: searchProducts(q) }
+    ];
+    // eight results at most, given out in turn, so that every folder with a result shows some
+    const shown = groups.map(() => 0);
+    for (let left = 8, gave = true; left > 0 && gave;) {
+      gave = false;
+      groups.forEach((g, i) => { if (left > 0 && shown[i] < g.found.length) { shown[i]++; left--; gave = true; } });
+    }
+    const item = ({ href, term, snippet, where }) => `<a class="sp-item" role="option" href="${href}">
           <span class="sp-term">${term}</span>${snippet ? `<span class="sp-snippet">${snippet}</span>` : ''}
           <span class="sp-where">${where}</span></a>`;
-    searchPanel.innerHTML = shownQuestions.length || shownProducts.length
-      ? (shownQuestions.length ? '<div class="sp-group">שאלות</div>' + shownQuestions.map(({ e, term, snippet }) =>
-          item(`#/defense/${esc(e.s.id)}/${e.n}`, term, snippet, `${esc(e.s.title)} · שאלה ${e.n}`)).join('') : '')
-        + (shownProducts.length ? `<div class="sp-group">${esc(products.title)}</div>` + shownProducts.map(({ e, term, snippet }) =>
-          item(`#/products/${e.n}`, term, snippet, `מוצר ${e.n} · <bdi dir="ltr">${esc(e.p.codes.slice(0, 3).join(', '))}${e.p.codes.length > 3 ? ', …' : ''}</bdi>`)).join('') : '')
+    searchPanel.innerHTML = shown.some(Boolean)
+      ? groups.map((g, i) => shown[i] ? `<div class="sp-group">${esc(g.label)}</div>${g.found.slice(0, shown[i]).map(item).join('')}` : '').join('')
       : `<div class="sp-empty">לא נמצא ״${esc(raw.trim())}״. אפשר לנסות מילה קצרה יותר, או מילה אחרת.</div>`;
     isolateNumbers(searchPanel);
     searchPanel.hidden = false;
@@ -512,6 +650,15 @@
       return showNotFound();
     }
     if (!parts.length) return showHome();
+    if (parts[0] === 'ready') {
+      if (parts.length === 1) return showReady();
+      const d = docs.find(x => x.id === parts[1]);
+      if (!d || parts.length > 3) return showNotFound();
+      if (parts.length === 2) return showDoc(d, null);
+      const n = Number(parts[2]);
+      if (!Number.isInteger(n) || n < 1 || n > d.parts.length) return showNotFound();
+      return showDoc(d, n);
+    }
     if (parts[0] === 'products') {
       if (parts.length === 1) return showProducts(null);
       const n = Number(parts[1]);
@@ -535,12 +682,15 @@
 
   const get = (url, as) => fetch(url, { cache: 'no-cache' })
     .then(r => { if (!r.ok) throw new Error(String(r.status)); return r[as](); });
-  Promise.all([get('content/catalog.json', 'json'), get('content/questions.html', 'text'), get('content/products.json', 'json')])
-    .then(([data, questions, productData]) => {
+  Promise.all([get('content/catalog.json', 'json'), get('content/questions.html', 'text'),
+    get('content/ready.html', 'text'), get('content/products.json', 'json')])
+    .then(([data, questions, ready, productData]) => {
       catalog = data;
       subjects = readQuestions(questions);
+      docs = readReady(ready);
       products = productData;
       indexQuestions();
+      indexReady();
       indexProducts();
       document.querySelector('.brand-text').textContent = catalog.site.title;
       route();

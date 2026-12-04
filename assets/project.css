@@ -14,6 +14,12 @@ bdi.no-break { white-space: nowrap; }
 .project-stage .ico { width: 18px; height: 18px; margin-top: 2px; color: var(--teal); }
 .project-stage b { color: var(--text); }
 
+/* on a wide screen the three folders stand in one row, and the drawings below them */
+@media (min-width: 760px) {
+  .home-groups { grid-template-columns: minmax(0, 1fr); }
+  .home-groups .folder-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
 /* the questions an examiner may ask, by subject */
 .defense-intro { margin: 0 0 18px; color: var(--muted); }
 .defense-group { margin-block: 0 26px; }
@@ -53,3 +59,83 @@ bdi.no-break { white-space: nowrap; }
   .product > :not(.product-head):not(.product-facts) { grid-column: 1 / -1; }
   .product-facts { margin: 2px 0 0; }
 }
+
+/* ---------- the ready pages: the partners' final documents, written again in the site */
+.ready-card .chips { margin-top: 2px; }
+.ready-doc > .lead { margin: 4px 0 0; }
+.ready-doc > section { margin-top: 34px; }
+.ready-doc > section > h2 { font-size: 1.2rem; }
+.ready-doc h3 { margin: 0 0 8px; font-size: 1rem; }
+.ready-doc .grid-2 > * { min-width: 0; }
+.ready-doc > .defense-sources { margin-top: 26px; }
+.rd-caption { margin: 6px 0; color: var(--muted); font-size: .9rem; }
+.rd-notes { display: grid; gap: 4px; margin: 10px 0 0; padding-inline-start: 1.2em; color: var(--muted); font-size: .9rem; }
+.rd-callout { margin: 16px 0 0; }
+.rd-callout p { margin: 0; }
+.rd-callout p + p { margin-top: .35em; }
+.rd-box h3 { color: var(--blue); }
+.rd-box p { margin: 6px 0 0; }
+.rd-result { margin-top: 10px; padding: 8px 10px; border-radius: 10px; background: var(--teal-bg); text-align: center; }
+.rd-result p { margin: 0; color: var(--teal); font-size: .9rem; font-weight: 700; }
+.rd-totals { display: grid; gap: 8px; }
+.rd-totals p { margin: 0; padding: 10px 14px; border-radius: 12px; background: var(--teal-bg); }
+.rd-sums { display: grid; gap: 2px; margin: 12px 0 0; padding: 8px 12px; border-radius: 12px; background: var(--surface-2); }
+.rd-legend { margin: 8px 0 0; color: var(--muted); font-size: .88rem; text-align: center; }
+.rd-figure { margin: 14px 0; }
+/* on a narrow phone the formulas are set a little smaller, so that a line of a calculation fits the screen */
+@media (max-width: 420px) {
+  .ready-doc .tex-block .katex { font-size: 1.05em; }
+  .ready-doc .calc-work .katex { font-size: 1em; }
+}
+@media (max-width: 360px) {
+  .ready-doc .tex-block .katex { font-size: .9em; }
+  .ready-doc .calc-work .katex { font-size: .87em; }
+  .rd-sums { padding-inline: 6px; }
+}
+
+/* the tables of a document: units under the heading, the main row lit, a line between the points */
+.rd-table { font-size: .92rem; }
+.rd-table th { line-height: 1.35; }
+.rd-unit { display: block; font-weight: 500; }
+.rd-table tr.rd-key > td { background: var(--teal-bg); font-weight: 700; }
+.rd-table tr.rd-first > td { border-top: 2px solid var(--border); }
+@media (max-width: 560px) {
+  .rd-table { font-size: .8rem; }
+  .rd-table th, .rd-table td { padding: 6px 4px; }
+  .rd-table th:first-child, .rd-table td:first-child { padding-inline-start: 8px; }
+  /* where a table is still wider than the phone, its first column stays in place while the numbers scroll */
+  .rd-table th:first-child, .rd-table td:first-child { position: sticky; inset-inline-start: 0; z-index: 1; background: var(--surface); min-width: 5.6em; }
+  .rd-table thead th:first-child { background: var(--surface-2); }
+  .rd-table tr.rd-key > td:first-child { background: var(--teal-bg); }
+  .rd-contrib th:first-child, .rd-contrib td:first-child { min-width: 0; }
+}
+
+/* the drawings inside a document; text is set large, since a phone shows them at half size */
+.dia.rd-hall text, .dia.rd-park text, .dia.rd-polar text { font-size: 20px; }
+@media (max-width: 560px) {
+  .dia.rd-hall text { font-size: 26px; }
+  .dia.rd-park text { font-size: 22px; }
+  .rd-figure { padding: 10px 6px; }
+}
+.dia.rd-mini { max-width: 320px; margin: 4px auto 8px; }
+.dia .rd-room { fill: var(--surface-2); stroke: var(--text); stroke-width: 2; }
+.dia .rd-guide { stroke: var(--border); stroke-width: 1.2; stroke-dasharray: 5 5; }
+.dia .rd-lum circle { fill: var(--surface); stroke: var(--blue); stroke-width: 2; }
+.dia .rd-lum path { stroke: var(--blue); stroke-width: 1.6; }
+.dia .rd-num { fill: var(--muted); }
+.dia .rd-big { font-weight: 700; }
+.dia path.rd-d { stroke: var(--teal); stroke-width: 2.2; }
+.dia text.rd-d { fill: var(--teal); font-weight: 700; font-style: italic; }
+.dia path.rd-e { stroke: var(--amber); stroke-width: 2.2; }
+.dia text.rd-e { fill: var(--amber); font-weight: 700; font-style: italic; }
+.dia .rd-sub { font-size: .72em; font-style: normal; }
+.dia .rd-pole { fill: var(--blue); font-weight: 700; }
+.dia .rd-pt { font-weight: 800; }
+.dia circle.rd-pt-edge, .dia text.rd-pt-edge { fill: var(--bad); }
+.dia circle.rd-pt-mid, .dia text.rd-pt-mid { fill: var(--teal); }
+.dia .rd-ray { stroke: var(--amber); stroke-width: 2; stroke-dasharray: 6 4; }
+.dia .rd-ring { stroke: var(--border); stroke-width: 1.2; }
+.dia .rd-axis { stroke: var(--muted); stroke-width: 1.5; }
+.dia .rd-c0 { stroke: var(--blue); stroke-width: 3; stroke-linejoin: round; }
+.dia .rd-c90 { stroke: var(--amber); stroke-width: 2; stroke-dasharray: 8 7; }
+.dia .rd-dot { fill: var(--bad); stroke: var(--surface); stroke-width: 2; }

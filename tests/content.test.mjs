@@ -1,5 +1,5 @@
-// Checks the content the site is built from: the catalog, the product data, the questions an examiner may ask with their
-// answers and formulas, and that the site has no lessons, no file uploads and no file downloads.
+// Checks the content the site is built from: the catalog, the questions an examiner may ask with their answers and formulas,
+// the pages ready for submission, the product data, and that the site has no lessons, no file uploads and no file downloads.
 // Run with: node --test
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -34,8 +34,8 @@ test('catalog: the site and its drawings', () => {
   assert.deepEqual(invisible(JSON.stringify(catalog)), [], 'catalog: invisible format characters');
 });
 
-test('content: the catalog, the questions and the product data, and no lessons', () => {
-  assert.deepEqual(readdirSync(new URL('content/', root)).sort(), ['catalog.json', 'products.json', 'questions.html']);
+test('content: the catalog, the questions, the ready pages and the product data, and no lessons', () => {
+  assert.deepEqual(readdirSync(new URL('content/', root)).sort(), ['catalog.json', 'products.json', 'questions.html', 'ready.html']);
 });
 
 // content/products.json: reference data from the partners' product booklet, item by item, as plain text
@@ -100,28 +100,70 @@ test('questions: each a question, then its answer folded under "תשובה"', ()
   }
 });
 
-test('questions: links land', () => {
-  const routes = new Set(['#/', '#/defense', '#/products']);
+// content/ready.html: the partners' final documents, each an <article> whose parts are <section>s
+const READY = 'content/ready.html';
+const readySource = read(READY);
+const readyHtml = withoutComments(readySource);
+const ARTICLE = /<article\b([^>]*)>([\s\S]*?)<\/article>/g;
+const ATTRS = ['id', 'data-title', 'data-subject', 'data-meta', 'data-summary'];
+const docs = [...readyHtml.matchAll(ARTICLE)].map(m => {
+  const attrs = Object.fromEntries([...m[1].matchAll(/([\w-]+)="([^"]*)"/g)].map(a => [a[1], a[2]]));
+  return { attrs, id: attrs.id, body: m[2], parts: (m[2].match(/<section>/g) || []).length };
+});
+
+test('ready pages: each with an id, a title, a subject and a summary, then its parts', () => {
+  assert.ok(docs.length > 0, 'at least one page');
+  assert.equal(readyHtml.replace(ARTICLE, '').trim(), '', 'everything is inside a page');
+  const ids = new Set();
+  for (const d of docs) {
+    for (const key of Object.keys(d.attrs)) assert.ok(ATTRS.includes(key), `${d.id}: unknown attribute ${key}`);
+    // a page's address is #/ready/<id>, and its part n is at #/ready/<id>/<n>
+    assert.match(d.id || '', /^[a-z0-9]+(-[a-z0-9]+)*$/, `page id "${d.id}"`);
+    assert.ok(!ids.has(d.id), `page id "${d.id}" appears twice`);
+    ids.add(d.id);
+    for (const key of ['data-title', 'data-subject', 'data-summary']) assert.ok((d.attrs[key] || '').trim(), `${d.id}: ${key}`);
+    // a lead line if any, the parts, each opening with its heading, then where the numbers come from, if anything
+    assert.match(d.body, /^\s*(<p class="lead">[^<]*<\/p>\s*)?(<section>\s*<h2>[\s\S]*?<\/section>\s*)+(<p class="defense-sources">[\s\S]*?<\/p>\s*)?$/,
+      `${d.id}: a lead line, its parts, then its sources`);
+    assert.doesNotMatch(d.body, /\sid="/, `${d.id}: no ids inside a page`);
+    // figures are drawn in the page; the partners' files are not part of the site
+    assert.doesNotMatch(d.body, /<(img|iframe|object|embed)\b/i, `${d.id}: figures are drawn as SVG`);
+    for (const [svg] of d.body.matchAll(/<svg\b[^>]*>/g)) {
+      assert.match(svg, /class="dia\b/, `${d.id}: a drawing with the class dia`);
+      assert.match(svg, /role="img" aria-label="[^"]+"/, `${d.id}: a drawing says what it shows`);
+    }
+  }
+  assert.deepEqual(invisible(readySource), [], `${READY}: invisible format characters`);
+});
+
+test('links land', () => {
+  const routes = new Set(['#/', '#/defense', '#/ready', '#/products']);
   for (const s of subjects) {
     routes.add(`#/defense/${s.id}`);
     questionsOf(s).forEach((q, i) => routes.add(`#/defense/${s.id}/${i + 1}`));
   }
+  for (const d of docs) {
+    routes.add(`#/ready/${d.id}`);
+    for (let n = 1; n <= d.parts; n++) routes.add(`#/ready/${d.id}/${n}`);
+  }
   productData.products.forEach((p, i) => routes.add(`#/products/${i + 1}`));
-  for (const [, href] of questionsHtml.matchAll(/href="([^"]*)"/g)) {
+  for (const [, href] of (questionsHtml + readyHtml).matchAll(/href="([^"]*)"/g)) {
     if (/^https?:/.test(href)) continue;
-    if (href.startsWith('#')) assert.ok(routes.has(href), `link ${href}: the site has the home page, the questions and the product data`);
+    if (href.startsWith('#')) assert.ok(routes.has(href), `link ${href}: the site has the home page, the questions, the ready pages and the product data`);
     else assert.ok(existsSync(new URL(href, root)), `link ${href} goes to a file that does not exist`);
   }
 });
 
 test('formulas: every piece of TeX renders', () => {
-  const all = [...questionsHtml.matchAll(/<(span|div)\b[^>]*\bclass="(?:[^"]*\s)?tex(?:-block)?(?:\s[^"]*)?"[^>]*>([\s\S]*?)<\/\1>/g)].map(m => decode(m[2]));
-  assert.ok(all.length > 0);
-  for (const t of all) assert.doesNotThrow(() => katex.renderToString(t, { throwOnError: true }), t);
+  for (const [file, html] of [[QUESTIONS, questionsHtml], [READY, readyHtml]]) {
+    const all = [...html.matchAll(/<(span|div)\b[^>]*\bclass="(?:[^"]*\s)?tex(?:-block)?(?:\s[^"]*)?"[^>]*>([\s\S]*?)<\/\1>/g)].map(m => decode(m[2]));
+    assert.ok(all.length > 0, `${file}: formulas`);
+    for (const t of all) assert.doesNotThrow(() => katex.renderToString(t, { throwOnError: true }), `${file}: ${t}`);
+  }
 });
 
 // the content is prepared inside the site; visitors neither upload files nor download them
-const PAGES = ['index.html', 'assets/app.js', QUESTIONS, PRODUCTS, ...(catalog.drawings || []).map(d => d.file)];
+const PAGES = ['index.html', 'assets/app.js', QUESTIONS, READY, PRODUCTS, ...(catalog.drawings || []).map(d => d.file)];
 
 test('the site has no file uploads and no file downloads', () => {
   for (const page of PAGES) {
