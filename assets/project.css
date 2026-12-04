@@ -57,11 +57,13 @@ bdi.no-break { white-space: nowrap; }
 .product-source { color: var(--muted); overflow-wrap: anywhere; }
 /* the item's picture, from the booklet, on white as it is there; under the name on a phone */
 .product-pic { margin: 12px 0 0; }
+.product-pic a { display: block; border-radius: 12px; }
 .product-frame { display: block; height: 180px; padding: 10px; border-radius: 12px; background: #fff; border: 1px solid var(--border); }
 .product-frame img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .product-pic figcaption { margin-top: 5px; color: var(--muted); font-size: .78rem; line-height: 1.45; }
 .product-link { margin: 10px 0 0; }
-.product-link a { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; font-size: .92rem; }
+.product-search { display: inline-flex; align-items: center; min-height: 44px; font-size: .9rem; }
+.product-link a { min-height: 44px; padding: 6px 14px; border-radius: 10px; background: var(--blue-bg); display: inline-flex; align-items: center; gap: 6px; font-weight: 700; font-size: .92rem; }
 .product-link .ico { width: 17px; height: 17px; flex: none; }
 /* on a wide screen the picture stands beside the item, at its left */
 @media (min-width: 700px) {
@@ -184,6 +186,7 @@ body[data-page="docs"] [id] { scroll-margin-top: calc(var(--header-h, 64px) + 72
 @page sheet-portrait { size: A4 portrait; margin: 0; }
 @page sheet-landscape { size: A4 landscape; margin: 0; }
 @media print {
+  .product-search { display: none; }
   :root {
     --bg: #fff; --surface: #fff; --surface-2: #eef2f8; --text: #15202f; --muted: #5d6878; --border: #d9e0ea;
     --navy: #12294a; --on-navy: #fff; --teal: #0b6e6e; --teal-bg: #e1f1ef; --blue: #1d4e89; --blue-bg: #e6eef9;

@@ -645,17 +645,24 @@
   // an item: its name, its picture from the booklet, the numbers of the table, and the rest under them
   function productCard(p, i) {
     const n = i + 1;
-    const link = p.url ? `<p class="product-link"><a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer"${p.lang ? ` hreflang="${esc(p.lang)}"` : ''}>${icon('external')}<span>${PAGES[p.page]}${p.lang ? ` (${LANGS[p.lang]})` : ''}</span></a></p>` : '';
+    const destination = PAGES[p.page] + (p.lang ? ` (${LANGS[p.lang]})` : '');
+    const productLink = body => p.url
+      ? `<a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer" title="${esc(destination)}"${p.lang ? ` hreflang="${esc(p.lang)}"` : ''}>${body}</a>`
+      : body;
+    const link = p.url ? `<p class="product-link">${productLink(icon('external') + esc(destination))}</p>` : '';
+    // The citation names a host and page number, not a URL for the original file.
+    const source = productLink(esc(p.source) + (p.url ? ` · ${esc(destination)}` : ''));
+    const search = 'https://www.google.com/search?q=' + encodeURIComponent(p.model + ' datasheet');
     return `<li class="card product" id="p-${n}">
       <div class="product-head">
         <span class="lesson-num">${n}</span>
         <div class="product-name">
           <h2>${esc(p.kind)}</h2>
-          <p class="product-model"><bdi dir="ltr">${esc(p.model)}</bdi></p>
+          <p class="product-model">${productLink(`<bdi dir="ltr">${esc(p.model)}</bdi>`)}</p>
         </div>
       </div>
       <figure class="product-pic">
-        <span class="product-frame"><img src="content/products/${esc(p.image)}" alt="${esc(p.model)}" loading="lazy" decoding="async"></span>
+        ${productLink(`<span class="product-frame"><img src="content/products/${esc(p.image)}" alt="${esc(p.model)}" loading="lazy" decoding="async"></span>`)}
         <figcaption>${esc(p.caption)}</figcaption>
       </figure>
       <dl class="product-facts">
@@ -672,7 +679,8 @@
           <summary>נתוני היצרן והמקור</summary>
           <ul>${p.notes.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
           ${(p.spec || []).map(x => `<p class="product-spec"><b>מסומן במפרט:</b> ${esc(x)}</p>`).join('')}
-          <p class="product-source">מקור: ${esc(p.source)}</p>
+          <p class="product-source">מקור: ${source}</p>
+          <a class="product-search" href="${esc(search)}" target="_blank" rel="noopener noreferrer">חיפוש מפרט הדגם ב־Google</a>
         </details>
       </div>
     </li>`;

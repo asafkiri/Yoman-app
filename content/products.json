@@ -20,8 +20,8 @@
       "source": "portal.rational-online.com, עמוד 65 במסמך היצרן",
       "image": "rational-icombi-pro-20-1-1-e.jpg",
       "caption": "תמונת היצרן מתוך דף המפרט",
-      "url": "https://www.rational-online.com/en_ae/icombi-pro/models/result/?products=7",
-      "page": "model"
+      "url": "https://www.rational-online.com/en_gb/icombi-pro/models/",
+      "page": "family"
     },
     {
       "kind": "תחנת טיגון חשמלית דו מכלית",
@@ -42,8 +42,8 @@
       "source": "tools.electroluxprofessional.com, עמוד 3 במסמך היצרן",
       "image": "electrolux-professional-700xp-371080.jpg",
       "caption": "תמונה / שרטוט מתוך מסמך היצרן; ייתכן שמוצגת משפחת דגמים",
-      "url": "https://www.electroluxprofessional.com/pd/cooking/700xp/fryers/electric-fryer-tops/modular-cooking-range-line-700xp-two-wells-electric-fryer-top-12-liter-371080/",
-      "page": "model"
+      "url": "https://www.caterkwik.co.uk/cooking/electric-countertop-fryers-twin-tank/electrolux371080twintankelectricfryer",
+      "page": "dealer"
     },
     {
       "kind": "ארון חימום לעגלה",
@@ -60,8 +60,8 @@
       "source": "moduline.it, עמוד 2 במסמך היצרן",
       "image": "moduline-hhff20e.jpg",
       "caption": "תמונת היצרן מתוך דף המפרט",
-      "url": "https://www.moduline.it/?prodotto=hhff20e-jaitmoaa",
-      "page": "model"
+      "url": "https://moduline.it/en/prodotti/holding-airflow-hhff-hhft/",
+      "page": "family"
     },
     {
       "kind": "מערכות קירור לחדרי קור",
@@ -190,7 +190,9 @@
       ],
       "source": "www.ariston.com, עמוד 2 במסמך היצרן",
       "image": "ariston-pro1-eco-s-100.jpg",
-      "caption": "תמונת היצרן מתוך דף המפרט"
+      "caption": "תמונת היצרן מתוך דף המפרט",
+      "url": "https://www.plumbnation.co.uk/ariston-pro1-eco-s-3kw-100l-electric-storage-water-heater-4015330-102-51760",
+      "page": "dealer"
     },
     {
       "kind": "מאוורר לאוויר פיצוי במטבח",
