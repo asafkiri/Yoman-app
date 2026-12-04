@@ -132,7 +132,7 @@ const { folders } = JSON.parse(documentsSource);
 const COLORS = ['teal', 'blue', 'purple', 'amber', 'ok', 'bad'];
 const ICON_NAMES = Object.keys(Object.fromEntries([...read('assets/app.js').match(/const ICONS = \{([\s\S]*?)\n  \};/)[1]
   .matchAll(/^\s*(\w+):/gm)].map(m => [m[1], 1])));
-const ROUTES = ['defense', 'products'];  // the addresses the site gives its other pages
+const ROUTES = ['defense', 'products', 'notes', 'book'];  // the addresses the site gives its other pages
 const SLUG = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 const pageFiles = folders.flatMap(f => f.docs.flatMap(d => d.pages.map(p => p.file)));
 
@@ -268,7 +268,7 @@ test('formulas: every piece of TeX renders', () => {
 });
 
 // Original sheet views export pictures only. Book downloads have separate tests.
-const PAGES = ['index.html', 'assets/app.js', 'assets/pictures.js', QUESTIONS, DOCUMENTS, PRODUCTS, ...(catalog.drawings || []).map(d => d.file)];
+const PAGES = ['index.html', 'assets/app.js', 'assets/notes.js', 'assets/pictures.js', QUESTIONS, DOCUMENTS, PRODUCTS, ...(catalog.drawings || []).map(d => d.file)];
 
 test('original sheet views have no file uploads and export only pictures', () => {
   for (const page of PAGES) {
