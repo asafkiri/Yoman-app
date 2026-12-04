@@ -245,11 +245,10 @@ test('formulas: every piece of TeX renders', () => {
   }
 });
 
-// the content is prepared inside the site; visitors upload nothing, and the one thing to save is a picture of a page
-// that the site draws itself, on an A4 sheet (the partners asked for it, to print)
+// Original sheet views export pictures only. Book downloads have separate tests.
 const PAGES = ['index.html', 'assets/app.js', 'assets/pictures.js', QUESTIONS, DOCUMENTS, PRODUCTS, ...(catalog.drawings || []).map(d => d.file)];
 
-test('the site has no file uploads, and saves only the pictures it draws', () => {
+test('original sheet views have no file uploads and export only pictures', () => {
   for (const page of PAGES) {
     const source = withoutComments(read(page));
     assert.doesNotMatch(source, /type=["']?file\b/i, `${page}: no file input`);

@@ -26,6 +26,7 @@
   let entries = [];       // every question, folded for search
   let folders = [];       // the document folders: [{id, title, about, color, icon, docs: [{id, title, meta, summary, pages: [{file, title, w, h, text}]}]}]
   let pages = [];         // every page of every document, folded for search
+  let chapters = [];
   let products = null;    // {title, booklet, products: [{kind, model, codes, qty, unit, feed, check, notes, spec, final, source}]}
   let items = [];         // every product, folded for search
   let onPage = null;      // "defense", "products", "folder/<folder>" or "doc/<folder>/<document>" while that page is on screen
@@ -228,6 +229,7 @@
         <section aria-labelledby="folders-heading">
           <h2 id="folders-heading">מסמכי הפרויקט</h2>
           <div class="folder-grid">
+            ${folderTile('#/book', 'blue', icon('file'), 'Word · PDF', 'ספר הפרויקט', 'הספר המלא, פרקים נפרדים ועמוד שער אישי')}
             ${folders.map(f => folderTile(`#/${f.id}`, f.color, icon(ICONS[f.icon] ? f.icon : 'file'), f.title, f.about,
               `${count(f.docs.length, 'מסמך אחד', 'מסמכים')} · ${count(pageCount(f), 'עמוד אחד', 'עמודים')}`)).join('')}
           </div>
@@ -887,6 +889,10 @@
     const q = norm(raw);
     if (q.length < 2) { closeSearch(); return; }
     const groups = [
+      { label: 'ספר הפרויקט', found: [
+        ...(findIn(normalize('ספר הפרויקט פרויקט גמר וורד וארד word docx pdf הורדה שער'),q) ? [{href:'#/book', term:'ספר הפרויקט',snippet:'',where:'Word · PDF'}] : []),
+        ...chapters.flatMap(([title],i) => findIn(normalize(title),q) ? [{href:'#/book/'+(i+1),term:esc(title),snippet:'',where:'פרק '+(i+1)}] : [])
+      ] },
       { label: 'שאלות', found: searchQuestions(q) },
       { label: 'מסמכים', found: searchDocuments(q) },
       { label: products.title, found: searchProducts(q) }
@@ -976,6 +982,15 @@
       return showNotFound();
     }
     if (!parts.length) return showHome();
+    if (parts[0] === 'book') {
+      const n = Number(parts[1] || 0);
+      if (parts.length > 2 || !Number.isInteger(n) || n < 0 || n > chapters.length) return showNotFound();
+      onPage = 'book';
+      setTitle('ספר הפרויקט');
+      setChrome('other', { href: '#/', label: 'חזרה לדף הבית' });
+      ProjectBook.show(app, chapters, catalog.drawings[0].file, esc, icon, n);
+      return;
+    }
     const folder = folders.find(f => f.id === parts[0]);
     if (folder) {
       if (parts.length === 1) return showFolder(folder);
@@ -1010,8 +1025,9 @@
   const get = (url, as) => fetch(url, { cache: 'no-cache' })
     .then(r => { if (!r.ok) throw new Error(String(r.status)); return r[as](); });
   Promise.all([get('content/catalog.json', 'json'), get('content/questions.html', 'text'),
-    get('content/documents.json', 'json'), get('content/products.json', 'json')])
-    .then(async ([data, questions, documents, productData]) => {
+    get('content/documents.json', 'json'), get('content/products.json', 'json'), get('book/chapters.json', 'json').catch(() => [])])
+    .then(async ([data, questions, documents, productData, bookChapters]) => {
+      chapters = bookChapters;
       catalog = data;
       subjects = readQuestions(questions);
       folders = documents.folders;
