@@ -1,64 +1,196 @@
-<svg xmlns="http://www.w3.org/2000/svg" class="paper" viewBox="0 0 595.28 841.89">
-<rect x="0" y="0" width="595.28" height="841.89" rx="0" fill="white"/>
-<rect x="24" y="18" width="547" height="62" rx="7" fill="#12334d"/>
-<rect x="565" y="18" width="6" height="62" rx="0" fill="#007780"/>
-<text class="b" x="553" y="47" textLength="325.00" lengthAdjust="spacingAndGlyphs" text-anchor="end" font-size="21" fill="white">םילכה תפיטש רדחל הרואת ןונכת</text>
-<text x="553" y="67" textLength="264.00" lengthAdjust="spacingAndGlyphs" text-anchor="end" font-size="10" fill="white">תוליצנה תטישב םיפוגה רפסמ בושיחו רדחה ינותנ ,ףוגה תריחב</text>
-<path d="M25 810L570 810" stroke="#b1c4d0" stroke-width="0.8"/>
-<text x="568" y="828" textLength="121.00" lengthAdjust="spacingAndGlyphs" text-anchor="end" font-size="9" fill="#476478">םילכ תפיטש רדח   /   םינפ תרואת</text>
-<text x="47" y="828" textLength="20.00" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-size="9" fill="#476478">1 / 2</text>
-<text x="566" y="106" textLength="531.00" lengthAdjust="spacingAndGlyphs" text-anchor="end" font-size="11" fill="#18384d">.הפיטשה רחאל םילכה תא קודבלו ךולכל תויראש תוהזל ידכ הדובעה יחטשמ לע הבוט תואר תשרדנ םילכה תפיטשב</text>
-<text x="566" y="124" textLength="531.00" lengthAdjust="spacingAndGlyphs" text-anchor="end" font-size="11" fill="#18384d">.םישורד םיפוג המכו חטשמל עיגמ רוא המכ בשחנ .ןמז ךרואל הדובעה חטשמ לע עצוממב סקול 500 לש דעי ונרחב</text>
-<rect x="29" y="143" width="257" height="111" rx="6" fill="#f0f5f8"/>
-<rect x="295" y="143" width="271" height="111" rx="6" fill="#f0f5f8"/>
-<text class="b" x="554" y="163" textLength="138.00" lengthAdjust="spacingAndGlyphs" text-anchor="end" font-size="12" fill="#165482">רואה ירזחהו רדחה תודימ</text>
-<text x="431" y="185" textLength="175.10" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-size="12" fill="#18384d">a = 5 m     b = 15 m     A = 75 m²</text>
-<text x="554" y="204" textLength="197.00" lengthAdjust="spacingAndGlyphs" text-anchor="end" font-size="11" fill="#18384d">דעו רואה זכרממ ,׳מ 3.2 אוה ליעיה הבוגה</text>
-<text x="554" y="220" textLength="209.00" lengthAdjust="spacingAndGlyphs" text-anchor="end" font-size="11" fill="#18384d">.בושיחל שמשמה הבוגה והז .הדובעה חטשמל</text>
-<text x="554" y="240" textLength="211.50" lengthAdjust="spacingAndGlyphs" text-anchor="end" font-size="10" fill="#18384d">.תוריקהמ 50%־ו הרקתהמ 75% לש רזחה ונחנה</text>
-<text class="b" x="274" y="163" textLength="106.50" lengthAdjust="spacingAndGlyphs" text-anchor="end" font-size="12" fill="#165482">רחבנה הרואתה ףוג</text>
-<text class="b" x="157" y="184" textLength="228.00" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-size="9" fill="#165482">Philips WT120C G2 LED60S/840 PSU L1500 BN</text>
-<text x="157" y="202" textLength="151.50" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-size="10" fill="#18384d">911401826985    /    WT-60    /    IP65</text>
-<text x="157" y="220" textLength="145.50" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-size="11" fill="#18384d">43 W     |     4,000 K     |     140 lm/W</text>
-<text class="b" x="157" y="240" textLength="163.03" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-size="12" fill="#007780">Φ ≈ 140 × 43 = 6,020 lm</text>
-<text class="b" x="566" y="281" textLength="248.00" lengthAdjust="spacingAndGlyphs" text-anchor="end" font-size="13" fill="#165482">הרואתה תוליצנ תריחבו םלואה םדקמ   01</text>
-<path d="M29 288L566 288" stroke="#165482" stroke-width="1"/>
-<text x="566" y="311" textLength="492.91" lengthAdjust="spacingAndGlyphs" text-anchor="end" font-size="11" fill="#18384d">.םירטמב ′h ליעי הבוגו b ךרוא ,a בחור םיביצמ .ליעיה הבוגל רדחה תודימ ןיב סחיה תא ראתמ םלואה םדקמ</text>
-<text class="b" x="148" y="352" textLength="32.11" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-size="14" fill="#18384d">Rₖ =</text>
-<text x="208" y="340" textLength="43.50" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-size="13" fill="#18384d">2a + b</text>
-<path d="M172 347L244 347" stroke="#18384d" stroke-width="1"/>
-<text x="208" y="362" textLength="19.34" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-size="13" fill="#18384d">6h′</text>
-<text x="259" y="352" textLength="12.00" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-size="14" fill="#18384d">=</text>
-<text x="326" y="340" textLength="72.00" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-size="13" fill="#18384d">2 × 5 + 15</text>
-<path d="M275 347L377 347" stroke="#18384d" stroke-width="1"/>
-<text x="326" y="362" textLength="48.50" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-size="13" fill="#18384d">6 × 3.2</text>
-<text class="b" x="444" y="352" textLength="98.36" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-size="14" fill="#007780">≈ 1.302 ≈ 1.3</text>
-<text x="566" y="390" textLength="523.51" lengthAdjust="spacingAndGlyphs" text-anchor="end" font-size="11" fill="#18384d">.תורוש יתש ןיב אצמנ 1.3 ךרעה .50% תוריקהו 75% הרקתה תדומע תא םירחוב A גוסמ הרישיה הרואתה תלבטב</text>
-<rect x="29" y="405" width="537" height="25" rx="0" fill="#12334d"/>
-<rect x="29" y="430" width="537" height="27" rx="0" fill="#f0f5f8"/>
-<text class="b" x="475" y="422" textLength="68.50" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-size="11" fill="white">םלואה םדקמ</text>
-<text class="b" x="475" y="448" textLength="79.00" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-size="11" fill="#18384d">הרואתה תוליצנ</text>
-<text class="b" x="315" y="422" textLength="19.00" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-size="11" fill="white">1.0</text>
-<text class="b" x="315" y="448" textLength="26.50" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-size="11" fill="#18384d">51%</text>
-<text class="b" x="199" y="422" textLength="19.00" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-size="11" fill="white">1.3</text>
-<text class="b" x="199" y="448" textLength="38.00" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-size="11" fill="#007780">55.2%</text>
-<text class="b" x="88" y="422" textLength="19.00" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-size="11" fill="white">1.5</text>
-<text class="b" x="88" y="448" textLength="26.50" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-size="11" fill="#18384d">58%</text>
-<text x="566" y="479" textLength="507.51" lengthAdjust="spacingAndGlyphs" text-anchor="end" font-size="11" fill="#18384d">.תוליצנב שרפההמ קלח ותוא תא 51%־ל םיפיסומ ןכל .תורושה ןיב חוורמהמ 60% אוה 1.3 דע 1.0־מ קחרמה</text>
-<text class="b" x="297" y="507" textLength="427.00" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-size="13" fill="#007780">η = 51% + [(1.3 − 1.0) / (1.5 − 1.0)] × (58% − 51%) = 55.2%</text>
-<text class="b" x="566" y="543" textLength="196.50" lengthAdjust="spacingAndGlyphs" text-anchor="end" font-size="13" fill="#165482">םיפוגה רפסמו התחפה םדקמ   02</text>
-<path d="M29 550L566 550" stroke="#165482" stroke-width="1"/>
-<text x="566" y="575" textLength="514.51" lengthAdjust="spacingAndGlyphs" text-anchor="end" font-size="11" fill="#18384d">.ןמזה םע הכיעדו ךולכל בקע 0.80 לש k התחפה םדקמ ונחנה .חטשמל עיגמש רואה קלח תא תאטבמ תוליצנה</text>
-<text x="566" y="593" textLength="517.51" lengthAdjust="spacingAndGlyphs" text-anchor="end" font-size="11" fill="#18384d">.100־ב הנומה תא םילפוכ ןכלו םיזוחאב םיביצמ תוליצנה תא .תיתלחתהה הראההמ 80% םירמשנ ןונכתב ,רמולכ</text>
-<text x="297" y="614" textLength="362.00" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-size="10" fill="#476478">.דחא ףוג לש קזחותמה ישומישה ףטשב חטשמה לע השורדה רואה תומכ תא םיקלחמ</text>
-<text x="297" y="636" textLength="242.30" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-size="13" fill="#18384d">N = (E × a × b × 100) / (k × η% × Φ)</text>
-<text x="298" y="663" textLength="133.50" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-size="13" fill="#18384d">500 × 5 × 15 × 100</text>
-<text x="298" y="685" textLength="135.00" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-size="13" fill="#18384d">0.80 × 55.2 × 6,020</text>
-<path d="M203.5 670L392.5 670" stroke="#18384d" stroke-width="1"/>
-<text class="b" x="193.5" y="674" textLength="29.00" lengthAdjust="spacingAndGlyphs" text-anchor="end" font-size="14" fill="#18384d">N =</text>
-<text class="b" x="402.5" y="674" textLength="56.18" lengthAdjust="spacingAndGlyphs" text-anchor="start" font-size="14" fill="#007780">≈ 14.11</text>
-<rect x="29" y="705" width="537" height="82" rx="7" fill="#e6f4f4"/>
-<text class="b" x="552" y="730" textLength="248.50" lengthAdjust="spacingAndGlyphs" text-anchor="end" font-size="13" fill="#007780">השימח לש תורוש שולשב םיפוג 15 ורחבנ</text>
-<text x="552" y="751" textLength="376.50" lengthAdjust="spacingAndGlyphs" text-anchor="end" font-size="11" fill="#18384d">.הלעמ יפלכ םילגעמ ןכל .דעיל תחתמ ,סקול 496.2־כ םילבקתמ ויה םיפוג 14 םע</text>
-<text x="552" y="770" textLength="429.50" lengthAdjust="spacingAndGlyphs" text-anchor="end" font-size="10" fill="#18384d">.ןרציה טרפמב בוקנה ףטשה תא םג קודבנ אבה דומעב .תלגועמה הקופתה יפל בשוח ןאכ רואה ףטש</text>
+<svg xmlns="http://www.w3.org/2000/svg" class="paper" viewBox="0 0 595.28 841.89" fill="none" stroke-miterlimit="10"><rect width="595.28" height="841.89" fill="#fff"/><path fill="#12334d" fill-rule="evenodd" d="M33 79h529.28c4.97 0 9-4.02 9-9v-43c0-4.98-4.03-9-9-9h-529.28c-4.98 0-9 4.02-9 9v43c0 4.98 4.02 9 9 9z"/><path fill="#087f8c" fill-rule="evenodd" d="M564.28 79h7v-61h-7v61z"/>
+<text class="b" x="555.000" y="43.000" font-size="22.000" fill="#ffffff" text-anchor="end" textLength="335.038" lengthAdjust="spacingAndGlyphs" >םילכה תפיטש רדחל הרואת ןונכת</text>
+<text x="555.000" y="66.000" font-size="8.300" fill="#ddebf4" text-anchor="end" textLength="126.847" lengthAdjust="spacingAndGlyphs" >׳ג הנש למשח יאסדנה | רמג טקיורפ</text>
+<text class="b" x="571.000" y="97.400" font-size="12.000" fill="#246899" text-anchor="end" textLength="221.555" lengthAdjust="spacingAndGlyphs" >הפיטשה רדח ןונכתו הרואתה יפוג תריחב</text>
+<text x="570.000" y="119.000" font-size="10.500" fill="#234558" text-anchor="end" textLength="494.951" lengthAdjust="spacingAndGlyphs" >,IP65 תומיטא תגרדב םייראיניל הרואת יפוג ונרחב ,רטמ 15 לע 5 ויתודימו ר״מ 75 וחטשש ,םילכה תפיטש רדחל</text>
+<text x="570.000" y="133.250" font-size="10.500" fill="#234558" text-anchor="end" textLength="242.182" lengthAdjust="spacingAndGlyphs" >םגדמ ףוגב ונרחב .הבוטרה הדובעה תביבסל המיאתמה</text>
+<text x="323.818" y="133.250" font-size="10.500" fill="#195e9a" text-anchor="end" textLength="245.371" lengthAdjust="spacingAndGlyphs" >Philips WT120C G2 LED60S/840 PSU L1500 BN</text>
+<text x="78.447" y="133.250" font-size="10.500" fill="#234558" text-anchor="end" textLength="3.338" lengthAdjust="spacingAndGlyphs" >.</text>
+<text x="570.000" y="147.500" font-size="10.500" fill="#234558" text-anchor="end" textLength="534.998" lengthAdjust="spacingAndGlyphs" >לש דעי ונעבק םילכה לע ךולכל תויראשב ןיחבהל ידכ .טאוול ןמול 140 איה רואה תקופתו טאו 43 אוה ףוג לכ לש קפסהה</text>
+<text x="570.000" y="161.750" font-size="10.500" fill="#234558" text-anchor="end" textLength="377.405" lengthAdjust="spacingAndGlyphs" >.רדחב םישרדנ םיפוג המכ ונבשיח הז דעי יפלו ,הדובעה חטשמ לע עצוממב סקול 500</text>
+<text x="570.000" y="183.000" font-size="10.500" fill="#234558" text-anchor="end" textLength="534.188" lengthAdjust="spacingAndGlyphs" >לש רזחה ונחנה .םלואה םדקמ בושיחל הז הבוגב ונשמתשה ןכלו ,רטמ 3.2 אוה הדובעה חטשמל הרואתה יפוג ןיב קחרמה</text>
+<text x="570.000" y="197.250" font-size="10.500" fill="#234558" text-anchor="end" textLength="502.698" lengthAdjust="spacingAndGlyphs" >םלואה םדקמל םיכומסה םיכרעה ינש תא ונארק הרישי הרואתל תוליצנה תלבטב .תוריקהמ 50%־ו הרקתהמ 75%</text>
+<text x="570.000" y="211.500" font-size="10.500" fill="#234558" text-anchor="end" textLength="522.831" lengthAdjust="spacingAndGlyphs" >איבהל ידכ 0.8 לש התחפה םדקמב ונרחב .55.2% איה הרואתה תוליצנש ונאצמ םהיניב היצלופרטניא תרזעב .ונלביקש</text>
+<text x="570.000" y="225.750" font-size="10.500" fill="#234558" text-anchor="end" textLength="236.312" lengthAdjust="spacingAndGlyphs" >.ןמזה םע רואה ףטשב הדיריו ךולכל תורבטצה ןובשחב</text>
+<text x="570.000" y="247.000" font-size="10.500" fill="#234558" text-anchor="end" textLength="524.574" lengthAdjust="spacingAndGlyphs" >15־ל הלעמ יפלכ ונלגיע ןכלו ,דעיל תחתמ ,סקול 496.2־כ םילבקמ ונייה םיפוג 14 םע .םיפוג 14.11 ולבקתה בושיחהמ</text>
+<text x="570.000" y="261.250" font-size="10.500" fill="#234558" text-anchor="end" textLength="518.853" lengthAdjust="spacingAndGlyphs" >ונלביקו הראהה תא בוש ונקדב תומכה תריחב רחאל .רדחה ךרואל םיפוג השימח לש תורוש שולשב םתוא ונרדיס .םיפוג</text>
+<text x="570.000" y="275.500" font-size="10.500" fill="#234558" text-anchor="end" textLength="198.967" lengthAdjust="spacingAndGlyphs" >.ונעבקש דעיה לעמ ,סקול 531.7 לש עצוממ</text>
+<rect x="24" y="313" width="269" height="94" rx="7" fill="#f1f6fa"/>
+<rect x="301" y="313" width="270" height="94" rx="7" fill="#f1f6fa"/>
+<text class="b" x="560.000" y="330.000" font-size="11.000" fill="#195e9a" text-anchor="end" textLength="66.639" lengthAdjust="spacingAndGlyphs" >םיהבגו תודימ</text>
+<text class="b" x="282.000" y="330.000" font-size="11.000" fill="#195e9a" text-anchor="end" textLength="123.283" lengthAdjust="spacingAndGlyphs" >ןונכתה דעיו הרואתה ףוג</text>
+<text x="313.000" y="350.000" font-size="13.000" fill="#243d50" text-anchor="start" textLength="7.966" lengthAdjust="spacingAndGlyphs" transform="translate(0 350) skewX(-10) translate(0 -350)">a</text>
+<text x="325.099" y="350.000" font-size="13.000" fill="#243d50" text-anchor="start" textLength="23.296" lengthAdjust="spacingAndGlyphs" >= 5</text>
+<text x="352.527" y="350.000" font-size="13.000" fill="#243d50" text-anchor="start" textLength="12.664" lengthAdjust="spacingAndGlyphs" transform="translate(0 350) skewX(-10) translate(0 -350)">m</text>
+<text x="389.984" y="350.000" font-size="13.000" fill="#243d50" text-anchor="start" textLength="8.252" lengthAdjust="spacingAndGlyphs" transform="translate(0 350) skewX(-10) translate(0 -350)">b</text>
+<text x="402.369" y="350.000" font-size="13.000" fill="#243d50" text-anchor="start" textLength="31.567" lengthAdjust="spacingAndGlyphs" >= 15</text>
+<text x="438.068" y="350.000" font-size="13.000" fill="#243d50" text-anchor="start" textLength="12.664" lengthAdjust="spacingAndGlyphs" transform="translate(0 350) skewX(-10) translate(0 -350)">m</text>
+<text x="475.525" y="350.000" font-size="13.000" fill="#243d50" text-anchor="start" textLength="8.239" lengthAdjust="spacingAndGlyphs" transform="translate(0 350) skewX(-10) translate(0 -350)">h</text>
+<text x="483.765" y="350.000" font-size="13.000" fill="#243d50" text-anchor="start" textLength="42.783" lengthAdjust="spacingAndGlyphs" >′ = 3.2</text>
+<text x="530.680" y="350.000" font-size="13.000" fill="#243d50" text-anchor="start" textLength="12.664" lengthAdjust="spacingAndGlyphs" transform="translate(0 350) skewX(-10) translate(0 -350)">m</text>
+<text x="560.000" y="373.000" font-size="9.600" fill="#234558" text-anchor="end" textLength="171.539" lengthAdjust="spacingAndGlyphs" >הדובעה חטשמל ףוגהמ דדמנ ליעיה הבוגה</text>
+<text x="560.000" y="394.000" font-size="9.600" fill="#234558" text-anchor="end" textLength="161.006" lengthAdjust="spacingAndGlyphs" >50% תוריק רזחה  |  75% הרקת רזחה</text>
+<text x="36.000" y="349.000" font-size="13.000" fill="#243d50" text-anchor="start" textLength="10.232" lengthAdjust="spacingAndGlyphs" >Φ</text>
+<text x="50.365" y="349.000" font-size="13.000" fill="#243d50" text-anchor="start" textLength="52.241" lengthAdjust="spacingAndGlyphs" >≈ 6,020</text>
+<text x="106.738" y="349.000" font-size="13.000" fill="#243d50" text-anchor="start" textLength="3.612" lengthAdjust="spacingAndGlyphs" transform="translate(0 349) skewX(-10) translate(0 -349)">l</text>
+<text x="110.350" y="349.000" font-size="13.000" fill="#243d50" text-anchor="start" textLength="12.664" lengthAdjust="spacingAndGlyphs" transform="translate(0 349) skewX(-10) translate(0 -349)">m</text>
+<text x="147.808" y="349.000" font-size="13.000" fill="#243d50" text-anchor="start" textLength="7.839" lengthAdjust="spacingAndGlyphs" transform="translate(0 349) skewX(-10) translate(0 -349)">P</text>
+<text x="159.779" y="349.000" font-size="13.000" fill="#243d50" text-anchor="start" textLength="31.567" lengthAdjust="spacingAndGlyphs" >= 43</text>
+<text x="195.479" y="349.000" font-size="13.000" fill="#243d50" text-anchor="start" textLength="12.854" lengthAdjust="spacingAndGlyphs" transform="translate(0 349) skewX(-10) translate(0 -349)">W</text>
+<text x="36.000" y="368.000" font-size="13.000" fill="#243d50" text-anchor="start" textLength="8.214" lengthAdjust="spacingAndGlyphs" transform="translate(0 368) skewX(-10) translate(0 -368)">E</text>
+<text x="48.346" y="368.000" font-size="13.000" fill="#243d50" text-anchor="start" textLength="39.838" lengthAdjust="spacingAndGlyphs" >= 500</text>
+<text x="92.316" y="368.000" font-size="13.000" fill="#243d50" text-anchor="start" textLength="3.612" lengthAdjust="spacingAndGlyphs" transform="translate(0 368) skewX(-10) translate(0 -368)">l</text>
+<text x="95.928" y="368.000" font-size="13.000" fill="#243d50" text-anchor="start" textLength="7.693" lengthAdjust="spacingAndGlyphs" transform="translate(0 368) skewX(-10) translate(0 -368)">x</text>
+<text x="136.680" y="368.000" font-size="13.000" fill="#243d50" text-anchor="start" textLength="7.528" lengthAdjust="spacingAndGlyphs" transform="translate(0 368) skewX(-10) translate(0 -368)">k</text>
+<text x="148.341" y="368.000" font-size="13.000" fill="#243d50" text-anchor="start" textLength="35.699" lengthAdjust="spacingAndGlyphs" >= 0.8</text>
+<text x="282.000" y="400.000" font-size="8.400" fill="#52697a" text-anchor="end" textLength="228.695" lengthAdjust="spacingAndGlyphs" >WT-60   |   ןיוולק 4,000 רוא ןווג   |   911401826985 ט״קמ</text>
+<text x="36.000" y="385.000" font-size="11.500" fill="#243d50" text-anchor="start" textLength="9.052" lengthAdjust="spacingAndGlyphs" >Φ</text>
+<text x="48.707" y="385.000" font-size="11.500" fill="#243d50" text-anchor="start" textLength="9.636" lengthAdjust="spacingAndGlyphs" >≈</text>
+<text x="61.999" y="385.000" font-size="11.500" fill="#243d50" text-anchor="start" textLength="7.289" lengthAdjust="spacingAndGlyphs" transform="translate(0 385) skewX(-10) translate(0 -385)">η</text>
+<text x="69.287" y="387.760" font-size="8.050" fill="#243d50" text-anchor="start" textLength="4.953" lengthAdjust="spacingAndGlyphs" >e</text>
+<text x="74.840" y="385.000" font-size="11.500" fill="#243d50" text-anchor="start" textLength="6.935" lengthAdjust="spacingAndGlyphs" transform="translate(0 385) skewX(-10) translate(0 -385)">P</text>
+<text x="85.430" y="385.000" font-size="11.500" fill="#243d50" text-anchor="start" textLength="110.710" lengthAdjust="spacingAndGlyphs" >= 140 · 43 = 6,020</text>
+<text x="199.796" y="385.000" font-size="11.500" fill="#243d50" text-anchor="start" textLength="3.195" lengthAdjust="spacingAndGlyphs" transform="translate(0 385) skewX(-10) translate(0 -385)">l</text>
+<text x="202.991" y="385.000" font-size="11.500" fill="#243d50" text-anchor="start" textLength="11.202" lengthAdjust="spacingAndGlyphs" transform="translate(0 385) skewX(-10) translate(0 -385)">m</text>
+<text class="b" x="571.000" y="425.000" font-size="13.000" fill="#195e9a" text-anchor="end" textLength="123.525" lengthAdjust="spacingAndGlyphs" >הרואתה יבושיח   01</text>
+<path d="M24 431L571 431" fill="none" stroke="#195e9a" stroke-width="0.75" />
+<text class="b" x="561.000" y="449.000" font-size="10.000" fill="#243d50" text-anchor="end" textLength="71.108" lengthAdjust="spacingAndGlyphs" >ליעי הבוגו חטש</text>
+<text x="34.000" y="450.000" font-size="13.000" fill="#243d50" text-anchor="start" textLength="8.893" lengthAdjust="spacingAndGlyphs" transform="translate(0 450) skewX(-10) translate(0 -450)">A</text>
+<text x="47.025" y="450.000" font-size="13.000" fill="#243d50" text-anchor="start" textLength="10.893" lengthAdjust="spacingAndGlyphs" >=</text>
+<text x="62.050" y="450.000" font-size="13.000" fill="#243d50" text-anchor="start" textLength="7.966" lengthAdjust="spacingAndGlyphs" transform="translate(0 450) skewX(-10) translate(0 -450)">a</text>
+<text x="70.017" y="450.000" font-size="13.000" fill="#243d50" text-anchor="start" textLength="8.252" lengthAdjust="spacingAndGlyphs" transform="translate(0 450) skewX(-10) translate(0 -450)">b</text>
+<text x="82.401" y="450.000" font-size="13.000" fill="#243d50" text-anchor="start" textLength="87.934" lengthAdjust="spacingAndGlyphs" >= 5 · 15 = 75</text>
+<text x="174.467" y="450.000" font-size="13.000" fill="#243d50" text-anchor="start" textLength="12.664" lengthAdjust="spacingAndGlyphs" transform="translate(0 450) skewX(-10) translate(0 -450)">m</text>
+<text x="187.131" y="450.000" font-size="13.000" fill="#243d50" text-anchor="start" textLength="5.211" lengthAdjust="spacingAndGlyphs" >²</text>
+<text x="217.136" y="450.000" font-size="13.000" fill="#243d50" text-anchor="start" textLength="8.239" lengthAdjust="spacingAndGlyphs" transform="translate(0 450) skewX(-10) translate(0 -450)">h</text>
+<text x="225.375" y="450.000" font-size="13.000" fill="#243d50" text-anchor="start" textLength="42.783" lengthAdjust="spacingAndGlyphs" >′ = 3.2</text>
+<text x="272.291" y="450.000" font-size="13.000" fill="#243d50" text-anchor="start" textLength="12.664" lengthAdjust="spacingAndGlyphs" transform="translate(0 450) skewX(-10) translate(0 -450)">m</text>
+<path d="M24 459L571 459" fill="none" stroke="#d5e0e9" stroke-width="0.55" />
+<text class="b" x="561.000" y="480.000" font-size="10.000" fill="#243d50" text-anchor="end" textLength="54.648" lengthAdjust="spacingAndGlyphs" >םלוא םדקמ</text>
+<text x="561.000" y="493.000" font-size="8.600" fill="#52697a" text-anchor="end" textLength="76.023" lengthAdjust="spacingAndGlyphs" >A גוסמ הרישי הרואת</text>
+<text x="34.000" y="483.000" font-size="15.000" fill="#243d50" text-anchor="start" textLength="10.422" lengthAdjust="spacingAndGlyphs" transform="translate(0 483) skewX(-10) translate(0 -483)">R</text>
+<text x="44.422" y="486.600" font-size="10.500" fill="#243d50" text-anchor="start" textLength="6.885" lengthAdjust="spacingAndGlyphs" >K</text>
+<text x="56.676" y="483.000" font-size="15.000" fill="#243d50" text-anchor="start" textLength="12.568" lengthAdjust="spacingAndGlyphs" >=</text>
+<path d="M74.012353515625 478.4L116.783349609375 478.4" fill="none" stroke="#243d50" stroke-width="0.95" />
+<text x="76.512" y="475.000" font-size="11.250" fill="#243d50" text-anchor="start" textLength="7.158" lengthAdjust="spacingAndGlyphs" >2</text>
+<text x="83.670" y="475.000" font-size="11.250" fill="#243d50" text-anchor="start" textLength="6.894" lengthAdjust="spacingAndGlyphs" transform="translate(0 475) skewX(-10) translate(0 -475)">a</text>
+<text x="94.140" y="475.000" font-size="11.250" fill="#243d50" text-anchor="start" textLength="9.426" lengthAdjust="spacingAndGlyphs" >+</text>
+<text x="107.142" y="475.000" font-size="11.250" fill="#243d50" text-anchor="start" textLength="7.141" lengthAdjust="spacingAndGlyphs" transform="translate(0 475) skewX(-10) translate(0 -475)">b</text>
+<text x="86.977" y="491.000" font-size="11.250" fill="#243d50" text-anchor="start" textLength="7.158" lengthAdjust="spacingAndGlyphs" >6</text>
+<text x="94.134" y="491.000" font-size="11.250" fill="#243d50" text-anchor="start" textLength="7.130" lengthAdjust="spacingAndGlyphs" transform="translate(0 491) skewX(-10) translate(0 -491)">h</text>
+<text x="101.265" y="491.000" font-size="11.250" fill="#243d50" text-anchor="start" textLength="2.554" lengthAdjust="spacingAndGlyphs" >′</text>
+<text x="121.551" y="483.000" font-size="15.000" fill="#243d50" text-anchor="start" textLength="12.568" lengthAdjust="spacingAndGlyphs" >=</text>
+<path d="M138.887841796875 478.4L199.8247314453125 478.4" fill="none" stroke="#243d50" stroke-width="0.95" />
+<text x="141.388" y="475.000" font-size="11.250" fill="#243d50" text-anchor="start" textLength="55.937" lengthAdjust="spacingAndGlyphs" >2 · 5 + 15</text>
+<text x="151.468" y="491.000" font-size="11.250" fill="#243d50" text-anchor="start" textLength="35.777" lengthAdjust="spacingAndGlyphs" >6 · 3.2</text>
+<text x="204.593" y="483.000" font-size="15.000" fill="#243d50" text-anchor="start" textLength="106.238" lengthAdjust="spacingAndGlyphs" >≈ 1.302 ≈ 1.3</text>
+<path d="M24 501L571 501" fill="none" stroke="#d5e0e9" stroke-width="0.55" />
+<text class="b" x="561.000" y="522.000" font-size="10.000" fill="#243d50" text-anchor="end" textLength="71.104" lengthAdjust="spacingAndGlyphs" >הרואתה תוליצנ</text>
+<text x="561.000" y="535.000" font-size="8.600" fill="#52697a" text-anchor="end" textLength="46.792" lengthAdjust="spacingAndGlyphs" >היצלופרטניא</text>
+<text x="561.000" y="553.000" font-size="8.600" fill="#52697a" text-anchor="end" textLength="112.048" lengthAdjust="spacingAndGlyphs" >(+) ןוילע ךרעו (−) ןותחת ךרע</text>
+<text x="34.000" y="524.000" font-size="15.000" fill="#243d50" text-anchor="start" textLength="9.507" lengthAdjust="spacingAndGlyphs" transform="translate(0 524) skewX(-10) translate(0 -524)">η</text>
+<text x="48.275" y="524.000" font-size="15.000" fill="#243d50" text-anchor="start" textLength="12.568" lengthAdjust="spacingAndGlyphs" >=</text>
+<text x="65.611" y="524.000" font-size="15.000" fill="#243d50" text-anchor="start" textLength="9.507" lengthAdjust="spacingAndGlyphs" transform="translate(0 524) skewX(-10) translate(0 -524)">η</text>
+<text x="75.118" y="516.950" font-size="10.500" fill="#243d50" text-anchor="start" textLength="8.798" lengthAdjust="spacingAndGlyphs" >−</text>
+<text x="89.284" y="524.000" font-size="15.000" fill="#243d50" text-anchor="start" textLength="12.568" lengthAdjust="spacingAndGlyphs" >+</text>
+<path d="M106.6205078125 519.4L158.22919921874998 519.4" fill="none" stroke="#243d50" stroke-width="0.95" />
+<text x="109.838" y="516.000" font-size="11.250" fill="#243d50" text-anchor="start" textLength="7.817" lengthAdjust="spacingAndGlyphs" transform="translate(0 516) skewX(-10) translate(0 -516)">R</text>
+<text x="117.654" y="518.700" font-size="7.875" fill="#243d50" text-anchor="start" textLength="5.164" lengthAdjust="spacingAndGlyphs" >K</text>
+<text x="126.995" y="516.000" font-size="11.250" fill="#243d50" text-anchor="start" textLength="9.426" lengthAdjust="spacingAndGlyphs" >−</text>
+<text x="139.997" y="516.000" font-size="11.250" fill="#243d50" text-anchor="start" textLength="7.817" lengthAdjust="spacingAndGlyphs" transform="translate(0 516) skewX(-10) translate(0 -516)">R</text>
+<text x="147.814" y="518.700" font-size="7.875" fill="#243d50" text-anchor="start" textLength="5.164" lengthAdjust="spacingAndGlyphs" >K</text>
+<text x="147.814" y="510.712" font-size="7.875" fill="#243d50" text-anchor="start" textLength="6.598" lengthAdjust="spacingAndGlyphs" >−</text>
+<text x="109.121" y="532.000" font-size="11.250" fill="#243d50" text-anchor="start" textLength="7.817" lengthAdjust="spacingAndGlyphs" transform="translate(0 532) skewX(-10) translate(0 -532)">R</text>
+<text x="116.937" y="534.700" font-size="7.875" fill="#243d50" text-anchor="start" textLength="5.164" lengthAdjust="spacingAndGlyphs" >K</text>
+<text x="116.937" y="526.712" font-size="7.875" fill="#243d50" text-anchor="start" textLength="6.598" lengthAdjust="spacingAndGlyphs" >+</text>
+<text x="127.712" y="532.000" font-size="11.250" fill="#243d50" text-anchor="start" textLength="9.426" lengthAdjust="spacingAndGlyphs" >−</text>
+<text x="140.714" y="532.000" font-size="11.250" fill="#243d50" text-anchor="start" textLength="7.817" lengthAdjust="spacingAndGlyphs" transform="translate(0 532) skewX(-10) translate(0 -532)">R</text>
+<text x="148.531" y="534.700" font-size="7.875" fill="#243d50" text-anchor="start" textLength="5.164" lengthAdjust="spacingAndGlyphs" >K</text>
+<text x="148.531" y="526.712" font-size="7.875" fill="#243d50" text-anchor="start" textLength="6.598" lengthAdjust="spacingAndGlyphs" >−</text>
+<text x="162.997" y="524.000" font-size="15.000" fill="#243d50" text-anchor="start" textLength="5.852" lengthAdjust="spacingAndGlyphs" >(</text>
+<text x="168.849" y="524.000" font-size="15.000" fill="#243d50" text-anchor="start" textLength="9.507" lengthAdjust="spacingAndGlyphs" transform="translate(0 524) skewX(-10) translate(0 -524)">η</text>
+<text x="178.356" y="516.950" font-size="10.500" fill="#243d50" text-anchor="start" textLength="8.798" lengthAdjust="spacingAndGlyphs" >+</text>
+<text x="192.522" y="524.000" font-size="15.000" fill="#243d50" text-anchor="start" textLength="12.568" lengthAdjust="spacingAndGlyphs" >−</text>
+<text x="209.858" y="524.000" font-size="15.000" fill="#243d50" text-anchor="start" textLength="9.507" lengthAdjust="spacingAndGlyphs" transform="translate(0 524) skewX(-10) translate(0 -524)">η</text>
+<text x="219.365" y="516.950" font-size="10.500" fill="#243d50" text-anchor="start" textLength="8.798" lengthAdjust="spacingAndGlyphs" >−</text>
+<text x="228.763" y="524.000" font-size="15.000" fill="#243d50" text-anchor="start" textLength="5.852" lengthAdjust="spacingAndGlyphs" >)</text>
+<text x="34.000" y="553.000" font-size="12.000" fill="#243d50" text-anchor="start" textLength="8.338" lengthAdjust="spacingAndGlyphs" transform="translate(0 553) skewX(-10) translate(0 -553)">R</text>
+<text x="42.338" y="555.880" font-size="8.400" fill="#243d50" text-anchor="start" textLength="5.508" lengthAdjust="spacingAndGlyphs" >K</text>
+<text x="42.338" y="547.360" font-size="8.400" fill="#243d50" text-anchor="start" textLength="7.038" lengthAdjust="spacingAndGlyphs" >−</text>
+<text x="53.791" y="553.000" font-size="12.000" fill="#243d50" text-anchor="start" textLength="32.953" lengthAdjust="spacingAndGlyphs" >= 1.0</text>
+<text x="105.816" y="553.000" font-size="12.000" fill="#243d50" text-anchor="start" textLength="7.605" lengthAdjust="spacingAndGlyphs" transform="translate(0 553) skewX(-10) translate(0 -553)">η</text>
+<text x="113.421" y="547.360" font-size="8.400" fill="#243d50" text-anchor="start" textLength="7.038" lengthAdjust="spacingAndGlyphs" >−</text>
+<text x="124.874" y="553.000" font-size="12.000" fill="#243d50" text-anchor="start" textLength="40.541" lengthAdjust="spacingAndGlyphs" >= 51%</text>
+<text x="203.560" y="553.000" font-size="12.000" fill="#243d50" text-anchor="start" textLength="8.338" lengthAdjust="spacingAndGlyphs" transform="translate(0 553) skewX(-10) translate(0 -553)">R</text>
+<text x="211.898" y="555.880" font-size="8.400" fill="#243d50" text-anchor="start" textLength="5.508" lengthAdjust="spacingAndGlyphs" >K</text>
+<text x="211.898" y="547.360" font-size="8.400" fill="#243d50" text-anchor="start" textLength="7.038" lengthAdjust="spacingAndGlyphs" >+</text>
+<text x="223.350" y="553.000" font-size="12.000" fill="#243d50" text-anchor="start" textLength="32.953" lengthAdjust="spacingAndGlyphs" >= 1.5</text>
+<text x="275.376" y="553.000" font-size="12.000" fill="#243d50" text-anchor="start" textLength="7.605" lengthAdjust="spacingAndGlyphs" transform="translate(0 553) skewX(-10) translate(0 -553)">η</text>
+<text x="282.981" y="547.360" font-size="8.400" fill="#243d50" text-anchor="start" textLength="7.038" lengthAdjust="spacingAndGlyphs" >+</text>
+<text x="294.434" y="553.000" font-size="12.000" fill="#243d50" text-anchor="start" textLength="40.541" lengthAdjust="spacingAndGlyphs" >= 58%</text>
+<text x="34.000" y="580.000" font-size="14.000" fill="#243d50" text-anchor="start" textLength="8.873" lengthAdjust="spacingAndGlyphs" transform="translate(0 580) skewX(-10) translate(0 -580)">η</text>
+<text x="47.323" y="580.000" font-size="14.000" fill="#243d50" text-anchor="start" textLength="63.479" lengthAdjust="spacingAndGlyphs" >= 51% +</text>
+<path d="M115.251953125 575.4L169.1220703125 575.4" fill="none" stroke="#243d50" stroke-width="0.95" />
+<text x="117.752" y="572.000" font-size="10.500" fill="#243d50" text-anchor="start" textLength="48.870" lengthAdjust="spacingAndGlyphs" >1.3 − 1.0</text>
+<text x="117.752" y="588.000" font-size="10.500" fill="#243d50" text-anchor="start" textLength="48.870" lengthAdjust="spacingAndGlyphs" >1.5 − 1.0</text>
+<text x="173.572" y="580.000" font-size="14.000" fill="#243d50" text-anchor="start" textLength="158.895" lengthAdjust="spacingAndGlyphs" >(58% − 51%) = 55.2%</text>
+<rect x="24" y="599" width="547" height="39" rx="5" fill="#f0f6fb"/>
+<text class="b" x="561.000" y="616.000" font-size="10.000" fill="#243d50" text-anchor="end" textLength="61.367" lengthAdjust="spacingAndGlyphs" >םיפוגה רפסמ</text>
+<text x="561.000" y="629.000" font-size="8.600" fill="#52697a" text-anchor="end" textLength="62.010" lengthAdjust="spacingAndGlyphs" >הלעמ יפלכ לוגיע</text>
+<text x="34.000" y="623.000" font-size="16.000" fill="#243d50" text-anchor="start" textLength="10.141" lengthAdjust="spacingAndGlyphs" transform="translate(0 623) skewX(-10) translate(0 -623)">n</text>
+<text x="49.227" y="623.000" font-size="16.000" fill="#243d50" text-anchor="start" textLength="13.406" lengthAdjust="spacingAndGlyphs" >=</text>
+<path d="M67.71875 618.4L129.619140625 618.4" fill="none" stroke="#243d50" stroke-width="0.95" />
+<text x="70.219" y="615.000" font-size="12.000" fill="#243d50" text-anchor="start" textLength="7.582" lengthAdjust="spacingAndGlyphs" transform="translate(0 615) skewX(-10) translate(0 -615)">E</text>
+<text x="77.801" y="615.000" font-size="12.000" fill="#243d50" text-anchor="start" textLength="7.354" lengthAdjust="spacingAndGlyphs" transform="translate(0 615) skewX(-10) translate(0 -615)">a</text>
+<text x="85.154" y="615.000" font-size="12.000" fill="#243d50" text-anchor="start" textLength="7.617" lengthAdjust="spacingAndGlyphs" transform="translate(0 615) skewX(-10) translate(0 -615)">b</text>
+<text x="96.586" y="615.000" font-size="12.000" fill="#243d50" text-anchor="start" textLength="30.533" lengthAdjust="spacingAndGlyphs" >· 100</text>
+<text x="82.378" y="631.000" font-size="12.000" fill="#243d50" text-anchor="start" textLength="6.949" lengthAdjust="spacingAndGlyphs" transform="translate(0 631) skewX(-10) translate(0 -631)">k</text>
+<text x="89.327" y="631.000" font-size="12.000" fill="#243d50" text-anchor="start" textLength="7.605" lengthAdjust="spacingAndGlyphs" transform="translate(0 631) skewX(-10) translate(0 -631)">η</text>
+<text x="96.933" y="633.880" font-size="8.400" fill="#243d50" text-anchor="start" textLength="7.982" lengthAdjust="spacingAndGlyphs" >%</text>
+<text x="105.514" y="631.000" font-size="12.000" fill="#243d50" text-anchor="start" textLength="9.445" lengthAdjust="spacingAndGlyphs" >Φ</text>
+<text x="134.705" y="623.000" font-size="16.000" fill="#243d50" text-anchor="start" textLength="13.406" lengthAdjust="spacingAndGlyphs" >=</text>
+<path d="M153.197265625 618.4L261.240234375 618.4" fill="none" stroke="#243d50" stroke-width="0.95" />
+<text x="155.697" y="615.000" font-size="12.000" fill="#243d50" text-anchor="start" textLength="103.043" lengthAdjust="spacingAndGlyphs" >500 · 5 · 15 · 100</text>
+<text x="155.697" y="631.000" font-size="12.000" fill="#243d50" text-anchor="start" textLength="103.043" lengthAdjust="spacingAndGlyphs" >0.8 · 55.2 · 6,020</text>
+<text x="266.326" y="623.000" font-size="16.000" fill="#243d50" text-anchor="start" textLength="87.875" lengthAdjust="spacingAndGlyphs" >≈ 14.11  ⇒</text>
+<text class="b" x="364.373" y="623.000" font-size="16.000" fill="#243d50" text-anchor="start" textLength="22.266" lengthAdjust="spacingAndGlyphs" >15</text>
+<text class="b" x="561.000" y="657.000" font-size="10.000" fill="#243d50" text-anchor="end" textLength="68.447" lengthAdjust="spacingAndGlyphs" >תעצוממ הראה</text>
+<text x="561.000" y="670.000" font-size="8.600" fill="#087f8c" text-anchor="end" textLength="85.358" lengthAdjust="spacingAndGlyphs" >סקול 500 לש דעי לעמ</text>
+<text x="34.000" y="665.000" font-size="15.500" fill="#243d50" text-anchor="start" textLength="9.793" lengthAdjust="spacingAndGlyphs" transform="translate(0 665) skewX(-10) translate(0 -665)">E</text>
+<text x="43.793" y="668.720" font-size="10.850" fill="#243d50" text-anchor="start" textLength="21.594" lengthAdjust="spacingAndGlyphs" >calc</text>
+<text x="70.915" y="665.000" font-size="15.500" fill="#243d50" text-anchor="start" textLength="12.987" lengthAdjust="spacingAndGlyphs" >=</text>
+<path d="M88.82880859375 660.4L132.77882080078126 660.4" fill="none" stroke="#243d50" stroke-width="0.95" />
+<text x="91.329" y="657.000" font-size="11.625" fill="#243d50" text-anchor="start" textLength="7.368" lengthAdjust="spacingAndGlyphs" transform="translate(0 657) skewX(-10) translate(0 -657)">n</text>
+<text x="98.697" y="657.000" font-size="11.625" fill="#243d50" text-anchor="start" textLength="9.150" lengthAdjust="spacingAndGlyphs" >Φ</text>
+<text x="107.847" y="657.000" font-size="11.625" fill="#243d50" text-anchor="start" textLength="6.732" lengthAdjust="spacingAndGlyphs" transform="translate(0 657) skewX(-10) translate(0 -657)">k</text>
+<text x="114.579" y="657.000" font-size="11.625" fill="#243d50" text-anchor="start" textLength="7.368" lengthAdjust="spacingAndGlyphs" transform="translate(0 657) skewX(-10) translate(0 -657)">η</text>
+<text x="121.947" y="659.790" font-size="8.137" fill="#243d50" text-anchor="start" textLength="7.732" lengthAdjust="spacingAndGlyphs" >%</text>
+<text x="92.458" y="673.000" font-size="11.625" fill="#243d50" text-anchor="start" textLength="22.189" lengthAdjust="spacingAndGlyphs" >100</text>
+<text x="114.647" y="673.000" font-size="11.625" fill="#243d50" text-anchor="start" textLength="7.124" lengthAdjust="spacingAndGlyphs" transform="translate(0 673) skewX(-10) translate(0 -673)">a</text>
+<text x="121.770" y="673.000" font-size="11.625" fill="#243d50" text-anchor="start" textLength="7.379" lengthAdjust="spacingAndGlyphs" transform="translate(0 673) skewX(-10) translate(0 -673)">b</text>
+<text x="137.706" y="665.000" font-size="15.500" fill="#243d50" text-anchor="start" textLength="12.987" lengthAdjust="spacingAndGlyphs" >=</text>
+<path d="M155.62012939453126 660.4L286.3211181640625 660.4" fill="none" stroke="#243d50" stroke-width="0.95" />
+<text x="158.120" y="657.000" font-size="11.625" fill="#243d50" text-anchor="start" textLength="125.701" lengthAdjust="spacingAndGlyphs" >15 · 6,020 · 0.8 · 55.2</text>
+<text x="187.696" y="673.000" font-size="11.625" fill="#243d50" text-anchor="start" textLength="66.549" lengthAdjust="spacingAndGlyphs" >100 · 5 · 15</text>
+<text x="291.248" y="665.000" font-size="15.500" fill="#243d50" text-anchor="start" textLength="12.987" lengthAdjust="spacingAndGlyphs" >≈</text>
+<text class="b" x="309.162" y="665.000" font-size="15.500" fill="#243d50" text-anchor="start" textLength="49.028" lengthAdjust="spacingAndGlyphs" >531.7</text>
+<text class="b" x="363.586" y="665.000" font-size="15.500" fill="#243d50" text-anchor="start" textLength="5.313" lengthAdjust="spacingAndGlyphs" >l</text>
+<text class="b" x="368.899" y="665.000" font-size="15.500" fill="#243d50" text-anchor="start" textLength="9.998" lengthAdjust="spacingAndGlyphs" >x</text>
+<path d="M24 683L571 683" fill="none" stroke="#d5e0e9" stroke-width="0.55" />
+<text x="561.000" y="702.000" font-size="9.700" fill="#52697a" text-anchor="end" textLength="53.786" lengthAdjust="spacingAndGlyphs" >ןקתומ קפסה</text>
+<text x="34.000" y="702.000" font-size="12.000" fill="#52697a" text-anchor="start" textLength="7.236" lengthAdjust="spacingAndGlyphs" transform="translate(0 702) skewX(-10) translate(0 -702)">P</text>
+<text x="41.236" y="704.880" font-size="8.400" fill="#52697a" text-anchor="start" textLength="5.307" lengthAdjust="spacingAndGlyphs" >Σ</text>
+<text x="50.958" y="702.000" font-size="12.000" fill="#52697a" text-anchor="start" textLength="10.055" lengthAdjust="spacingAndGlyphs" >=</text>
+<text x="64.827" y="702.000" font-size="12.000" fill="#52697a" text-anchor="start" textLength="7.605" lengthAdjust="spacingAndGlyphs" transform="translate(0 702) skewX(-10) translate(0 -702)">n</text>
+<text x="72.433" y="702.000" font-size="12.000" fill="#52697a" text-anchor="start" textLength="7.236" lengthAdjust="spacingAndGlyphs" transform="translate(0 702) skewX(-10) translate(0 -702)">P</text>
+<text x="83.484" y="702.000" font-size="12.000" fill="#52697a" text-anchor="start" textLength="96.439" lengthAdjust="spacingAndGlyphs" >= 15 · 43 = 645</text>
+<text x="183.738" y="702.000" font-size="12.000" fill="#52697a" text-anchor="start" textLength="11.865" lengthAdjust="spacingAndGlyphs" transform="translate(0 702) skewX(-10) translate(0 -702)">W</text>
+<text x="199.417" y="702.000" font-size="12.000" fill="#52697a" text-anchor="start" textLength="48.223" lengthAdjust="spacingAndGlyphs" >= 0.645</text>
+<text x="251.454" y="702.000" font-size="12.000" fill="#52697a" text-anchor="start" textLength="6.949" lengthAdjust="spacingAndGlyphs" transform="translate(0 702) skewX(-10) translate(0 -702)">k</text>
+<text x="258.404" y="702.000" font-size="12.000" fill="#52697a" text-anchor="start" textLength="11.865" lengthAdjust="spacingAndGlyphs" transform="translate(0 702) skewX(-10) translate(0 -702)">W</text>
+<rect x="24" y="723" width="547" height="80" rx="9" fill="#edf7f9"/>
+<text class="b" x="558.000" y="744.000" font-size="12.000" fill="#087f8c" text-anchor="end" textLength="117.990" lengthAdjust="spacingAndGlyphs" >?בושיחהמ ונלביק המ</text>
+<text x="558.000" y="765.000" font-size="10.200" fill="#234558" text-anchor="end" textLength="500.019" lengthAdjust="spacingAndGlyphs" >ףטשה יפל םג .ףוגה תקופתמ ונבשיחש ףטשה יפל סקול 531.7 לש תקזחותמ תעצוממ הראה תלבקתמ םיפוג 15 םע</text>
+<text x="558.000" y="779.250" font-size="10.200" fill="#234558" text-anchor="end" textLength="499.790" lengthAdjust="spacingAndGlyphs" >.סקול 500 לש דעיהמ הובג עצוממה םירקמה ינשב .סקול 529.9 םילבקתמ ,ףוגל ןמול 6,000 ,ןרציה טרפמב בוקנה</text>
+<text x="558.000" y="793.500" font-size="10.200" fill="#234558" text-anchor="end" textLength="206.590" lengthAdjust="spacingAndGlyphs" >.רדחב הדוקנל הדוקנמ תונתשהל היושע הראהה</text>
 </svg>

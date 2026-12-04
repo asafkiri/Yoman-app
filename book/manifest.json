@@ -17,9 +17,9 @@
   "hashes": {
     "book/chapters.json": "ae5875317c29aa9d048ce21a816eb6d7d46a918b0a767a4dfa30e9be822a05d0",
     "content/catalog.json": "d175244db54657e6b4a8bfeb1145e84aa2401622db659ef75df6361ce8d320d3",
-    "content/documents.json": "efd873304d0ef53e9764956cb9b4d59ab3625b104d49af3309c26843286448a4",
+    "content/documents.json": "f30ac86cf52f18fd64ddecec49ce3941b6bbdee3e9d68fdc80fdfbe8c8986181",
     "content/products.json": "aa501f1bd15ca58848e1262ced6d094a546c83d5a71fc6b1ee8219d8ed143ea9",
-    "assets/sheet-links.js": "0266bf8fa5d444a1023ec6a0d116864e9e390b149e613e216502e98de8fac5da",
+    "assets/sheet-links.js": "8e365318e9c02b8221ffc72b9437caecdeebd97bfbd3544acaf6963667eba088",
     "content/documents/hall-1.svg": "b4000abab50297134b36fb52b4abdd285baa292bb82cb5e93635f14df3175469",
     "content/documents/hall-2.svg": "c37adcdf594006c0b33953d11912f016f68069e7b2a980707a8e0aed2e790012",
     "content/documents/parking-1.svg": "1fd165ebf4d03a3eac6f94df9c9328dd9980c77af5d372acc28ee206815fedf0",
@@ -36,8 +36,8 @@
     "content/documents/table-7.svg": "82f00abd91d88ae60deca174e6c8b5c2293cfa9687bae58ba42873a5f3c897b5",
     "content/documents/table-8.svg": "1329367f3a4614a7be6f5582607f2a4352f9c4a58140345765cfa085edeea5d0",
     "content/documents/table-9.svg": "e9c8b7f03c09c99e7c24f39024043423d6353dfe5c7895c52ee0e308cf3be87a",
-    "content/documents/wash-1.svg": "f7c7fedcd00a61989bc6988ab61b60887b131142e184367cb98f8f48078a5319",
-    "content/documents/wash-2.svg": "fa66897335895fa8eacd92121c901915187ef6b05dcae552eff85de0800ff9c9",
+    "content/documents/wash-1.svg": "b556576b0e03b08ed79e25f7293aa36786760dc7d1306d0feb9f81a72a4994f4",
+    "content/documents/wash-2.svg": "542a5afa3e5c6452cd8152c3a17d4a3cbebe94aae06f2ddb6cc17954b9437187",
     "content/products/abb-terra-ac-tac-w11-g5-r-c-0.jpg": "e013a6b66e0b90e4a6d4a9284560577143098f5b20317dac596aa80d6466e4a2",
     "content/products/absen-k2-5-v3-700-nit.jpg": "a628458aaa91f2940ab059eaa354a677041686d7ffe4b788949a61abd0e1e664",
     "content/products/apple-mac-mini-2024-m4.jpg": "fd262cf5b59ba70e80c4fa14010b42f7582636b76016fc5cb33b231cf19be977",
@@ -85,12 +85,12 @@
     "content/products/yamaha-pc412-d.jpg": "69732ed824500fd44fc949accba945dc67613d1bd286816177807a72fbe1c998",
     "שרטוטים/A-01-תוכנית-העמדה.html": "b1dca8ea1441f77961f419ea784f231a89dfd161c0e840f00e4237897717100b",
     "tools/book/build.py": "4908428e74e54a3e915880a76ca88a17f69ad9a61f2151f9c693d46a08e0f244",
-    "tools/book/chapters.py": "4f74bed391c4d2527fad80389849cbfe3622c788b7def463378cef0c3ded9edd",
+    "tools/book/chapters.py": "8279b45ef0aad51adc03197a668ed5b2d1645b3cab2469be7122b2c541f5e8f9",
     "tools/book/data.py": "58f5a8c78cea665c4497dc8736d39814d9c605d12d332a76cc0f54e6bee6cc18",
     "tools/book/figures.py": "48645c169c98f98a7ffadafcdc53e2a90c89910fec35d49de6e124713bc68157",
     "tools/book/word.py": "c2aa125cef1806dd497a14ec878ec73ac293d6af49c52e3c02d558af10f45cd6",
     "book/chapter-01.docx": "29ca97f4df3d8213b91f3ef3b867172483d31c094ece01a2043852854d55b341",
-    "book/chapter-02.docx": "e4e6cc7c424dc2640841a96f9fc63a5919dabcad90c25fb9eccbe595ff6e9c31",
+    "book/chapter-02.docx": "37d87df38efbff8e93364563b7b69c6ca9028ab127e0f5c302fc143d3a898030",
     "book/chapter-03.docx": "8692cce8d5c8476aa57fc18026775c4dc51f4c6fc17eb7d02c92802fce1e9b44",
     "book/chapter-04.docx": "5e1938e346ef0237720fc0198463d33e7a3abd27a82b5e2a432e4d17ecfaf76d",
     "book/chapter-05.docx": "a2fc68cff5884efb14b2aa460d8a769786033f5a6d10ca069d4344f8107d4c96",
@@ -102,7 +102,7 @@
     "book/chapter-11.docx": "e713dba002993c550dc2ec61dd4d719992fb052fa9858f9cede9c767b494d77a",
     "book/chapter-12.docx": "6f7a993d33ad32ef1ba6c113bf08dd04cd793312829e270279c8e502ce1ea135",
     "book/chapter-13.docx": "df13f43758ae228c94044ec121588d50afbd3523dd4a4243de33e3af9b794e8e",
-    "book/project.docx": "d13d22f236f1c78f723c013fb26bebef9af4781ca3664858fa2292c08473380a",
-    "book/project.pdf": "b3a1d4f12706a6f50a194fe6606048fe6eb7b4f6bba28ddd755a6f82679e7042"
+    "book/project.docx": "1e243108ac0fe751c58861f844ce8bcb6fb20097e5c1c27f3753007ac0bcd01d",
+    "book/project.pdf": "f88caa66ab013e53c81ffaca360b6bfc1182d78fc7272eb92c360120e0605bf5"
   }
 }

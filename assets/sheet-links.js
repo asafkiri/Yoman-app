@@ -53,7 +53,7 @@ function sheetLinks(file, products) {
     add('ST01',225,709,180,20);
     add('F04',225,731,180,20);
   }
-  if (file === 'wash-1.svg') add('L-KITCH',31,169,253,38);
+  if (file === 'wash-1.svg') add('L-KITCH',76,122,250,14);
   if (file === 'hall-1.svg') {
     add('L-HALL',26,104,220,18);
     add('L-HALL',523,121,50,16);

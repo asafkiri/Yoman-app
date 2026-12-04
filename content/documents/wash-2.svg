@@ -1,111 +1,151 @@
-<svg xmlns="http://www.w3.org/2000/svg" class="paper" viewBox="0 0 595.28 841.89">
-<rect x="0" y="0" width="595.28" height="841.89" rx="0" fill="white"/>
-<rect x="24" y="18" width="547" height="62" rx="7" fill="#12334d"/>
-<rect x="565" y="18" width="6" height="62" rx="0" fill="#007780"/>
-<text class="b" x="553" y="47" textLength="297.00" lengthAdjust="spacingAndGlyphs" text-anchor="end" font-size="21" fill="white">הפיטשה רדחב הרואתה תסירפ</text>
-<text x="553" y="67" textLength="251.50" lengthAdjust="spacingAndGlyphs" text-anchor="end" font-size="10" fill="white">ילמשחה קפסההו הראהה תקידב ,הנקתה יקחרמ ,לע טבמ</text>
-<path d="M25 810L570 810" stroke="#b1c4d0" stroke-width="0.8"/>
-<text x="568" y="828" textLength="121.00" lengthAdjust="spacingAndGlyphs" text-anchor="end" font-size="9" fill="#476478">םילכ תפיטש רדח   /   םינפ תרואת</text>
-<text x="47" y="828" textLength="20.00" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-size="9" fill="#476478">2 / 2</text>
-<text class="b" x="566" y="109" textLength="100.50" lengthAdjust="spacingAndGlyphs" text-anchor="end" font-size="13" fill="#165482">םיפוגה רודיס   03</text>
-<path d="M29 116L566 116" stroke="#165482" stroke-width="1"/>
-<text x="566" y="139" textLength="472.01" lengthAdjust="spacingAndGlyphs" text-anchor="end" font-size="11" fill="#18384d">.ריק לכ דיל חוורמ יצח ראשנ ךכ .ןבלמ לכ זכרמב ףוג םימקממו םיווש םינבלמ 15־ל רדחה תא םיקלחמ</text>
-<rect x="82" y="207" width="414" height="138" rx="0" fill="#12334d"/>
-<rect x="83.6" y="208.6" width="410.8" height="134.8" rx="0" fill="#f7fafc"/>
-<path d="M164.8 209L164.8 343" stroke="#cfdee6" stroke-width="0.8"/>
-<path d="M247.6 209L247.6 343" stroke="#cfdee6" stroke-width="0.8"/>
-<path d="M330.4 209L330.4 343" stroke="#cfdee6" stroke-width="0.8"/>
-<path d="M413.2 209L413.2 343" stroke="#cfdee6" stroke-width="0.8"/>
-<path d="M84 253.0L494 253.0" stroke="#cfdee6" stroke-width="0.8"/>
-<path d="M84 299.0L494 299.0" stroke="#cfdee6" stroke-width="0.8"/>
-<rect x="102.7" y="227.0" width="41.4" height="6" rx="2" fill="#007780"/>
-<rect x="105.4" y="229.35" width="36" height="1.3" rx="0" fill="white"/>
-<rect x="102.7" y="273.0" width="41.4" height="6" rx="2" fill="#007780"/>
-<rect x="105.4" y="275.35" width="36" height="1.3" rx="0" fill="white"/>
-<rect x="102.7" y="319.0" width="41.4" height="6" rx="2" fill="#007780"/>
-<rect x="105.4" y="321.35" width="36" height="1.3" rx="0" fill="white"/>
-<rect x="185.5" y="227.0" width="41.4" height="6" rx="2" fill="#007780"/>
-<rect x="188.2" y="229.35" width="36" height="1.3" rx="0" fill="white"/>
-<rect x="185.5" y="273.0" width="41.4" height="6" rx="2" fill="#007780"/>
-<rect x="188.2" y="275.35" width="36" height="1.3" rx="0" fill="white"/>
-<rect x="185.5" y="319.0" width="41.4" height="6" rx="2" fill="#007780"/>
-<rect x="188.2" y="321.35" width="36" height="1.3" rx="0" fill="white"/>
-<rect x="268.3" y="227.0" width="41.4" height="6" rx="2" fill="#007780"/>
-<rect x="271.0" y="229.35" width="36" height="1.3" rx="0" fill="white"/>
-<rect x="268.3" y="273.0" width="41.4" height="6" rx="2" fill="#007780"/>
-<rect x="271.0" y="275.35" width="36" height="1.3" rx="0" fill="white"/>
-<rect x="268.3" y="319.0" width="41.4" height="6" rx="2" fill="#007780"/>
-<rect x="271.0" y="321.35" width="36" height="1.3" rx="0" fill="white"/>
-<rect x="351.1" y="227.0" width="41.4" height="6" rx="2" fill="#007780"/>
-<rect x="353.8" y="229.35" width="36" height="1.3" rx="0" fill="white"/>
-<rect x="351.1" y="273.0" width="41.4" height="6" rx="2" fill="#007780"/>
-<rect x="353.8" y="275.35" width="36" height="1.3" rx="0" fill="white"/>
-<rect x="351.1" y="319.0" width="41.4" height="6" rx="2" fill="#007780"/>
-<rect x="353.8" y="321.35" width="36" height="1.3" rx="0" fill="white"/>
-<rect x="433.90000000000003" y="227.0" width="41.4" height="6" rx="2" fill="#007780"/>
-<rect x="436.6" y="229.35" width="36" height="1.3" rx="0" fill="white"/>
-<rect x="433.90000000000003" y="273.0" width="41.4" height="6" rx="2" fill="#007780"/>
-<rect x="436.6" y="275.35" width="36" height="1.3" rx="0" fill="white"/>
-<rect x="433.90000000000003" y="319.0" width="41.4" height="6" rx="2" fill="#007780"/>
-<rect x="436.6" y="321.35" width="36" height="1.3" rx="0" fill="white"/>
-<path d="M82 188L496 188" stroke="#476478" stroke-width="0.8"/>
-<path d="M82 184L82 192" stroke="#476478" stroke-width="0.8"/>
-<path d="M496 184L496 192" stroke="#476478" stroke-width="0.8"/>
-<text class="b" x="289.0" y="181" textLength="28.00" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-size="10" fill="#165482">15 m</text>
-<path d="M62 207L62 345" stroke="#476478" stroke-width="0.8"/>
-<path d="M58 207L66 207" stroke="#476478" stroke-width="0.8"/>
-<path d="M58 345L66 345" stroke="#476478" stroke-width="0.8"/>
-<text class="b" x="44" y="280" textLength="21.00" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-size="10" fill="#165482">5 m</text>
-<path d="M82 346L82 381" stroke="#b1c4d0" stroke-width="0.8"/>
-<path d="M123.4 346L123.4 381" stroke="#b1c4d0" stroke-width="0.8"/>
-<path d="M206.2 346L206.2 381" stroke="#b1c4d0" stroke-width="0.8"/>
-<path d="M82 376L123.4 376" stroke="#476478" stroke-width="0.8"/>
-<path d="M82 372L82 380" stroke="#476478" stroke-width="0.8"/>
-<path d="M123.4 372L123.4 380" stroke="#476478" stroke-width="0.8"/>
-<text class="b" x="102.7" y="369" textLength="25.00" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-size="10" fill="#165482">1.50</text>
-<path d="M123.4 376L206.2 376" stroke="#476478" stroke-width="0.8"/>
-<path d="M123.4 372L123.4 380" stroke="#476478" stroke-width="0.8"/>
-<path d="M206.2 372L206.2 380" stroke="#476478" stroke-width="0.8"/>
-<text class="b" x="164.8" y="369" textLength="25.00" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-size="10" fill="#165482">3.00</text>
-<path d="M497 207L517 207" stroke="#b1c4d0" stroke-width="0.8"/>
-<path d="M497 230L517 230" stroke="#b1c4d0" stroke-width="0.8"/>
-<path d="M497 276L517 276" stroke="#b1c4d0" stroke-width="0.8"/>
-<path d="M516 207L516 230" stroke="#476478" stroke-width="0.8"/>
-<path d="M512 207L520 207" stroke="#476478" stroke-width="0.8"/>
-<path d="M512 230L520 230" stroke="#476478" stroke-width="0.8"/>
-<text class="b" x="539" y="221.5" textLength="25.00" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-size="10" fill="#165482">0.83</text>
-<path d="M516 230L516 276" stroke="#476478" stroke-width="0.8"/>
-<path d="M512 230L520 230" stroke="#476478" stroke-width="0.8"/>
-<path d="M512 276L520 276" stroke="#476478" stroke-width="0.8"/>
-<text class="b" x="539" y="256.0" textLength="25.00" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-size="10" fill="#165482">1.67</text>
-<text x="300" y="401" textLength="272.50" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-size="10" fill="#476478">.םיפוגה יזכרמל תודדמנו םירטמב תודימה .דחא ףוג ןמסמ ספ לכ</text>
-<rect x="29" y="418" width="537" height="24" rx="0" fill="#12334d"/>
-<rect x="29" y="442" width="537" height="26" rx="0" fill="#f0f5f8"/>
-<text class="b" x="508" y="435" textLength="21.50" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-size="11" fill="white">ןוויכ</text>
-<text x="508" y="460" textLength="22.50" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-size="11" fill="#18384d">ךרוא</text>
-<text x="508" y="484" textLength="22.50" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-size="11" fill="#18384d">בחור</text>
-<text class="b" x="403" y="435" textLength="59.50" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-size="11" fill="white">םיפוג רפסמ</text>
-<text x="403" y="460" textLength="7.00" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-size="11" fill="#18384d">5</text>
-<text x="403" y="484" textLength="7.00" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-size="11" fill="#18384d">3</text>
-<text class="b" x="267" y="435" textLength="54.50" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-size="11" fill="white">םיזכרמ ןיב</text>
-<text x="267" y="460" textLength="86.00" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-size="11" fill="#18384d">15 / 5 = 3.00 m</text>
-<text x="267" y="484" textLength="79.00" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-size="11" fill="#18384d">5 / 3 ≈ 1.67 m</text>
-<text class="b" x="113" y="435" textLength="111.50" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-size="11" fill="white">ןושארה זכרמל ריקהמ</text>
-<text x="113" y="460" textLength="79.00" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-size="11" fill="#18384d">3 / 2 = 1.50 m</text>
-<text x="113" y="484" textLength="79.00" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-size="11" fill="#18384d">5 / 6 ≈ 0.83 m</text>
-<text class="b" x="566" y="521" textLength="242.50" lengthAdjust="spacingAndGlyphs" text-anchor="end" font-size="13" fill="#165482">תקזחותמה תעצוממה הראהה תקידב   04</text>
-<path d="M29 528L566 528" stroke="#165482" stroke-width="1"/>
-<text x="297" y="554" textLength="242.30" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-size="13" fill="#18384d">E = (k × η% × Φ × N) / (100 × a × b)</text>
-<text x="298" y="584" textLength="171.00" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-size="13" fill="#18384d">0.80 × 55.2 × 6,020 × 15</text>
-<text x="298" y="606" textLength="89.00" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-size="13" fill="#18384d">100 × 5 × 15</text>
-<path d="M195.5 591L400.5 591" stroke="#18384d" stroke-width="1"/>
-<text class="b" x="185.5" y="595" textLength="27.00" lengthAdjust="spacingAndGlyphs" text-anchor="end" font-size="14" fill="#18384d">E =</text>
-<text class="b" x="410.5" y="595" textLength="75.18" lengthAdjust="spacingAndGlyphs" text-anchor="start" font-size="14" fill="#007780">≈ 531.7 lx</text>
-<text x="566" y="635" textLength="442.00" lengthAdjust="spacingAndGlyphs" text-anchor="end" font-size="11" fill="#18384d">.טאוול ןמול 140 לש ןותנה לוגיעמ עבונ שרפהה .ףוגל ןמול 6,000 לש ףטש בוקנ ןרציה טרפמב</text>
-<text x="566" y="654" textLength="523.01" lengthAdjust="spacingAndGlyphs" text-anchor="end" font-size="11" fill="#18384d">.םיבושיחה ינשב סקול 500 לש דעיה לעמ ,סקול 529.9 איה תבשוחמה הראהה .םיפוג 15 םישרדנ טרפמה יפל םג</text>
-<text x="566" y="674" textLength="427.00" lengthAdjust="spacingAndGlyphs" text-anchor="end" font-size="10" fill="#476478">.רדחב תונוש תודוקנב הראהה תא בשחל שי תודיחא קודבל ידכ .חטשמה ינפ לע עצוממ איה האצותה</text>
-<rect x="29" y="704" width="537" height="87" rx="7" fill="#e6f4f4"/>
-<text class="b" x="552" y="727" textLength="235.00" lengthAdjust="spacingAndGlyphs" text-anchor="end" font-size="13" fill="#007780">הפיטשה רדח חולב ןקתומה קפסהה   05</text>
-<text class="b" x="297" y="753" textLength="276.00" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-size="15" fill="#007780">P = 15 × 43 = 645 W = 0.645 kW</text>
-<text x="552" y="776" textLength="460.51" lengthAdjust="spacingAndGlyphs" text-anchor="end" font-size="10" fill="#18384d">.1 אוה הרואתה לש תוינמז־ובה םדקמ .L-WASH דוקב DB-WASH חולל תכיושמ הרואתה םיקפסהה תלבטב</text>
+<svg xmlns="http://www.w3.org/2000/svg" class="paper" viewBox="0 0 595.28 841.89" fill="none" stroke-miterlimit="10"><rect width="595.28" height="841.89" fill="#fff"/><path fill="#12334d" fill-rule="evenodd" d="M33 79h529.28c4.97 0 9-4.02 9-9v-43c0-4.98-4.03-9-9-9h-529.28c-4.98 0-9 4.02-9 9v43c0 4.98 4.02 9 9 9z"/><path fill="#087f8c" fill-rule="evenodd" d="M564.28 79h7v-61h-7v61z"/>
+<text class="b" x="555.000" y="43.000" font-size="22.000" fill="#ffffff" text-anchor="end" textLength="335.038" lengthAdjust="spacingAndGlyphs" >םילכה תפיטש רדחל הרואת ןונכת</text>
+<text x="555.000" y="66.000" font-size="8.300" fill="#ddebf4" text-anchor="end" textLength="126.847" lengthAdjust="spacingAndGlyphs" >׳ג הנש למשח יאסדנה | רמג טקיורפ</text>
+<text class="b" x="571.000" y="102.000" font-size="13.000" fill="#195e9a" text-anchor="end" textLength="174.973" lengthAdjust="spacingAndGlyphs" >לע טבמ · הסירפ תציקס   02</text>
+<path d="M24 108L571 108" fill="none" stroke="#195e9a" stroke-width="0.75" />
+<text x="570.000" y="141.000" font-size="10.700" fill="#234558" text-anchor="end" textLength="542.058" lengthAdjust="spacingAndGlyphs" >תדימ תא ונקליח ןוויכ לכב .םירטמה 15 ךרואל םיפוג 5 ונבצה הרוש לכבו ,רדחה בחורל תורוש 3־ל ונקליח םיפוגה 15 תא</text>
+<text x="570.000" y="155.250" font-size="10.700" fill="#234558" text-anchor="end" textLength="491.897" lengthAdjust="spacingAndGlyphs" >.םיכומס םיפוג ינש ןיבש חוורמהמ יצח ונראשה ןושארה ףוגה זכרמל ריקה ןיב .ןוויכ ותואב םיפוגה רפסמב רדחה</text>
+<text class="b" x="298.000" y="222.000" font-size="15.000" fill="#243d50" text-anchor="middle" textLength="313.535" lengthAdjust="spacingAndGlyphs" >םיפוג 15 = בחורל תורוש 3 × ךרואל םיפוג 5</text>
+<rect x="91" y="279" width="435" height="145" rx="0" fill="#fafcfe"/>
+<path d="M91 279H526V424H91Z" fill="none" stroke="#243d50" stroke-width="1" />
+<path d="M91 251L91 278" fill="none" stroke="#52697a" stroke-width="0.8" />
+<path d="M526 251L526 278" fill="none" stroke="#52697a" stroke-width="0.8" />
+<path d="M91 253L526 253" fill="none" stroke="#52697a" stroke-width="0.9" />
+<path d="M91 253L95.54 255.08" fill="none" stroke="#52697a" stroke-width="0.9" />
+<path d="M91 253L95.54 250.92" fill="none" stroke="#52697a" stroke-width="0.9" />
+<path d="M526 253L521.46 250.92" fill="none" stroke="#52697a" stroke-width="0.9" />
+<path d="M526 253L521.46 255.08" fill="none" stroke="#52697a" stroke-width="0.9" />
+<text class="b" x="308.500" y="245.000" font-size="14.000" fill="#243d50" text-anchor="middle" textLength="70.444" lengthAdjust="spacingAndGlyphs" >b = 15 m</text>
+<path d="M62 279L88 279" fill="none" stroke="#52697a" stroke-width="0.8" />
+<path d="M62 424L88 424" fill="none" stroke="#52697a" stroke-width="0.8" />
+<path d="M65 279L65 424" fill="none" stroke="#52697a" stroke-width="0.9" />
+<path d="M65 279L62.92 283.54" fill="none" stroke="#52697a" stroke-width="0.9" />
+<path d="M65 279L67.08 283.54" fill="none" stroke="#52697a" stroke-width="0.9" />
+<path d="M65 424L67.08 419.46" fill="none" stroke="#52697a" stroke-width="0.9" />
+<path d="M65 424L62.92 419.46" fill="none" stroke="#52697a" stroke-width="0.9" />
+<text class="b" x="45.000" y="352.000" font-size="14.000" fill="#243d50" text-anchor="middle" textLength="60.129" lengthAdjust="spacingAndGlyphs" transform="rotate(-90 45 352)">a = 5 m</text>
+<text x="134.500" y="272.000" font-size="11.500" fill="#52697a" text-anchor="middle" textLength="7.317" lengthAdjust="spacingAndGlyphs" >1</text>
+<path d="M134.5 280L134.5 423" fill="none" stroke="#d5e0e9" stroke-width="0.55" stroke-dasharray="2 4"/>
+<text x="221.500" y="272.000" font-size="11.500" fill="#52697a" text-anchor="middle" textLength="7.317" lengthAdjust="spacingAndGlyphs" >2</text>
+<path d="M221.5 280L221.5 423" fill="none" stroke="#d5e0e9" stroke-width="0.55" stroke-dasharray="2 4"/>
+<text x="308.500" y="272.000" font-size="11.500" fill="#52697a" text-anchor="middle" textLength="7.317" lengthAdjust="spacingAndGlyphs" >3</text>
+<path d="M308.5 280L308.5 423" fill="none" stroke="#d5e0e9" stroke-width="0.55" stroke-dasharray="2 4"/>
+<text x="395.500" y="272.000" font-size="11.500" fill="#52697a" text-anchor="middle" textLength="7.317" lengthAdjust="spacingAndGlyphs" >4</text>
+<path d="M395.5 280L395.5 423" fill="none" stroke="#d5e0e9" stroke-width="0.55" stroke-dasharray="2 4"/>
+<text x="482.500" y="272.000" font-size="11.500" fill="#52697a" text-anchor="middle" textLength="7.317" lengthAdjust="spacingAndGlyphs" >5</text>
+<path d="M482.5 280L482.5 423" fill="none" stroke="#d5e0e9" stroke-width="0.55" stroke-dasharray="2 4"/>
+<text x="545.000" y="307.167" font-size="11.500" fill="#52697a" text-anchor="middle" textLength="7.317" lengthAdjust="spacingAndGlyphs" >1</text>
+<path d="M92 303.167L525 303.167" fill="none" stroke="#d5e0e9" stroke-width="0.55" stroke-dasharray="2 4"/>
+<circle cx="134.5" cy="303.167" r="7" fill="#e2eef8" stroke="#195e9a" stroke-width="1.15"/>
+<path d="M129.5 298.167L139.5 308.167" fill="none" stroke="#195e9a" stroke-width="1.1" />
+<path d="M129.5 308.167L139.5 298.167" fill="none" stroke="#195e9a" stroke-width="1.1" />
+<circle cx="221.5" cy="303.167" r="7" fill="#e2eef8" stroke="#195e9a" stroke-width="1.15"/>
+<path d="M216.5 298.167L226.5 308.167" fill="none" stroke="#195e9a" stroke-width="1.1" />
+<path d="M216.5 308.167L226.5 298.167" fill="none" stroke="#195e9a" stroke-width="1.1" />
+<circle cx="308.5" cy="303.167" r="7" fill="#e2eef8" stroke="#195e9a" stroke-width="1.15"/>
+<path d="M303.5 298.167L313.5 308.167" fill="none" stroke="#195e9a" stroke-width="1.1" />
+<path d="M303.5 308.167L313.5 298.167" fill="none" stroke="#195e9a" stroke-width="1.1" />
+<circle cx="395.5" cy="303.167" r="7" fill="#e2eef8" stroke="#195e9a" stroke-width="1.15"/>
+<path d="M390.5 298.167L400.5 308.167" fill="none" stroke="#195e9a" stroke-width="1.1" />
+<path d="M390.5 308.167L400.5 298.167" fill="none" stroke="#195e9a" stroke-width="1.1" />
+<circle cx="482.5" cy="303.167" r="7" fill="#e2eef8" stroke="#195e9a" stroke-width="1.15"/>
+<path d="M477.5 298.167L487.5 308.167" fill="none" stroke="#195e9a" stroke-width="1.1" />
+<path d="M477.5 308.167L487.5 298.167" fill="none" stroke="#195e9a" stroke-width="1.1" />
+<text x="545.000" y="355.500" font-size="11.500" fill="#52697a" text-anchor="middle" textLength="7.317" lengthAdjust="spacingAndGlyphs" >2</text>
+<path d="M92 351.5L525 351.5" fill="none" stroke="#d5e0e9" stroke-width="0.55" stroke-dasharray="2 4"/>
+<circle cx="134.5" cy="351.5" r="7" fill="#e2eef8" stroke="#195e9a" stroke-width="1.15"/>
+<path d="M129.5 346.5L139.5 356.5" fill="none" stroke="#195e9a" stroke-width="1.1" />
+<path d="M129.5 356.5L139.5 346.5" fill="none" stroke="#195e9a" stroke-width="1.1" />
+<circle cx="221.5" cy="351.5" r="7" fill="#e2eef8" stroke="#195e9a" stroke-width="1.15"/>
+<path d="M216.5 346.5L226.5 356.5" fill="none" stroke="#195e9a" stroke-width="1.1" />
+<path d="M216.5 356.5L226.5 346.5" fill="none" stroke="#195e9a" stroke-width="1.1" />
+<circle cx="308.5" cy="351.5" r="7" fill="#e2eef8" stroke="#195e9a" stroke-width="1.15"/>
+<path d="M303.5 346.5L313.5 356.5" fill="none" stroke="#195e9a" stroke-width="1.1" />
+<path d="M303.5 356.5L313.5 346.5" fill="none" stroke="#195e9a" stroke-width="1.1" />
+<circle cx="395.5" cy="351.5" r="7" fill="#e2eef8" stroke="#195e9a" stroke-width="1.15"/>
+<path d="M390.5 346.5L400.5 356.5" fill="none" stroke="#195e9a" stroke-width="1.1" />
+<path d="M390.5 356.5L400.5 346.5" fill="none" stroke="#195e9a" stroke-width="1.1" />
+<circle cx="482.5" cy="351.5" r="7" fill="#e2eef8" stroke="#195e9a" stroke-width="1.15"/>
+<path d="M477.5 346.5L487.5 356.5" fill="none" stroke="#195e9a" stroke-width="1.1" />
+<path d="M477.5 356.5L487.5 346.5" fill="none" stroke="#195e9a" stroke-width="1.1" />
+<text x="545.000" y="403.833" font-size="11.500" fill="#52697a" text-anchor="middle" textLength="7.317" lengthAdjust="spacingAndGlyphs" >3</text>
+<path d="M92 399.833L525 399.833" fill="none" stroke="#d5e0e9" stroke-width="0.55" stroke-dasharray="2 4"/>
+<circle cx="134.5" cy="399.833" r="7" fill="#e2eef8" stroke="#195e9a" stroke-width="1.15"/>
+<path d="M129.5 394.833L139.5 404.833" fill="none" stroke="#195e9a" stroke-width="1.1" />
+<path d="M129.5 404.833L139.5 394.833" fill="none" stroke="#195e9a" stroke-width="1.1" />
+<circle cx="221.5" cy="399.833" r="7" fill="#e2eef8" stroke="#195e9a" stroke-width="1.15"/>
+<path d="M216.5 394.833L226.5 404.833" fill="none" stroke="#195e9a" stroke-width="1.1" />
+<path d="M216.5 404.833L226.5 394.833" fill="none" stroke="#195e9a" stroke-width="1.1" />
+<circle cx="308.5" cy="399.833" r="7" fill="#e2eef8" stroke="#195e9a" stroke-width="1.15"/>
+<path d="M303.5 394.833L313.5 404.833" fill="none" stroke="#195e9a" stroke-width="1.1" />
+<path d="M303.5 404.833L313.5 394.833" fill="none" stroke="#195e9a" stroke-width="1.1" />
+<circle cx="395.5" cy="399.833" r="7" fill="#e2eef8" stroke="#195e9a" stroke-width="1.15"/>
+<path d="M390.5 394.833L400.5 404.833" fill="none" stroke="#195e9a" stroke-width="1.1" />
+<path d="M390.5 404.833L400.5 394.833" fill="none" stroke="#195e9a" stroke-width="1.1" />
+<circle cx="482.5" cy="399.833" r="7" fill="#e2eef8" stroke="#195e9a" stroke-width="1.15"/>
+<path d="M477.5 394.833L487.5 404.833" fill="none" stroke="#195e9a" stroke-width="1.1" />
+<path d="M477.5 404.833L487.5 394.833" fill="none" stroke="#195e9a" stroke-width="1.1" />
+<path d="M221.5 310.3L221.5 332" fill="none" stroke="#087f8c" stroke-width="0.8" />
+<path d="M308.5 310.3L308.5 332" fill="none" stroke="#087f8c" stroke-width="0.8" />
+<path d="M221.5 328L308.5 328" fill="none" stroke="#087f8c" stroke-width="0.9" />
+<path d="M221.5 328L226.04 330.08" fill="none" stroke="#087f8c" stroke-width="0.9" />
+<path d="M221.5 328L226.04 325.92" fill="none" stroke="#087f8c" stroke-width="0.9" />
+<path d="M308.5 328L303.96 325.92" fill="none" stroke="#087f8c" stroke-width="0.9" />
+<path d="M308.5 328L303.96 330.08" fill="none" stroke="#087f8c" stroke-width="0.9" />
+<text x="257.000" y="323.000" font-size="13.000" fill="#087f8c" text-anchor="start" textLength="8.252" lengthAdjust="spacingAndGlyphs" transform="translate(0 323) skewX(-10) translate(0 -323)">d</text>
+<text x="265.252" y="326.120" font-size="9.100" fill="#087f8c" text-anchor="start" textLength="5.070" lengthAdjust="spacingAndGlyphs" >L</text>
+<path d="M402.6 351.5L425 351.5" fill="none" stroke="#087f8c" stroke-width="0.8" />
+<path d="M402.6 399.833L425 399.833" fill="none" stroke="#087f8c" stroke-width="0.8" />
+<path d="M421 351.5L421 399.833" fill="none" stroke="#087f8c" stroke-width="0.9" />
+<path d="M421 351.5L418.92 356.04" fill="none" stroke="#087f8c" stroke-width="0.9" />
+<path d="M421 351.5L423.08 356.04" fill="none" stroke="#087f8c" stroke-width="0.9" />
+<path d="M421 399.833L423.08 395.29" fill="none" stroke="#087f8c" stroke-width="0.9" />
+<path d="M421 399.833L418.92 395.29" fill="none" stroke="#087f8c" stroke-width="0.9" />
+<text x="427.000" y="379.000" font-size="13.000" fill="#087f8c" text-anchor="start" textLength="8.252" lengthAdjust="spacingAndGlyphs" transform="translate(0 379) skewX(-10) translate(0 -379)">d</text>
+<text x="435.252" y="382.120" font-size="9.100" fill="#087f8c" text-anchor="start" textLength="8.998" lengthAdjust="spacingAndGlyphs" >W</text>
+<path d="M134.5 358.5L134.5 383" fill="none" stroke="#b46c12" stroke-width="0.8" />
+<path d="M91 379L134.5 379" fill="none" stroke="#b46c12" stroke-width="0.9" />
+<path d="M91 379L95.54 381.08" fill="none" stroke="#b46c12" stroke-width="0.9" />
+<path d="M91 379L95.54 376.92" fill="none" stroke="#b46c12" stroke-width="0.9" />
+<path d="M134.5 379L129.96 376.92" fill="none" stroke="#b46c12" stroke-width="0.9" />
+<path d="M134.5 379L129.96 381.08" fill="none" stroke="#b46c12" stroke-width="0.9" />
+<text x="104.000" y="373.000" font-size="13.000" fill="#b46c12" text-anchor="start" textLength="7.998" lengthAdjust="spacingAndGlyphs" transform="translate(0 373) skewX(-10) translate(0 -373)">e</text>
+<text x="111.998" y="376.120" font-size="9.100" fill="#b46c12" text-anchor="start" textLength="5.070" lengthAdjust="spacingAndGlyphs" >L</text>
+<path d="M465 303.167L475 303.167" fill="none" stroke="#b46c12" stroke-width="0.8" />
+<path d="M466 279L466 303.167" fill="none" stroke="#b46c12" stroke-width="0.9" />
+<path d="M466 279L463.92 283.54" fill="none" stroke="#b46c12" stroke-width="0.9" />
+<path d="M466 279L468.08 283.54" fill="none" stroke="#b46c12" stroke-width="0.9" />
+<path d="M466 303.167L468.08 298.62" fill="none" stroke="#b46c12" stroke-width="0.9" />
+<path d="M466 303.167L463.92 298.62" fill="none" stroke="#b46c12" stroke-width="0.9" />
+<text x="443.000" y="294.000" font-size="13.000" fill="#b46c12" text-anchor="start" textLength="7.998" lengthAdjust="spacingAndGlyphs" transform="translate(0 294) skewX(-10) translate(0 -294)">e</text>
+<text x="450.998" y="297.120" font-size="9.100" fill="#b46c12" text-anchor="start" textLength="8.998" lengthAdjust="spacingAndGlyphs" >W</text>
+<text x="571.000" y="453.000" font-size="10.000" fill="#52697a" text-anchor="end" textLength="174.258" lengthAdjust="spacingAndGlyphs" >.דחא הרואת ףוג לש זכרמ ןמסמ לוגיע לכ</text>
+<text x="571.000" y="471.000" font-size="10.000" fill="#52697a" text-anchor="end" textLength="246.538" lengthAdjust="spacingAndGlyphs" >ףוגה זכרמל ריקהמ קחרמ = e   |   םיזכרמ ןיב חוורמ = d</text>
+<text class="b" x="571.000" y="510.000" font-size="11.000" fill="#243d50" text-anchor="end" textLength="67.225" lengthAdjust="spacingAndGlyphs" >׳מ 15 ךרואל</text>
+<text x="34.000" y="510.000" font-size="14.500" fill="#243d50" text-anchor="start" textLength="9.204" lengthAdjust="spacingAndGlyphs" transform="translate(0 510) skewX(-10) translate(0 -510)">d</text>
+<text x="43.204" y="513.480" font-size="10.150" fill="#243d50" text-anchor="start" textLength="5.655" lengthAdjust="spacingAndGlyphs" >L</text>
+<text x="54.068" y="510.000" font-size="14.500" fill="#243d50" text-anchor="start" textLength="79.913" lengthAdjust="spacingAndGlyphs" >= 15/5 = 3</text>
+<text x="138.590" y="510.000" font-size="14.500" fill="#243d50" text-anchor="start" textLength="14.125" lengthAdjust="spacingAndGlyphs" transform="translate(0 510) skewX(-10) translate(0 -510)">m</text>
+<text x="184.979" y="510.000" font-size="14.500" fill="#243d50" text-anchor="start" textLength="8.921" lengthAdjust="spacingAndGlyphs" transform="translate(0 510) skewX(-10) translate(0 -510)">e</text>
+<text x="193.900" y="513.480" font-size="10.150" fill="#243d50" text-anchor="start" textLength="5.655" lengthAdjust="spacingAndGlyphs" >L</text>
+<text x="204.764" y="510.000" font-size="14.500" fill="#243d50" text-anchor="start" textLength="12.149" lengthAdjust="spacingAndGlyphs" >=</text>
+<text x="221.522" y="510.000" font-size="14.500" fill="#243d50" text-anchor="start" textLength="9.204" lengthAdjust="spacingAndGlyphs" transform="translate(0 510) skewX(-10) translate(0 -510)">d</text>
+<text x="230.726" y="513.480" font-size="10.150" fill="#243d50" text-anchor="start" textLength="5.655" lengthAdjust="spacingAndGlyphs" >L</text>
+<text x="236.981" y="510.000" font-size="14.500" fill="#243d50" text-anchor="start" textLength="58.538" lengthAdjust="spacingAndGlyphs" >/2 = 1.5</text>
+<text x="300.128" y="510.000" font-size="14.500" fill="#243d50" text-anchor="start" textLength="14.125" lengthAdjust="spacingAndGlyphs" transform="translate(0 510) skewX(-10) translate(0 -510)">m</text>
+<text class="b" x="571.000" y="544.000" font-size="11.000" fill="#243d50" text-anchor="end" textLength="59.474" lengthAdjust="spacingAndGlyphs" >׳מ 5 בחורל</text>
+<text x="34.000" y="544.000" font-size="14.500" fill="#243d50" text-anchor="start" textLength="9.204" lengthAdjust="spacingAndGlyphs" transform="translate(0 544) skewX(-10) translate(0 -544)">d</text>
+<text x="43.204" y="547.480" font-size="10.150" fill="#243d50" text-anchor="start" textLength="10.036" lengthAdjust="spacingAndGlyphs" >W</text>
+<text x="58.449" y="544.000" font-size="14.500" fill="#243d50" text-anchor="start" textLength="102.973" lengthAdjust="spacingAndGlyphs" >= 5/3 ≈ 1.667</text>
+<text x="166.031" y="544.000" font-size="14.500" fill="#243d50" text-anchor="start" textLength="14.125" lengthAdjust="spacingAndGlyphs" transform="translate(0 544) skewX(-10) translate(0 -544)">m</text>
+<text x="207.811" y="544.000" font-size="14.500" fill="#243d50" text-anchor="start" textLength="8.921" lengthAdjust="spacingAndGlyphs" transform="translate(0 544) skewX(-10) translate(0 -544)">e</text>
+<text x="216.731" y="547.480" font-size="10.150" fill="#243d50" text-anchor="start" textLength="10.036" lengthAdjust="spacingAndGlyphs" >W</text>
+<text x="231.977" y="544.000" font-size="14.500" fill="#243d50" text-anchor="start" textLength="12.149" lengthAdjust="spacingAndGlyphs" >=</text>
+<text x="248.735" y="544.000" font-size="14.500" fill="#243d50" text-anchor="start" textLength="9.204" lengthAdjust="spacingAndGlyphs" transform="translate(0 544) skewX(-10) translate(0 -544)">d</text>
+<text x="257.939" y="547.480" font-size="10.150" fill="#243d50" text-anchor="start" textLength="10.036" lengthAdjust="spacingAndGlyphs" >W</text>
+<text x="268.575" y="544.000" font-size="14.500" fill="#243d50" text-anchor="start" textLength="76.989" lengthAdjust="spacingAndGlyphs" >/2 ≈ 0.833</text>
+<text x="350.173" y="544.000" font-size="14.500" fill="#243d50" text-anchor="start" textLength="14.125" lengthAdjust="spacingAndGlyphs" transform="translate(0 544) skewX(-10) translate(0 -544)">m</text>
+<rect x="24" y="592" width="547" height="65" rx="9" fill="#edf7f9"/>
+<text class="b" x="298.000" y="617.000" font-size="12.500" fill="#087f8c" text-anchor="middle" textLength="263.983" lengthAdjust="spacingAndGlyphs" >הרואת יפוג 5 לש תורוש 3 אוה רחבנש רודיסה</text>
+<text x="298.000" y="642.000" font-size="10.600" fill="#234558" text-anchor="middle" textLength="386.486" lengthAdjust="spacingAndGlyphs" >.הדובעה חטשמ לע סקול 531.7 לש תבשוחמ תעצוממ הראה םע ,םיפוג 15 לוכה ךסב</text>
 </svg>

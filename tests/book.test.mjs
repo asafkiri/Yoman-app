@@ -47,7 +47,10 @@ test('wash lighting agrees with the room schedule, load table and editable book'
   assert.equal(count,15);
   assert.equal(Math.ceil(500/lux(6000)),count);
   const mean=(count*lux(6020)).toFixed(1);
-  assert.ok(page['wash-2.svg'].includes(mean+' lx'));
+  assert.ok(page['wash-1.svg'].includes(mean+' lx'));
+  assert.ok(page['wash-2.svg'].includes(mean+' לוקס'));
+  assert.equal((String(read('content/documents/wash-2.svg')).match(/<circle /g)||[]).length,count);
+  assert.ok(!page['wash-2.svg'].includes('645 W'));
   assert.ok(page['summary-1.svg'].includes(['חדר שטיפת כלים',75,'WT-60',count,count*43,500,mean].join('\n')));
   const model=JSON.parse(read('content/products.json')).products.find(p=>p.codes.includes('L-WASH'));
   assert.equal(model.qty,104+count);
