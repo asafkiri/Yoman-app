@@ -275,3 +275,30 @@ test('sw.js only clears the removed app from browsers that still have it', () =>
   assert.match(sw, /registration\.unregister\(\)/);
   assert.doesNotMatch(sw, /addEventListener\(\s*'fetch'/, 'it answers no request, so nothing old is served');
 });
+
+test('document links cover every model line, including wrapped names, and stay on the sheet', async () => {
+  const { runInNewContext } = await import('node:vm');
+  const linksFor = runInNewContext(read('assets/sheet-links.js') + '\nsheetLinks');
+  for (const file of pageFiles) {
+    const svg = read('content/documents/' + file);
+    const [, w, h] = svg.match(/viewBox="0 0 ([\d.]+) ([\d.]+)"/);
+    const links = linksFor(file, productData.products);
+    const lines = [...svg.matchAll(/<text ([^>]+)>([^<]+)<\/text>/g)].map(([, attrs, text]) => ({
+      x: parseFloat(attrs.match(/\bx="([^"]+)/)[1]), y: parseFloat(attrs.match(/\by="([^"]+)/)[1]),
+      model: attrs.includes('fill="#1c548c"'), text
+    }));
+    const inside = (t, a) => t.x >= a.x && t.x < a.x+a.w && t.y >= a.y && t.y < a.y+a.h;
+    for (const a of links) {
+      assert.ok(a.x >= 0 && a.y >= 0 && a.w > 0 && a.h > 0 && a.x+a.w <= +w && a.y+a.h <= +h);
+      assert.match(a.href, /^(https:\/\/|#\/)/);
+      assert.ok(lines.some(t => inside(t,a)), file + ' empty link ' + a.code);
+    }
+    if (!/^table-[1-5]\.svg$/.test(file)) continue;
+    assert.equal(links.length, [11,6,13,13,10][Number(file[6])-1], file);
+    for (const t of lines.filter(t => t.model && t.y > 150 && t.x >= 555 && t.x < 755)) {
+      const hits = links.filter(a => inside(t,a));
+      assert.equal(hits.length, 1, file + ' ' + t.text);
+      if (t.text.startsWith('WT120C')) assert.match(hits[0].href, /911401826985/);
+    }
+  }
+});

@@ -385,6 +385,7 @@
           <li><a href="${docLink(f, d, g.from)}"><span class="pl-num">${g.from === g.to ? `עמ׳ ${g.from}` : `עמ׳ ${g.from}–${g.to}`}</span>${esc(g.title)}</a></li>`).join('')}
         </ul>` : ''}
         ${papers.length ? `<p class="doc-note">${icon('alert')}<span>בקובץ ${N === 1 ? 'העמוד' : 'העמודים'} בגודל ${papers.map(esc).join(', ')}. כאן, בהדפסה ובתמונות ${N === 1 ? 'הוא מוקטן' : 'הם מוקטנים'} לדף ${sheetName(d)}, בלי שום שינוי בתוכן.</span></p>` : ''}
+        ${d.id === 'table' ? '<p class="doc-note">בעמודים 1–5 לחצו על שם הדגם בעמודת ״יצרן ודגם״ כדי לפתוח את דף המוצר, הסדרה או המשווק. אפשר גם לפתוח את רשימת הקישורים מתחת לכל עמוד.</p>' : ''}
         <div class="doc-actions">
           <button type="button" class="btn" data-act="print">${icon('printer')}<span class="btn-text">הדפסה על A4</span></button>
           <button type="button" class="btn ghost" data-act="save" data-pages="all">${icon('download')}<span class="btn-text">${N > 1 ? `שמירת ${N} העמודים כתמונות A4` : 'שמירה כתמונת A4'}</span></button>
@@ -502,11 +503,54 @@
     }
     return sheets.get(file);
   }
+  // Keep the original sheet for export. HTML links scale with the displayed page;
+  // the list below it provides larger touch targets when the sheet is zoomed out.
+  function linkSheet(page) {
+    if (!page.matches(".doc-paper")) return; // Folder thumbnails already link to the document.
+    const links = sheetLinks(page.dataset.file, products.products);
+    if (!links.length) return;
+    const svg = page.querySelector('svg');
+    const { width, height } = svg.viewBox.baseVal;
+    page.setAttribute('role', 'group');
+    const menu = document.createElement('details');
+    menu.className = 'sheet-menu';
+    menu.innerHTML = '<summary>קישורים בעמוד הזה</summary>';
+    const seen = new Set();
+    const words = [...svg.querySelectorAll('text')];
+    for (const { code, label, href, x, y, w, h } of links) {
+      const a = document.createElement('a');
+      a.href = href;
+      a.rel = 'noreferrer';
+      a.className = 'sheet-hit';
+      a.dataset.code = code;
+      a.title = label;
+      a.setAttribute('aria-label', label);
+      Object.assign(a.style, {
+        left: x / width * 100 + '%', top: y / height * 100 + '%',
+        width: w / width * 100 + '%', height: h / height * 100 + '%'
+      });
+      page.append(a);
+      for (const word of words) {
+        const left = parseFloat(word.getAttribute('x')), baseline = parseFloat(word.getAttribute('y'));
+        if (left >= x && left < x+w && baseline >= y && baseline < y+h) word.classList.add('linked-word');
+      }
+      if (seen.has(label)) continue;
+      seen.add(label);
+      const item = document.createElement('a');
+      item.href = href;
+      item.rel = 'noreferrer';
+      item.dir = 'auto';
+      item.textContent = label;
+      menu.append(item);
+    }
+    page.after(menu);
+  }
+
   // draws a page once; the promise settles when it is on the screen
   function drawPage(page) {
     if (!page.drawn) {
       page.drawn = sheetText(page.dataset.file)
-        .then(svg => { if (page.isConnected) page.innerHTML = svg; })
+        .then(svg => { if (page.isConnected) { page.innerHTML = svg; linkSheet(page); } })
         .catch(() => {
           page.drawn = null;
           if (page.isConnected) page.innerHTML = '<p class="doc-error">לא הצלחתי לטעון את העמוד. כדאי לבדוק את החיבור לאינטרנט ולרענן את הדף.</p>';
@@ -647,7 +691,7 @@
     const n = i + 1;
     const destination = PAGES[p.page] + (p.lang ? ` (${LANGS[p.lang]})` : '');
     const productLink = body => p.url
-      ? `<a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer" title="${esc(destination)}"${p.lang ? ` hreflang="${esc(p.lang)}"` : ''}>${body}</a>`
+      ? `<a href="${esc(p.url)}" rel="noreferrer" title="${esc(destination)}"${p.lang ? ` hreflang="${esc(p.lang)}"` : ''}>${body}</a>`
       : body;
     const link = p.url ? `<p class="product-link">${productLink(icon('external') + esc(destination))}</p>` : '';
     // The citation names a host and page number, not a URL for the original file.
@@ -680,7 +724,7 @@
           <ul>${p.notes.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
           ${(p.spec || []).map(x => `<p class="product-spec"><b>מסומן במפרט:</b> ${esc(x)}</p>`).join('')}
           <p class="product-source">מקור: ${source}</p>
-          <a class="product-search" href="${esc(search)}" target="_blank" rel="noopener noreferrer">חיפוש מפרט הדגם ב־Google</a>
+          <a class="product-search" href="${esc(search)}" rel="noreferrer">חיפוש מפרט הדגם ב־Google</a>
         </details>
       </div>
     </li>`;
@@ -904,6 +948,17 @@
   });
   document.addEventListener('click', e => {
     if (!e.target.closest('.search')) closeSearch();
+    // Keep the current page and zoom when returning from a supplier.
+    const outbound = e.target.closest('a[href^="https://"]');
+    if (outbound && !e.ctrlKey && !e.metaKey && !e.shiftKey) {
+      const sheet = outbound.closest('.doc-page');
+      const card = outbound.closest('.product');
+      if (sheet || card) history.replaceState({
+        returnTo: (sheet || card).id, zoom, left: app.querySelector('.doc-pages')?.scrollLeft,
+        offset: (sheet || card).getBoundingClientRect().top,
+        expanded: outbound.closest('details')?.open
+      }, '');
+    }
     // a link to the place already in the address bar does not fire hashchange
     const a = e.target.closest('a[href^="#/"]');
     if (a && !a.closest('.search') && a.getAttribute('href') === location.hash) { e.preventDefault(); route(); }
@@ -956,7 +1011,7 @@
     .then(r => { if (!r.ok) throw new Error(String(r.status)); return r[as](); });
   Promise.all([get('content/catalog.json', 'json'), get('content/questions.html', 'text'),
     get('content/documents.json', 'json'), get('content/products.json', 'json')])
-    .then(([data, questions, documents, productData]) => {
+    .then(async ([data, questions, documents, productData]) => {
       catalog = data;
       subjects = readQuestions(questions);
       folders = documents.folders;
@@ -966,6 +1021,22 @@
       indexProducts();
       document.querySelector('.brand-text').textContent = catalog.site.title;
       route();
+      const saved = history.state;
+      if (saved?.returnTo && performance.getEntriesByType('navigation')[0]?.type === 'back_forward') {
+        const item = document.getElementById(saved.returnTo);
+        if (!item) return;
+        const list = item.closest('.doc-pages');
+        if (list) {
+          zoom = saved.zoom;
+          layoutPages();
+          list.scrollLeft = saved.left;
+          await drawPage(item.querySelector('.doc-paper'));
+        }
+        const more = item.querySelector('details');
+        if (more && saved.expanded) more.open = true;
+        await document.fonts.ready;
+        window.scrollBy(0, item.getBoundingClientRect().top - saved.offset);
+      }
     })
     .catch(() => {
       app.innerHTML = '<p class="error">לא הצלחתי לטעון את האתר. כדאי לבדוק את החיבור לאינטרנט ולרענן את הדף.</p>';

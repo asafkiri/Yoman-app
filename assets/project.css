@@ -211,3 +211,17 @@ body[data-page="docs"] [id] { scroll-margin-top: calc(var(--header-h, 64px) + 72
   /* an item of the product data stays whole on its sheet, with its picture */
   .product { break-inside: avoid; }
 }
+
+/* Screen-only links over the original document. */
+.doc-paper { position: relative; }
+.sheet-hit { position: absolute; cursor: pointer; background: rgba(0,105,190,.045); }
+.sheet-hit:hover, .sheet-hit:focus-visible { background: rgba(0,105,190,.14); outline: 2px solid #1263ad; outline-offset: -2px; }
+@media screen {
+  .paper .linked-word { fill: #0758a2; text-decoration: underline; }
+}
+.sheet-menu { position: sticky; right: 6px; width: min(86vw, 32rem); max-width: 100%; margin-top: 6px; }
+.sheet-menu summary { cursor: pointer; color: var(--blue); font-weight: 600; padding: 10px 0; }
+.sheet-menu a { display: block; padding: 12px; overflow-wrap: anywhere; border-bottom: 1px solid var(--border); }
+@media print {
+  .sheet-hit, .sheet-menu { display: none !important; }
+}
