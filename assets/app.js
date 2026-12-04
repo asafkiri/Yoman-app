@@ -3,7 +3,8 @@
    content/questions.html holds the questions an examiner may ask, by subject (see README.md);
    content/documents.json holds the document folders, by subject: each document page by page, as in the partners' file,
    drawn as SVG in content/documents/<document>-<n>.svg (tools/sheets/build.py draws them);
-   content/products.json holds the product data, a folder of reference data from the partners' product booklet.
+   content/products.json holds the product data, a folder of reference data from the partners' product booklet, each item
+   with its picture from the booklet (content/products/) and a link to its page at the maker.
    The site has no lessons: only the questions with their short answers, the documents, the product data and the drawings.
    Addresses: #/ home, #/defense every question on one page,
    #/defense/<subject> and #/defense/<subject>/<n> the same page at a subject or at one question,
@@ -143,7 +144,8 @@
     plus: '<path d="M12 5.5v13M5.5 12h13"/>',
     minus: '<path d="M5.5 12h13"/>',
     download: '<path d="M12 4v11M7.5 10.5 12 15l4.5-4.5"/><path d="M4.5 15.5v4h15v-4"/>',
-    printer: '<path d="M7 9V4h10v5"/><rect x="3.5" y="9" width="17" height="8" rx="2"/><path d="M7 14h10v6H7z"/>'
+    printer: '<path d="M7 9V4h10v5"/><rect x="3.5" y="9" width="17" height="8" rx="2"/><path d="M7 14h10v6H7z"/>',
+    external: '<path d="M13.5 4.5h6v6M19.5 4.5 11 13"/><path d="M17.5 14v5.5h-13v-13H10"/>'
   };
   const icon = (name, cls) => `<svg class="ico${cls ? ' ' + cls : ''}" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${ICONS[name]}</svg>`;
 
@@ -215,23 +217,19 @@
         <p class="hero-owner">${esc(site.subtitle)}</p>
         <span class="hero-emblem" aria-hidden="true">${icon('building')}</span>
         <ul class="hero-stats">
-          <li><b>${total}</b> ${total === 1 ? 'שאלה' : 'שאלות'} להגנה</li>
           ${docCount ? `<li><b>${docCount}</b> ${docCount === 1 ? 'מסמך' : 'מסמכים'} בתיקיות</li>` : ''}
-          <li><b>${kinds}</b> ${kinds === 1 ? 'מוצר' : 'מוצרים'} בנתוני העזר</li>
           ${drawings.length ? `<li><b>${drawings.length}</b> ${drawings.length === 1 ? 'שרטוט' : 'שרטוטים'}</li>` : ''}
+          <li><b>${total}</b> ${total === 1 ? 'שאלה' : 'שאלות'} להגנה</li>
+          <li><b>${kinds}</b> ${kinds === 1 ? 'מוצר' : 'מוצרים'} בנתוני העזר</li>
         </ul>
       </header>
       ${site.stage ? `<p class="project-stage">${icon('calendar')}<span><b>השלב עכשיו:</b> ${esc(site.stage)}</span></p>` : ''}
       <div class="home-groups">
         <section aria-labelledby="folders-heading">
-          <h2 id="folders-heading">התיקיות</h2>
+          <h2 id="folders-heading">מסמכי הפרויקט</h2>
           <div class="folder-grid">
-            ${folderTile('#/defense', 'purple', icon('mic'), 'שאלות להגנה', 'שאלות שהבוחן יכול לשאול',
-              `${count(total, 'שאלה אחת', 'שאלות')} עם תשובות, ${subjects.length === 1 ? 'בנושא אחד' : `ב־${subjects.length} נושאים`}`)}
             ${folders.map(f => folderTile(`#/${f.id}`, f.color, icon(ICONS[f.icon] ? f.icon : 'file'), f.title, f.about,
               `${count(f.docs.length, 'מסמך אחד', 'מסמכים')} · ${count(pageCount(f), 'עמוד אחד', 'עמודים')}`)).join('')}
-            ${folderTile('#/products', 'teal', icon('box'), 'נתוני עזר', products.title,
-              `${count(kinds, 'מוצר אחד', 'מוצרים')}: כמות, הספק ונתוני היצרן`)}
           </div>
         </section>
         ${drawings.length ? `<section aria-labelledby="drawings-heading">
@@ -240,6 +238,15 @@
             ${drawings.map(d => folderTile(d.file, d.color || 'amber', icon('ruler'), 'שרטוט', `${d.sheet} · ${d.title}`, d.detail)).join('')}
           </div>
         </section>` : ''}
+        <section class="home-apart" aria-labelledby="prep-heading">
+          <h2 id="prep-heading">שאלות ונתוני עזר</h2>
+          <div class="folder-grid">
+            ${folderTile('#/defense', 'purple', icon('mic'), 'שאלות להגנה', 'שאלות שהבוחן יכול לשאול',
+              `${count(total, 'שאלה אחת', 'שאלות')} עם תשובות, ${subjects.length === 1 ? 'בנושא אחד' : `ב־${subjects.length} נושאים`}`)}
+            ${folderTile('#/products', 'teal', icon('box'), 'נתוני עזר', products.title,
+              `${count(kinds, 'מוצר אחד', 'מוצרים')}: תמונה, כמות, הספק, נתוני היצרן וקישור למוצר`)}
+          </div>
+        </section>
       </div>`;
     isolateNumbers(app);
     window.scrollTo(0, 0);
@@ -616,7 +623,7 @@
           <p class="muted">${count(list.length, 'מוצר אחד', 'מוצרים')} · נתוני עזר</p>
         </div>
       </header>
-      <p class="defense-intro">מתוך ״${esc(products.booklet)}״. הכמות וההספק ליחידה הם כפי שנרשמו בטבלת ההספקים A.7, וטבלת ההספקים עוד משתנה. ליד כל מוצר: נתוני היצרן, מה מסומן במפרט, ומאיפה הנתון. בגופי התאורה כתוב גם מה נקבע בתכנון התאורה הסופי.</p>
+      <p class="defense-intro">מתוך ״${esc(products.booklet)}״. הכמות וההספק ליחידה הם כפי שנרשמו בטבלת ההספקים A.7, וטבלת ההספקים עוד משתנה. ליד כל מוצר: התמונה שלו מהקובץ המלווה, עם הכיתוב שלה שם, נתוני היצרן, מה מסומן במפרט, מאיפה הנתון, וקישור לדף של המוצר באתר היצרן. בגופי התאורה כתוב גם מה נקבע בתכנון התאורה הסופי.</p>
       ${checks.length ? `<section class="product-checks" aria-labelledby="checks-heading">
         <h2 id="checks-heading">${icon('alert')}מה עוד צריך לבדוק</h2>
         <ul>${checks.map(({ p, n }) => `<li><a href="#/products/${n}">${n} · ${esc(p.kind)}</a>: ${CHECKS[p.check][0]}</li>`).join('')}</ul>
@@ -627,8 +634,18 @@
     goToPlace(place);
   }
 
+  // where an item's link leads, and the language of the page when it is not English
+  const PAGES = {
+    model: 'לדף המוצר באתר היצרן',
+    family: 'לדף הסדרה באתר היצרן',
+    dealer: 'לדף המוצר אצל משווק'
+  };
+  const LANGS = { de: 'בגרמנית', nl: 'בהולנדית' };
+
+  // an item: its name, its picture from the booklet, the numbers of the table, and the rest under them
   function productCard(p, i) {
     const n = i + 1;
+    const link = p.url ? `<p class="product-link"><a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer"${p.lang ? ` hreflang="${esc(p.lang)}"` : ''}>${icon('external')}<span>${PAGES[p.page]}${p.lang ? ` (${LANGS[p.lang]})` : ''}</span></a></p>` : '';
     return `<li class="card product" id="p-${n}">
       <div class="product-head">
         <span class="lesson-num">${n}</span>
@@ -637,20 +654,27 @@
           <p class="product-model"><bdi dir="ltr">${esc(p.model)}</bdi></p>
         </div>
       </div>
+      <figure class="product-pic">
+        <span class="product-frame"><img src="content/products/${esc(p.image)}" alt="${esc(p.model)}" loading="lazy" decoding="async"></span>
+        <figcaption>${esc(p.caption)}</figcaption>
+      </figure>
       <dl class="product-facts">
         <div><dt>כמות בטבלה</dt><dd>${p.qty}</dd></div>
         <div><dt>הספק ליחידה</dt><dd>${esc(p.unit)}</dd></div>
         <div><dt>הזנה</dt><dd>${esc(p.feed)}</dd></div>
       </dl>
-      <p class="chips product-codes" aria-label="קודים בטבלה">${p.codes.map(c => `<span class="chip"><bdi dir="ltr">${esc(c)}</bdi></span>`).join('')}</p>
-      ${CHECKS[p.check] ? `<p class="product-check">${icon('alert')}<span>${CHECKS[p.check][1]}</span></p>` : ''}
-      ${p.final ? `<p class="product-final">${esc(p.final)}</p>` : ''}
-      <details class="product-more">
-        <summary>נתוני היצרן והמקור</summary>
-        <ul>${p.notes.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
-        ${(p.spec || []).map(x => `<p class="product-spec"><b>מסומן במפרט:</b> ${esc(x)}</p>`).join('')}
-        <p class="product-source">מקור: ${esc(p.source)}</p>
-      </details>
+      <div class="product-rest">
+        <p class="chips product-codes" aria-label="קודים בטבלה">${p.codes.map(c => `<span class="chip"><bdi dir="ltr">${esc(c)}</bdi></span>`).join('')}</p>
+        ${CHECKS[p.check] ? `<p class="product-check">${icon('alert')}<span>${CHECKS[p.check][1]}</span></p>` : ''}
+        ${p.final ? `<p class="product-final">${esc(p.final)}</p>` : ''}
+        ${link}
+        <details class="product-more">
+          <summary>נתוני היצרן והמקור</summary>
+          <ul>${p.notes.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+          ${(p.spec || []).map(x => `<p class="product-spec"><b>מסומן במפרט:</b> ${esc(x)}</p>`).join('')}
+          <p class="product-source">מקור: ${esc(p.source)}</p>
+        </details>
+      </div>
     </li>`;
   }
 

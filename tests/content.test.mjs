@@ -35,13 +35,14 @@ test('catalog: the site and its drawings', () => {
 });
 
 test('content: the catalog, the questions, the documents and the product data, and no lessons', () => {
-  assert.deepEqual(readdirSync(new URL('content/', root)).sort(), ['catalog.json', 'documents', 'documents.json', 'products.json', 'questions.html']);
+  assert.deepEqual(readdirSync(new URL('content/', root)).sort(), ['catalog.json', 'documents', 'documents.json', 'products', 'products.json', 'questions.html']);
 });
 
-// content/products.json: reference data from the partners' product booklet, item by item, as plain text
+// content/products.json: reference data from the partners' product booklet, item by item, as plain text, with the
+// item's picture from the booklet (content/products/) and a link to its page at the maker
 const PRODUCTS = 'content/products.json';
 const productData = JSON.parse(read(PRODUCTS));
-const KEYS = ['kind', 'model', 'codes', 'qty', 'unit', 'feed', 'check', 'notes', 'spec', 'final', 'source'];
+const KEYS = ['kind', 'model', 'codes', 'qty', 'unit', 'feed', 'check', 'notes', 'spec', 'final', 'source', 'image', 'caption', 'url', 'page', 'lang'];
 
 test('product data: each item with its codes, quantity, power, feed, notes and source', () => {
   assert.ok(productData.title && productData.booklet, 'title and booklet');
@@ -59,12 +60,35 @@ test('product data: each item with its codes, quantity, power, feed, notes and s
     assert.ok(Array.isArray(p.notes) && p.notes.length > 0, `${at}: notes`);
     assert.ok(p.spec === undefined || (Array.isArray(p.spec) && p.spec.length > 0), `${at}: spec`);
     assert.ok(p.final === undefined || (typeof p.final === 'string' && p.final.trim()), `${at}: final`);
+    // the picture as it is in the booklet, with the booklet's caption under it
+    assert.match(p.image, /^[a-z0-9]+(-[a-z0-9]+)*\.jpg$/, `${at}: image`);
+    assert.ok(typeof p.caption === 'string' && p.caption.trim(), `${at}: caption`);
+    // the link: a web page of the maker, of the series or of a dealer, never a file; lang when it is not in English
+    if (p.url !== undefined) {
+      const url = new URL(p.url);
+      assert.equal(url.protocol, 'https:', `${at}: url over https`);
+      assert.doesNotMatch(url.pathname, /\.(pdf|docx?|xlsx?|dwg|dxf|zip|jpe?g|png)$/i, `${at}: url is a page, not a file`);
+      assert.ok(['model', 'family', 'dealer'].includes(p.page), `${at}: page`);
+      assert.ok(p.lang === undefined || ['de', 'nl'].includes(p.lang), `${at}: lang`);
+    } else {
+      assert.ok(p.page === undefined && p.lang === undefined, `${at}: page and lang go with a url`);
+    }
   });
-  // plain text: the site escapes it and isolates Latin and numbers by itself; no links to files or to anything else
-  const text = JSON.stringify(productData);
+  // plain text: the site escapes it and isolates Latin and numbers by itself; no links but the url of an item
+  const text = JSON.stringify({ ...productData, products: productData.products.map(({ url, ...p }) => p) });
   assert.doesNotMatch(text, /<[a-z/]/i, 'no markup');
   assert.doesNotMatch(text, /https?:|www\.[^,\s]*\.(pdf|docx?|xlsx?|dwg|zip)\b/i, 'no links');
-  assert.deepEqual(invisible(text), [], `${PRODUCTS}: invisible format characters`);
+  assert.deepEqual(invisible(JSON.stringify(productData)), [], `${PRODUCTS}: invisible format characters`);
+});
+
+test('product pictures: content/products holds the pictures of the items, each a JPEG, and nothing else', () => {
+  const used = new Set(productData.products.map(p => p.image));
+  assert.deepEqual(readdirSync(new URL('content/products/', root)).sort(), [...used].sort(), 'only the pictures in use');
+  for (const file of used) {
+    const bytes = readFileSync(new URL(`content/products/${file}`, root));
+    assert.ok(bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff, `${file}: a JPEG`);
+    assert.ok(bytes.length < 120 * 1024, `${file}: small enough for a phone`);
+  }
 });
 
 test('questions: subjects with an id and a title, each a list of questions', () => {

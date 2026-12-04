@@ -14,11 +14,13 @@ bdi.no-break { white-space: nowrap; }
 .project-stage .ico { width: 18px; height: 18px; margin-top: 2px; color: var(--teal); }
 .project-stage b { color: var(--text); }
 
-/* on a wide screen the folders stand three in a row, and the drawings below them */
+/* on a wide screen the folders stand three in a row: the documents, the drawings below them, and apart at the
+   bottom, as the partners asked, the questions and the reference data */
 @media (min-width: 760px) {
   .home-groups { grid-template-columns: minmax(0, 1fr); }
   .home-groups .folder-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
+.home-groups > .home-apart { margin-top: 10px; padding-top: 22px; border-top: 1px solid var(--border); }
 
 /* the questions an examiner may ask, by subject */
 .defense-intro { margin: 0 0 18px; color: var(--muted); }
@@ -53,11 +55,23 @@ bdi.no-break { white-space: nowrap; }
 .product-more ul { display: grid; gap: 4px; margin: 8px 0 0; padding-inline-start: 1.2em; font-size: .95rem; }
 .product-spec, .product-source { margin: 8px 0 0; font-size: .9rem; }
 .product-source { color: var(--muted); overflow-wrap: anywhere; }
-/* on a wide screen the numbers stand beside the name */
+/* the item's picture, from the booklet, on white as it is there; under the name on a phone */
+.product-pic { margin: 12px 0 0; }
+.product-frame { display: block; height: 180px; padding: 10px; border-radius: 12px; background: #fff; border: 1px solid var(--border); }
+.product-frame img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.product-pic figcaption { margin-top: 5px; color: var(--muted); font-size: .78rem; line-height: 1.45; }
+.product-link { margin: 10px 0 0; }
+.product-link a { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; font-size: .92rem; }
+.product-link .ico { width: 17px; height: 17px; flex: none; }
+/* on a wide screen the picture stands beside the item, at its left */
 @media (min-width: 700px) {
-  .product { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 24px; align-items: start; }
-  .product > :not(.product-head):not(.product-facts) { grid-column: 1 / -1; }
-  .product-facts { margin: 2px 0 0; }
+  .product { display: grid; grid-template-columns: minmax(0, 1fr) 210px; grid-template-rows: auto auto 1fr;
+    grid-template-areas: "head pic" "facts pic" "rest pic"; column-gap: 24px; align-items: start; }
+  .product-head { grid-area: head; }
+  .product-facts { grid-area: facts; }
+  .product-rest { grid-area: rest; }
+  .product-pic { grid-area: pic; margin: 0; }
+  .product-frame { height: 160px; }
 }
 
 /* ---------- the document folders: each page as in the partners' file, drawn as SVG (content/documents/) */
@@ -191,4 +205,6 @@ body[data-page="docs"] [id] { scroll-margin-top: calc(var(--header-h, 64px) + 72
     -webkit-print-color-adjust: exact; print-color-adjust: exact;
   }
   .doc-page.landscape .doc-paper { width: 297mm !important; height: 210mm; }
+  /* an item of the product data stays whole on its sheet, with its picture */
+  .product { break-inside: avoid; }
 }

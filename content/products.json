@@ -17,7 +17,11 @@
       "spec": [
         "שורת 20-1/1 E, הזנה 3 NAC 400 V: הספק 37.2 kW"
       ],
-      "source": "portal.rational-online.com, עמוד 65 במסמך היצרן"
+      "source": "portal.rational-online.com, עמוד 65 במסמך היצרן",
+      "image": "rational-icombi-pro-20-1-1-e.jpg",
+      "caption": "תמונת היצרן מתוך דף המפרט",
+      "url": "https://www.rational-online.com/en_ae/icombi-pro/models/result/?products=7",
+      "page": "model"
     },
     {
       "kind": "תחנת טיגון חשמלית דו מכלית",
@@ -35,7 +39,11 @@
       "spec": [
         "עמודת הדגם 371080 ונתון Total Watts: 17.4 kW"
       ],
-      "source": "tools.electroluxprofessional.com, עמוד 3 במסמך היצרן"
+      "source": "tools.electroluxprofessional.com, עמוד 3 במסמך היצרן",
+      "image": "electrolux-professional-700xp-371080.jpg",
+      "caption": "תמונה / שרטוט מתוך מסמך היצרן; ייתכן שמוצגת משפחת דגמים",
+      "url": "https://www.electroluxprofessional.com/pd/cooking/700xp/fryers/electric-fryer-tops/modular-cooking-range-line-700xp-two-wells-electric-fryer-top-12-liter-371080/",
+      "page": "model"
     },
     {
       "kind": "ארון חימום לעגלה",
@@ -49,7 +57,11 @@
       "notes": [
         "לפי מפרט היצרן: 6.3 kW וזרם 9.2 A ב-400 V."
       ],
-      "source": "moduline.it, עמוד 2 במסמך היצרן"
+      "source": "moduline.it, עמוד 2 במסמך היצרן",
+      "image": "moduline-hhff20e.jpg",
+      "caption": "תמונת היצרן מתוך דף המפרט",
+      "url": "https://www.moduline.it/?prodotto=hhff20e-jaitmoaa",
+      "page": "model"
     },
     {
       "kind": "מערכות קירור לחדרי קור",
@@ -68,7 +80,11 @@
       "spec": [
         "השורה STM068G012: ערך Win הוא 3272 W; ערך Wd הוא 3300 W"
       ],
-      "source": "rivacold.de, עמוד 2 במסמך היצרן"
+      "source": "rivacold.de, עמוד 2 במסמך היצרן",
+      "image": "rivacold-st-split.jpg",
+      "caption": "תמונה / שרטוט מתוך מסמך היצרן; ייתכן שמוצגת משפחת דגמים",
+      "url": "https://rivacold.de/en/product/st-air-cooled-split-units-for-cold-rooms-floor-or-ceiling-mounting-r449a-r452a-r134a-2/",
+      "page": "family"
     },
     {
       "kind": "מערכת קירור לחדר הקפאה",
@@ -86,7 +102,11 @@
       "spec": [
         "השורה STL060R012: ערך Win הוא 2510 W; ערך Wd הוא 3300 W"
       ],
-      "source": "rivacold.de, עמוד 2 במסמך היצרן"
+      "source": "rivacold.de, עמוד 2 במסמך היצרן",
+      "image": "rivacold-st-split.jpg",
+      "caption": "תמונה / שרטוט מתוך מסמך היצרן; ייתכן שמוצגת משפחת דגמים",
+      "url": "https://rivacold.de/en/product/st-air-cooled-split-units-for-cold-rooms-floor-or-ceiling-mounting-r449a-r452a-r134a-2/",
+      "page": "family"
     },
     {
       "kind": "מכונת קרח גדולה מקוררת אוויר",
@@ -100,7 +120,11 @@
       "notes": [
         "מפרט היצרן מאשר הזנה 220-240 V, 50 Hz והספק חשמלי 1.2 kW."
       ],
-      "source": "pim-docs.hoshizaki-europe.com, עמוד 1 במסמך היצרן"
+      "source": "pim-docs.hoshizaki-europe.com, עמוד 1 במסמך היצרן",
+      "image": "hoshizaki-km-660maj-e.jpg",
+      "caption": "תמונה / שרטוט מתוך מסמך היצרן; ייתכן שמוצגת משפחת דגמים",
+      "url": "https://hoshizaki-europe.com/product/km-660maj-e-crescent-ice-maker-modular/",
+      "page": "model"
     },
     {
       "kind": "הפשרה חשמלית בחדרי הקור",
@@ -119,7 +143,11 @@
       "spec": [
         "השורה STM068G012 והספק ההפשרה Wd = 3300 W"
       ],
-      "source": "rivacold.de, עמוד 2 במסמך היצרן"
+      "source": "rivacold.de, עמוד 2 במסמך היצרן",
+      "image": "rivacold-st-split.jpg",
+      "caption": "תמונת מערכת הקירור שאליה שייכים גופי ההפשרה",
+      "url": "https://rivacold.de/en/product/st-air-cooled-split-units-for-cold-rooms-floor-or-ceiling-mounting-r449a-r452a-r134a-2/",
+      "page": "family"
     },
     {
       "kind": "הפשרה חשמלית בחדר ההקפאה",
@@ -137,7 +165,11 @@
       "spec": [
         "השורה STL060R012 והספק ההפשרה Wd = 3300 W"
       ],
-      "source": "rivacold.de, עמוד 2 במסמך היצרן"
+      "source": "rivacold.de, עמוד 2 במסמך היצרן",
+      "image": "rivacold-st-split.jpg",
+      "caption": "תמונת מערכת הקירור שאליה שייכים גופי ההפשרה",
+      "url": "https://rivacold.de/en/product/st-air-cooled-split-units-for-cold-rooms-floor-or-ceiling-mounting-r449a-r452a-r134a-2/",
+      "page": "family"
     },
     {
       "kind": "דודי אגירה חשמליים למטבח ולשטיפה",
@@ -156,7 +188,9 @@
       "spec": [
         "עמודת 100 ומספר מוצר 4015330; הספק 3 kW"
       ],
-      "source": "www.ariston.com, עמוד 2 במסמך היצרן"
+      "source": "www.ariston.com, עמוד 2 במסמך היצרן",
+      "image": "ariston-pro1-eco-s-100.jpg",
+      "caption": "תמונת היצרן מתוך דף המפרט"
     },
     {
       "kind": "מאוורר לאוויר פיצוי במטבח",
@@ -171,7 +205,11 @@
         "בנתונים הנומינליים: 400 V, הספק כניסה 4250 W וזרם 6.5 A.",
         "נתון 4.15 kW במקום אחר בעמוד הוא נתון בנקודת יעילות מיטבית; בטבלת הפרויקט נבחר ההספק הנומינלי 4.25 kW."
       ],
-      "source": "img.ebmpapst.com, עמוד 5 במסמך היצרן"
+      "source": "img.ebmpapst.com, עמוד 5 במסמך היצרן",
+      "image": "ebm-papst-k3g560-pb31-61.jpg",
+      "caption": "שרטוט המוצר ממדריך היצרן",
+      "url": "https://ie.farnell.com/ebm-papst/k3g560-pb31-61/ec-centrifugal-fan-800mm-4-4kw/dp/3297715",
+      "page": "dealer"
     },
     {
       "kind": "מפוח יניקה למנדף המטבח",
@@ -186,7 +224,11 @@
         "שורות ההספק מציינות 4517 W ו-4.517 kW; מתח 400 V, שלוש פאזות וזרם 8.08 A.",
         "הנתונים תואמים גם לכרטיס המוצר באנגלית המקושר בטבלת A.7."
       ],
-      "source": "sklep.wentylatorownia.pl, עמוד 3 במסמך היצרן: כרטיס מוצר מקטלוג Systemair, בעותק בפולנית מאתר מפיץ"
+      "source": "sklep.wentylatorownia.pl, עמוד 3 במסמך היצרן: כרטיס מוצר מקטלוג Systemair, בעותק בפולנית מאתר מפיץ",
+      "image": "systemair-mub-t-062-630d4.jpg",
+      "caption": "תמונה / שרטוט מתוך מסמך היצרן; ייתכן שמוצגת משפחת דגמים",
+      "url": "https://www.systemair.com/en/products/fans/duct-fans/insulated-duct-fans/mub/mub-t",
+      "page": "family"
     },
     {
       "kind": "תאורת מטבח, חדרי קור ואזורי שירות",
@@ -216,7 +258,11 @@
         "חלוקת 116 הגופים: מטבח 66; שלושת חדרי הקור 2 בכל חדר; שטיפה 14; רחצת חתן וכלה 1; שירותי גברים 4; שירותי נשים 4; פרוזדור שירותים 4; מחסן 6; מעבר מחסן 2; מעבר שטיפה 1; חדר שנאי 3; חדר לוח ראשי 3; חדר UPS 2."
       ],
       "final": "בטבלת ריכוז התאורה הסופית (A9) יש 116 גופים מהדגם הזה, אותה כמות, בחלוקה אחרת בין החדרים: בין השאר מטבח 54, שטיפה 12, חדר הגנרטורים 6 ובר הגן 5. בשירותים וברחצה יש שם גופי RC132V.",
-      "source": "www.assets.signify.com, עמוד 2 במסמך היצרן"
+      "source": "www.assets.signify.com, עמוד 2 במסמך היצרן",
+      "image": "philips-wt120c-g2-led60s-840-psu-l1500-bn.jpg",
+      "caption": "תמונת היצרן / משפחת המוצרים",
+      "url": "https://www.signify.com/en-gb/prof/indoor-luminaires/waterproof-and-cleanroom/waterproof-luminaires/philips-coreline-waterproof/911401826985_EU/product",
+      "page": "model"
     },
     {
       "kind": "מדיח תעשייתי עם כיפה מתרוממת",
@@ -235,7 +281,12 @@
       "spec": [
         "תצורת 400 V, הגנת 16 A והספק כולל 9.1 kW"
       ],
-      "source": "media.winterhalter.com, עמוד 10 במסמך היצרן (עמוד מודפס 18)"
+      "source": "media.winterhalter.com, עמוד 10 במסמך היצרן (עמוד מודפס 18)",
+      "image": "winterhalter-pt-m-standard.jpg",
+      "caption": "תמונת היצרן / משפחת המוצרים",
+      "url": "https://www.winterhalter.com/nl-nl/producten/doorschuifvaatwasmachine/pt-serie/pt-m/",
+      "page": "model",
+      "lang": "nl"
     },
     {
       "kind": "מדיח כוסות",
@@ -256,7 +307,11 @@
         "קטלוג 04/2026, עמוד 25: בעמודה GX מסומן 6.7 kW, שונה מדף המוצר שמציין 6.8 kW",
         "דף המוצר באתר: GX-10C. Power supply: 400 / 50 / 3N. Total loading - Standard: 6.8 kW | 3 x 16 A"
       ],
-      "source": "www.hobart.com.sg: דף המוצר, וקטלוג היצרן 04/2026, עמוד 25"
+      "source": "www.hobart.com.sg: דף המוצר, וקטלוג היצרן 04/2026, עמוד 25",
+      "image": "hobart-profi-gx-10c.jpg",
+      "caption": "תמונה / שרטוט מתוך מסמך היצרן; ייתכן שמוצגת משפחת דגמים",
+      "url": "https://www.hobart.com.sg/products/warewashing/glasswashers/product/gx",
+      "page": "family"
     },
     {
       "kind": "מקררי בר באולם ובגן",
@@ -275,7 +330,11 @@
       "spec": [
         "דגם DB301H-3, הספק כניסה 125 W והזנה 220–240 V / 50 Hz"
       ],
-      "source": "headlessapi.tefcold.com, עמוד 1 במסמך היצרן"
+      "source": "headlessapi.tefcold.com, עמוד 1 במסמך היצרן",
+      "image": "tefcold-db301h-3.jpg",
+      "caption": "תמונה / שרטוט מתוך מסמך היצרן; ייתכן שמוצגת משפחת דגמים",
+      "url": "https://www.tefcold.com/db301h-3-44727",
+      "page": "model"
     },
     {
       "kind": "מערכות קירור בירה באולם ובגן",
@@ -294,7 +353,11 @@
       "spec": [
         "קטלוג LINDR, עמוד 62: עמודת ארבעה סלילים, הספק 621 W, זרם 2.70 A והזנה"
       ],
-      "source": "www.lindr.cz, עמוד 62 במסמך היצרן"
+      "source": "www.lindr.cz, עמוד 62 במסמך היצרן",
+      "image": "lindr-as-110-new-4x-coils-gl.jpg",
+      "caption": "תמונת היצרן / משפחת המוצרים",
+      "url": "https://lindr.cz/en/c-272-dispensing-equipment/s-278-water-as/p-16525-as-110-4x-coils-new-green-line",
+      "page": "model"
     },
     {
       "kind": "מכונות קפה מקצועיות קומפקטיות באולם ובגן",
@@ -315,7 +378,11 @@
         "מדריך היצרן, עמוד 17: תווית הדגם Compact V GR2 עם 2900 W",
         "מדריך היצרן, עמוד 27: מתח 220–240 V והספק 2900 W"
       ],
-      "source": "www.simonelliusa.com, עמודים 17 ו־27 במדריך היצרן"
+      "source": "www.simonelliusa.com, עמודים 17 ו־27 במדריך היצרן",
+      "image": "nuova-simonelli-appia-life-standard-compact.jpg",
+      "caption": "תמונת היצרן / משפחת המוצרים",
+      "url": "https://www.simonelliusa.com/Appia-Life",
+      "page": "family"
     },
     {
       "kind": "מגברי הגברה קבועה לאולם",
@@ -333,7 +400,11 @@
       "spec": [
         "השורה 4 אוהם בשליש הספק, 230 V"
       ],
-      "source": "usa.yamaha.com, עמוד 97 במסמך היצרן (עמוד מודפס 94)"
+      "source": "usa.yamaha.com, עמוד 97 במסמך היצרן (עמוד מודפס 94)",
+      "image": "yamaha-pc412-d.jpg",
+      "caption": "תמונת היצרן / משפחת המוצרים",
+      "url": "https://usa.yamaha.com/business/audio/products/power-amplifiers/pc-d-di/",
+      "page": "family"
     },
     {
       "kind": "מסכי LED בגודל 3×2 מטר",
@@ -352,7 +423,11 @@
       "spec": [
         "עמודת K2.5 V3, גרסת 700 nit, והערת סבולת צריכת החשמל"
       ],
-      "source": "www.absen.com, עמוד 10 במסמך היצרן"
+      "source": "www.absen.com, עמוד 10 במסמך היצרן",
+      "image": "absen-k2-5-v3-700-nit.jpg",
+      "caption": "תמונת היצרן / משפחת המוצרים",
+      "url": "https://www.absen.com/product/k-v3-series/",
+      "page": "family"
     },
     {
       "kind": "בקרי מסכי LED",
@@ -370,7 +445,11 @@
       "spec": [
         "35 W והזנת 100-240 V"
       ],
-      "source": "oss.novastar.tech, עמוד 12 במסמך היצרן (עמוד מודפס 11)"
+      "source": "oss.novastar.tech, עמוד 12 במסמך היצרן (עמוד מודפס 11)",
+      "image": "novastar-vx600.jpg",
+      "caption": "תמונת היצרן / משפחת המוצרים",
+      "url": "https://www.novastar.tech/tpl/VX400_VX600_VX1000.html",
+      "page": "family"
     },
     {
       "kind": "נגני עמדת DJ - אולם וגן",
@@ -388,7 +467,11 @@
       "spec": [
         "Power requirements: AC 100-240 V, 50/60 Hz · Power consumption: 40 W"
       ],
-      "source": "www.pioneerdj.com, תמצית מנתוני האתר של היצרן"
+      "source": "www.pioneerdj.com, תמצית מנתוני האתר של היצרן",
+      "image": "pioneer-cdj-3000.jpg",
+      "caption": "תמונת היצרן / משפחת המוצרים",
+      "url": "https://www.pioneerdj.com/en/product/player/cdj-3000/black/overview/",
+      "page": "model"
     },
     {
       "kind": "מיקסרים לעמדות DJ - אולם וגן",
@@ -406,7 +489,11 @@
       "spec": [
         "Power consumption: 46 W"
       ],
-      "source": "www.pioneerdj.com, תמצית מנתוני האתר של היצרן"
+      "source": "www.pioneerdj.com, תמצית מנתוני האתר של היצרן",
+      "image": "pioneer-djm-a9.jpg",
+      "caption": "תמונת היצרן / משפחת המוצרים",
+      "url": "https://www.pioneerdj.com/en/product/mixer/djm-a9/black/overview/",
+      "page": "model"
     },
     {
       "kind": "תאורת במה וריקודים",
@@ -422,7 +509,11 @@
         "הזנת המוצר: 100-240 V, תדר 50-60 Hz."
       ],
       "final": "בטבלת ריכוז התאורה הסופית (A9): 16 גופים של 450 W, 7,200 W, בתקציב נפרד, כמו כאן.",
-      "source": "www.robe.cz, עמוד 25 במסמך היצרן"
+      "source": "www.robe.cz, עמוד 25 במסמך היצרן",
+      "image": "robe-ledbeam-350.jpg",
+      "caption": "תמונת היצרן / משפחת המוצרים",
+      "url": "https://www.robe.cz/ledbeam-350",
+      "page": "model"
     },
     {
       "kind": "מקרר קטן בחדר חתן וכלה",
@@ -439,7 +530,11 @@
       "spec": [
         "SKU 9620008648 · Input voltage: 220-240 V AC · Rated input power: 65 W · Input frequency: 50/60 Hz"
       ],
-      "source": "www.dometic.com, תמצית מנתוני האתר של היצרן"
+      "source": "www.dometic.com, תמצית מנתוני האתר של היצרן",
+      "image": "dometic-hipro-evolution-a40g.jpg",
+      "caption": "תמונת היצרן / משפחת המוצרים",
+      "url": "https://www.dometic.com/en/professional/product/dometic-hipro-evolution-a40g-9620008648",
+      "page": "model"
     },
     {
       "kind": "תאורת האולם הראשי",
@@ -456,7 +551,11 @@
         "באתר Signify העולמי נמצא כעת 93 W לאותו קוד הזמנה. קיימת אי התאמה בין המקורות; לפני הזמנה יש לאמת את גרסת המוצר. ערך A.7 נשמר כאן."
       ],
       "final": "בטבלת ריכוז התאורה הסופית (A9): 84 גופים של 102 W, כמו כאן.",
-      "source": "www.lighting.philips.co.il, עמוד 2 במסמך היצרן"
+      "source": "www.lighting.philips.co.il, עמוד 2 במסמך היצרן",
+      "image": "philips-by121p-g5-led150s-840-psd-wb.jpg",
+      "caption": "תמונת היצרן / משפחת המוצרים",
+      "url": "https://www.lighting.philips.com/prof/indoor-luminaires/high-bay-and-low-bay/high-bay/coreline-highbay-gen5/911401632508_EU/product",
+      "page": "model"
     },
     {
       "kind": "תאורת חדר חתן וכלה והמשרדים",
@@ -474,7 +573,11 @@
         "במפרט: 31 W ליחידה; 220-240 V."
       ],
       "final": "בטבלת ריכוז התאורה הסופית (A9) חדר חתן וכלה והמשרדים מקבלים 24 גופי RC132V G4 של 29 W ו־3,600 lm. גופי RC132V G6 נמצאים שם בשירותים (High, 31 W, 32 גופים) וברחצת חתן וכלה (Low, 22 W, 2 גופים).",
-      "source": "www.lighting.philips.co.il, עמוד 1 במסמך היצרן"
+      "source": "www.lighting.philips.co.il, עמוד 1 במסמך היצרן",
+      "image": "philips-rc132v-g6-43s-840-psu-w60l60-oc-bn.jpg",
+      "caption": "תמונת היצרן / משפחת המוצרים",
+      "url": "https://www.signify.com/global/prof/indoor-luminaires/recessed/philips-coreline-panel-gen6/911401806987_EU/product",
+      "page": "model"
     },
     {
       "kind": "מטחנות קפה מקצועיות - אולם וגן",
@@ -493,7 +596,11 @@
       "spec": [
         "Supply voltage: 230 V · Input power (230 V version): 650 W · Other voltage version: 115 V / 750 W"
       ],
-      "source": "nuovasimonelli.com, תמצית מנתוני האתר של היצרן"
+      "source": "nuovasimonelli.com, תמצית מנתוני האתר של היצרן",
+      "image": "nuova-simonelli-gx-85-230-v-version.jpg",
+      "caption": "תמונת היצרן / משפחת המוצרים",
+      "url": "https://nuovasimonelli.com/en/machine/gx/",
+      "page": "family"
     },
     {
       "kind": "מגברי הגברה לגן",
@@ -511,7 +618,11 @@
       "spec": [
         "השורה 4 אוהם בשליש הספק, 230 V"
       ],
-      "source": "usa.yamaha.com, עמוד 98 במסמך היצרן (עמוד מודפס 95)"
+      "source": "usa.yamaha.com, עמוד 98 במסמך היצרן (עמוד מודפס 95)",
+      "image": "yamaha-pc406-d.jpg",
+      "caption": "תמונת היצרן / משפחת המוצרים",
+      "url": "https://usa.yamaha.com/business/audio/products/power-amplifiers/pc-d-di/",
+      "page": "family"
     },
     {
       "kind": "תאורת גן, חניה ומתחם חשמל",
@@ -530,7 +641,11 @@
         "ההספק 50 W תואם לטבלה. בדף היצרן PF=0.95, בעוד שבטבלת A.7 נרשם 0.900. נדרשת התאמת מקדם ההספק בטבלת החישוב."
       ],
       "final": "בטבלת ריכוז התאורה הסופית (A9): 49 גופים של 50 W (גן 20, שולחנות הגן 6, חניה 8, גג המטבח 15), ועוד 26 גופי BVP167 של 20 W בשביל, בדרך הגישה וברחבת הכניסה למתחם החשמל.",
-      "source": "www.assets.signify.com, עמוד 2 במסמך היצרן"
+      "source": "www.assets.signify.com, עמוד 2 במסמך היצרן",
+      "image": "philips-bvp167-led60-830-40-65-dob-50w-swb.jpg",
+      "caption": "תמונת היצרן / משפחת המוצרים",
+      "url": "https://www.signify.com/global/prof/outdoor-luminaires/sports-and-area-floodlighting/area-and-recreational-floodlighting/philips-ledinaire-all-in-floodlights/911401874386_EU/product",
+      "page": "model"
     },
     {
       "kind": "מחשבי משרד",
@@ -547,7 +662,11 @@
       "spec": [
         "Line voltage: 100–240V AC · Frequency: 50Hz to 60Hz, single phase · Maximum continuous power: 155W"
       ],
-      "source": "support.apple.com, תמצית מנתוני האתר של היצרן"
+      "source": "support.apple.com, תמצית מנתוני האתר של היצרן",
+      "image": "apple-mac-mini-2024-m4.jpg",
+      "caption": "תמונת היצרן / משפחת המוצרים",
+      "url": "https://support.apple.com/en-us/121555",
+      "page": "model"
     },
     {
       "kind": "מסכי מחשב",
@@ -562,7 +681,11 @@
         "65 W הוא ערך מרבי; באותו מפרט רשומה צריכת On mode של 11.7 W.",
         "המסמך הוא עלון מקורי של Dell הזמין דרך אתר אחסון של משווק; 65 W אומת גם בדף הרשמי של Dell."
       ],
-      "source": "products.b-cdn.net, עמוד 8 במסמך היצרן"
+      "source": "products.b-cdn.net, עמוד 8 במסמך היצרן",
+      "image": "dell-p2425h.jpg",
+      "caption": "תמונת היצרן / משפחת המוצרים",
+      "url": "https://dell.com/en-us/shop/dell-pro-24-plus-monitor-p2425h/apd/210-bmgh/monitors-monitor-accessories",
+      "page": "model"
     },
     {
       "kind": "מדפסות משרד",
@@ -579,7 +702,11 @@
       "spec": [
         "הזנת 220–240 V והספק שיא 1,280 W"
       ],
-      "source": "support.brother.com, עמוד 365 במסמך היצרן (עמוד מודפס 359)"
+      "source": "support.brother.com, עמוד 365 במסמך היצרן (עמוד מודפס 359)",
+      "image": "brother-hl-l5210dn.jpg",
+      "caption": "תמונת היצרן / משפחת המוצרים",
+      "url": "https://www.brother.co.uk/printers/laser-printers/hl-l5210dn",
+      "page": "model"
     },
     {
       "kind": "מתג תקשורת והזנת מצלמות",
@@ -594,7 +721,11 @@
         "120 W כולל הזנת PoE. המתג עצמו עד 25 W, ותקציב PoE כולל 95 W.",
         "הנתון הכולל 120 W אומת בדף המפרט העדכני של היצרן; אין להוסיף את עומס מצלמות ה-PoE פעם נוספת."
       ],
-      "source": "dl.ui.com, עמוד 6 במסמך היצרן"
+      "source": "dl.ui.com, עמוד 6 במסמך היצרן",
+      "image": "ubiquiti-usw-24-poe.jpg",
+      "caption": "תמונת היצרן / משפחת המוצרים",
+      "url": "https://store.ui.com/us/en/products/usw-24-poe",
+      "page": "model"
     },
     {
       "kind": "נתב, בקר תקשורת והקלטה",
@@ -608,7 +739,11 @@
       "notes": [
         "33 W הוא Max. power consumption; הספק הספק הפנימי 50 W אינו ערך צריכת המוצר."
       ],
-      "source": "dl.ui.com, עמוד 2 במסמך היצרן"
+      "source": "dl.ui.com, עמוד 2 במסמך היצרן",
+      "image": "ubiquiti-udm-pro.jpg",
+      "caption": "תמונת היצרן / משפחת המוצרים",
+      "url": "https://store.ui.com/us/en/products/udm-pro",
+      "page": "model"
     },
     {
       "kind": "מפוח יניקה לשירותים",
@@ -623,7 +758,11 @@
         "204 W הוא הקצה העליון של תחום 144–204 W לדגם 3V.",
         "אין להשתמש בשורת SILENT ECOWATT - זו גרסה אחרת."
       ],
-      "source": "statics.solerpalau.com, עמוד 2 במסמך היצרן"
+      "source": "statics.solerpalau.com, עמוד 2 במסמך היצרן",
+      "image": "soler-palau-td-1300-250-silent-3v.jpg",
+      "caption": "תמונת היצרן / משפחת המוצרים",
+      "url": "https://www.solerpalau.com/en-en/single-dwellings-single-flow-td-silent-94-serie/",
+      "page": "family"
     },
     {
       "kind": "טעינת מכונת שטיפה",
@@ -638,7 +777,11 @@
         "600 W נלקח במפורש משורת Internal Charger Input.",
         "גם למנוע המברשות רשומים 600 W, אך זו שורה אחרת ואינה הבסיס לעומס הטעינה מהשקע."
       ],
-      "source": "numatic.com, עמוד 1 במסמך היצרן"
+      "source": "numatic.com, עמוד 1 במסמך היצרן",
+      "image": "numatic-tbl8572t-100-100-ah-internal-charger.jpg",
+      "caption": "תמונת היצרן / משפחת המוצרים",
+      "url": "https://numatic.com/products/tbl8572/",
+      "page": "model"
     },
     {
       "kind": "צ׳ילר מרכזי מעובה מים",
@@ -654,7 +797,11 @@
         "אופציה 150B מגבילה את טמפרטורת מי היציאה מהמעבה ל-45°C. ללא האופציה מופיעים 174 kW באותו דגם.",
         "זרם מרבי באופציה 150B: 249 A במתח הנומינלי; זהו נתון יצרן ולא זרם התנעה."
       ],
-      "source": "brandportal.carrier.com, עמוד 11 במסמך היצרן"
+      "source": "brandportal.carrier.com, עמוד 11 במסמך היצרן",
+      "image": "carrier-aquaforce-30xw-pze-651-option-150b.jpg",
+      "caption": "תמונת היצרן / משפחת המוצרים",
+      "url": "https://www.carrier.com/commercial/en/eu/products/air-conditioning/water-cooled-chillers/30xw-pze",
+      "page": "family"
     },
     {
       "kind": "מאווררי יט״א לאולם ולאזור הכנה",
@@ -673,7 +820,11 @@
       "spec": [
         "400 V תלת־מופעי, 6,750 W ו־10.3 A"
       ],
-      "source": "img.ebmpapst.com, עמוד 5 במסמך היצרן"
+      "source": "img.ebmpapst.com, עמוד 5 במסמך היצרן",
+      "image": "ebm-papst-k3g630-ar02-01.jpg",
+      "caption": "תמונת היצרן / משפחת המוצרים",
+      "url": "https://www.ebmpapst.com/gb/en/products/centrifugal-fans/radipac.html",
+      "page": "family"
     },
     {
       "kind": "מאוורר יט״א לאזורי שירות",
@@ -690,7 +841,11 @@
       "spec": [
         "400 V תלת־מופעי, 2,825 W ו־4.3 A"
       ],
-      "source": "img.ebmpapst.com, עמוד 5 במסמך היצרן"
+      "source": "img.ebmpapst.com, עמוד 5 במסמך היצרן",
+      "image": "ebm-papst-k3g500-ap25-01.jpg",
+      "caption": "תמונת היצרן / משפחת המוצרים",
+      "url": "https://www.ebmpapst.com/gb/en/products/centrifugal-fans/radipac.html",
+      "page": "family"
     },
     {
       "kind": "משאבות סחרור מים קרים",
@@ -708,7 +863,11 @@
       "spec": [
         "Power consumption P1 max: 4.30 kW · Rated power P2: 4 kW · Mains connection: 3~400 V, 50/60 Hz · Max current: 6.7 A"
       ],
-      "source": "wilo.com, תמצית מנתוני האתר של היצרן"
+      "source": "wilo.com, תמצית מנתוני האתר של היצרן",
+      "image": "wilo-stratos-giga2-0-i.jpg",
+      "caption": "תמונת היצרן / משפחת המוצרים",
+      "url": "https://wilo.com/gb/en/Products/en/products/stratos-giga2-0-i_id210/2204754",
+      "page": "model"
     },
     {
       "kind": "יחידות השבת אנרגיה לאוויר צח באולם",
@@ -723,7 +882,11 @@
         "הספק הטבלה הוא ההספק המרבי: 1,060 W; בתנאי הנקוב 400 V / 50 Hz מופיעים 1,044 W.",
         "היצרן דורש הזנת 3N, אך הצריכה היא בשתי פאזות בלבד: L1=0; יש להביא זאת בחשבון באיזון המופעים."
       ],
-      "source": "library.mitsubishielectric.co.uk, עמוד 1 במסמך היצרן"
+      "source": "library.mitsubishielectric.co.uk, עמוד 1 במסמך היצרן",
+      "image": "mitsubishi-electric-lossnay-lgh-200rvxt3-e.jpg",
+      "caption": "תמונת משפחת LGH RVXT3 מאתר Mitsubishi Electric",
+      "url": "https://les.mitsubishielectric.co.uk/products/ventilation/commercial-ventilation-units/commercial-lossnay-series/lgh-rvxt3-e",
+      "page": "family"
     },
     {
       "kind": "משאבת סחרור מי מעבה למגדל הקירור",
@@ -740,7 +903,11 @@
       "spec": [
         "P1 max: 8.10 kW · P2: 7.5 kW · 3~400 V, 50/60 Hz · Imax: 14.7 A"
       ],
-      "source": "wilo.com, תמצית מנתוני האתר של היצרן"
+      "source": "wilo.com, תמצית מנתוני האתר של היצרן",
+      "image": "wilo-stratos-giga2-0-i.jpg",
+      "caption": "תמונת היצרן / משפחת המוצרים",
+      "url": "https://wilo.com/oem/en/Products/en/products/stratos-giga2-0-i_id210/2204762",
+      "page": "model"
     },
     {
       "kind": "מנוע מאוורר מגדל קירור",
@@ -759,7 +926,11 @@
       "spec": [
         "שורת המנוע הנבחר: 11 kW, נצילות 93.3%, מקדם הספק 0.79"
       ],
-      "source": "library.e.abb.com, עמוד 22 במסמך היצרן"
+      "source": "library.e.abb.com, עמוד 22 במסמך היצרן",
+      "image": "evapco-at18-3j9-abb-m3bp-160mla-4.jpg",
+      "caption": "תמונת משפחת מגדלי AT; אינה הוכחה לתצורת המנוע שנבחרה",
+      "url": "https://new.abb.com/products/3GBP162410-ADM/3gbp162410-adm",
+      "page": "model"
     },
     {
       "kind": "עמדות טעינה לרכב, 11 קילוואט לעמדה",
@@ -773,7 +944,12 @@
       "notes": [
         "מסומן הדגם המדויק בעל כבל, RFID ותקשורת 4G; הספק הטעינה הנקוב הוא 11 kW לעמדה."
       ],
-      "source": "library.e.abb.com, עמוד 4 במסמך היצרן"
+      "source": "library.e.abb.com, עמוד 4 במסמך היצרן",
+      "image": "abb-terra-ac-tac-w11-g5-r-c-0.jpg",
+      "caption": "תמונה / שרטוט מתוך מסמך היצרן; ייתכן שמוצגת משפחת דגמים",
+      "url": "https://new.abb.com/products/de/6AGC105909/terra-ac-w11-g5-r-c-0",
+      "page": "model",
+      "lang": "de"
     },
     {
       "kind": "רכזת גילוי אש",
@@ -788,7 +964,11 @@
         "80 W הוא הספק ההזנה של הרכזת. בעמודת הדגם בעל 8 האזורים מופיע זרם AC מרבי 375 mA.",
         "דף הנתונים המקורי של Bosch נלקח מעותק אצל ספק, כי קישור המקור בטבלת A.7 לא החזיר את הקובץ."
       ],
-      "source": "assets.cdnlemu.dk, עמוד 3 במסמך היצרן"
+      "source": "assets.cdnlemu.dk, עמוד 3 במסמך היצרן",
+      "image": "bosch-fpc-500-8.jpg",
+      "caption": "תמונה / שרטוט מתוך מסמך היצרן; ייתכן שמוצגת משפחת דגמים",
+      "url": "https://commerce.boschsecurity.com/xm/en/FPC-500-Conventional-Fire-Panel/p/F.01U.164.793/",
+      "page": "model"
     },
     {
       "kind": "כריזת חירום",
@@ -802,7 +982,11 @@
       "notes": [
         "850 W הוא הספק הכניסה בעת אות מוצא נקוב; 360 W הוא הספק השמע במוצא ואינו ההספק לחישוב ההזנה."
       ],
-      "source": "www.toa.eu, עמוד 142 במסמך היצרן"
+      "source": "www.toa.eu, עמוד 142 במסמך היצרן",
+      "image": "toa-vm-3360va.jpg",
+      "caption": "תמונת היצרן / משפחת המוצרים",
+      "url": "https://www.toa.eu/products/vm-3360va-ce/",
+      "page": "model"
     },
     {
       "kind": "טעינת מצברי כריזת חירום",
@@ -816,7 +1000,11 @@
       "notes": [
         "צריכת הרשת המרבית היא 240 W; זרם טעינת המצברים המרבי הוא 5 A, לפי מפרט היצרן."
       ],
-      "source": "www.toa.eu, עמוד 30 במסמך היצרן"
+      "source": "www.toa.eu, עמוד 30 במסמך היצרן",
+      "image": "toa-vx-2000ds.jpg",
+      "caption": "תמונת היצרן / משפחת המוצרים",
+      "url": "https://www.toa.eu/products/vx-2000ds-er/",
+      "page": "model"
     },
     {
       "kind": "גופי חירום ושלטי יציאה פנימיים",
@@ -834,7 +1022,11 @@
         "Maintained: 3.2 W | 7 VA · Non-maintained: 1.2 W | 3 VA · 220-240 V AC · Power factor: 0.46"
       ],
       "final": "בטבלת ריכוז התאורה הסופית (A9): 80 יחידות של 3.2 W, 256 W, בתקציב נפרד, כמו כאן.",
-      "source": "www.eaton.com, תמצית מנתוני האתר של היצרן"
+      "source": "www.eaton.com, תמצית מנתוני האתר של היצרן",
+      "image": "eaton-safelite-sl2-42d3d-cgl.jpg",
+      "caption": "תמונת היצרן / משפחת המוצרים",
+      "url": "https://www.eaton.com/ua/en-gb/skuPage.SL2-42D3D-CGL.html",
+      "page": "model"
     },
     {
       "kind": "הפסדי המרת אל פסק",
@@ -851,7 +1043,11 @@
         "נצילות 96.5% היא הנחת התכנון. במקור מסומנת דוגמת היצרן ל-50 kW, 400 V, עומס 50%: 96.8% בפעולה רגילה.",
         "50 kW הוא כושר המוצא הנקוב של האל פסק, ולא עומס נוסף של 50 kW בטבלה."
       ],
-      "source": "download.se.com, עמוד 47 במסמך היצרן"
+      "source": "download.se.com, עמוד 47 במסמך היצרן",
+      "image": "schneider-galaxy-vs.jpg",
+      "caption": "תמונה / שרטוט מתוך מסמך היצרן; ייתכן שמוצגת משפחת דגמים",
+      "url": "https://se.com/il/en/product-range/65772-galaxy-vs",
+      "page": "family"
     },
     {
       "kind": "תקציב טעינת מצברי אל פסק",
@@ -867,7 +1063,11 @@
         "3 kW הוא תקציב טעינה והגבלה מוצעת בפרויקט; אינו ערך נקוב שהיצרן מציג בשורה זו.",
         "לגרסת 50 kW מצוין כושר טעינה מרבי 40 kW בעומס מוצא 0%-40%, או 10 kW בעומס מלא; יש לאמת ולהגדיר את ההגבלה המוצעת."
       ],
-      "source": "download.se.com, עמוד 57 במסמך היצרן"
+      "source": "download.se.com, עמוד 57 במסמך היצרן",
+      "image": "schneider-galaxy-vs.jpg",
+      "caption": "תמונה / שרטוט מתוך מסמך היצרן; ייתכן שמוצגת משפחת דגמים",
+      "url": "https://se.com/il/en/product-range/65772-galaxy-vs",
+      "page": "family"
     }
   ]
 }
