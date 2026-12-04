@@ -248,6 +248,17 @@ test('links land', () => {
   }
 });
 
+test('defense answers start with a spoken answer and keep calculations separate from Hebrew prose', () => {
+  for (const subject of subjects) {
+    for (const [i, question] of questionsOf(subject).entries()) {
+      const at = subject.id + '/q' + (i + 1);
+      assert.match(question.html, /<\/summary>\s*<p><strong>[\s\S]+?<\/strong><\/p>\s*<p[ >]/, at);
+      const prose = question.html.replace(/<p class="answer-calc"><span class="tex">[^<]+<\/span><\/p>/g, '');
+      assert.doesNotMatch(prose, /class="(?:tex|answer-calc)"/, at);
+    }
+  }
+});
+
 test('formulas: every piece of TeX renders', () => {
   for (const [file, html] of [[QUESTIONS, questionsHtml]]) {
     const all = [...html.matchAll(/<(span|div)\b[^>]*\bclass="(?:[^"]*\s)?tex(?:-block)?(?:\s[^"]*)?"[^>]*>([\s\S]*?)<\/\1>/g)].map(m => decode(m[2]));
