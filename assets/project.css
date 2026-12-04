@@ -293,3 +293,47 @@ body[data-page="docs"] [id] { scroll-margin-top: calc(var(--header-h, 64px) + 72
   .book-row { display: grid; grid-template-columns: 1fr; gap: 4px; }
 }
 @media print { .book-cover,.book-actions,.book-row .btn { display:none; } }
+
+/* Project follow-up */
+.note-list { display: grid; gap: 12px; }
+.note-card { padding: 15px 17px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow); overflow-wrap: anywhere; }
+.note-card p { white-space: pre-line; margin: 0; }
+.note-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 12px; color: var(--muted); font-size: .86rem; margin-bottom: 9px; }
+.note-status { background: var(--blue-bg); color: var(--blue); font-weight: 700; border-radius: 8px; padding: 2px 9px; }
+.note-card[data-state="check"] .note-status { background: var(--amber-bg); color: var(--amber); }
+.note-card[data-state="done"] .note-status { background: var(--ok-bg); color: var(--ok); }
+.notes-privacy { color: var(--muted); font-size: .9rem; max-width: 68ch; }
+.notes-privacy strong { color: var(--text); }
+.notes-done { margin: 20px 0; }
+.notes-done > summary { cursor: pointer; color: var(--blue); font-weight: 700; padding: 10px 0; min-height: 44px; }
+.project-notes button, .note-form :is(input, textarea, select) {
+  font: inherit; font-size: 1rem; color: var(--text); background: var(--surface);
+  border: 1px solid var(--border); border-radius: 10px; min-height: 44px; padding: 7px 13px;
+}
+.project-notes button { cursor: pointer; font-weight: 600; color: var(--blue); }
+.project-notes button:disabled { opacity: .55; cursor: default; }
+.project-notes .note-primary { color: var(--surface); background: var(--blue); border-color: var(--blue); }
+.project-notes .note-toggle { color: var(--ok); background: var(--ok-bg); border-color: var(--ok); }
+.project-notes .note-delete { color: var(--bad); margin-inline-start: auto; }
+.note-form {
+  scroll-margin-top: calc(var(--header-h, 64px) + 12px); padding: 16px;
+  border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface);
+}
+.note-form h2 { font-size: 1.2rem; }
+.note-form label { display: block; margin-top: 10px; font-weight: 600; min-width: 0; }
+.note-form :is(input, textarea, select) { display: block; margin-top: 4px; width: 100%; font-weight: 400; padding-inline: 9px; }
+.note-form textarea { resize: vertical; }
+.note-selects { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+.note-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.note-message:not(:empty), .note-warning { margin: 12px 0; padding: 8px 12px; border-radius: 10px; }
+.note-message:not(:empty) { color: var(--ok); background: var(--ok-bg); }
+.note-warning { color: var(--bad); background: var(--bad-bg); }
+@media (max-width: 355px) {
+  .note-selects { grid-template-columns: 1fr; gap: 0; }
+  .project-notes button { padding-inline: 9px; }
+}
+@media print {
+  .project-notes :is(button, form, .notes-privacy, .note-message, .note-warning, .note-actions) { display: none; }
+  .note-list { display: block; }
+  .note-card { margin: 12px 0; break-inside: avoid; box-shadow: none; }
+}

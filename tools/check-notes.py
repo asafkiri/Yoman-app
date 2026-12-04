@@ -1,0 +1,95 @@
+"""Exercise the private checklist against a temporary local server and fresh browser profiles."""
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+import os
+from pathlib import Path
+from threading import Thread
+from playwright.sync_api import sync_playwright
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class Quiet(SimpleHTTPRequestHandler):
+    def log_message(self, *args):
+        pass
+
+
+def exercise(browser, url):
+    profile = browser.new_context(viewport={"width": 390, "height": 844}, has_touch=True, is_mobile=True)
+    requests, errors = [], []
+    profile.on("request", lambda r: requests.append((r.url, r.post_data)))
+    page = profile.new_page()
+    page.set_default_timeout(5000)
+    page.on("pageerror", lambda error: errors.append(str(error)))
+    page.goto(url, wait_until="networkidle")
+    page.locator('a[href="#/notes"]').tap()
+    page.locator('[data-new]').tap()
+    marker = 'local-note-example'
+    note = marker + ' <b>הערה</b>\nלבדוק את התאורה'
+    page.fill('textarea', note)
+    page.fill('.note-form input', 'תאורה')
+    page.select_option('select[data-origin]', 'mentor')
+    page.select_option('select[data-state]', 'check')
+    page.locator('.note-form [type=submit]').tap()
+    card = page.locator('.note-card')
+    assert card.locator('p').inner_text() == note
+    assert card.locator('b').count() == 0
+    assert 'הערת המנחה' in card.inner_text()
+    assert card.get_attribute('data-state') == 'check'
+    assert page.url == url + '#/notes'
+    assert not any(marker in str(request) for request in requests)
+    page.reload(wait_until='networkidle')
+    assert card.locator('p').inner_text() == note
+    page.fill('#search-input', marker)
+    assert page.locator('#search-panel a').count() == 0
+    page.locator('#search-input').press('Escape')
+    page.get_by_text('עריכה', exact=True).tap()
+    page.fill('textarea', 'לבדוק את התאורה בחניה')
+    page.locator('.note-form [type=submit]').tap()
+    card.locator('.note-toggle').tap()
+    assert page.locator('[data-open-list] article').count() == 0
+    page.locator('.notes-done summary').tap()
+    assert 'בחניה' in card.inner_text()
+    card.locator('.note-toggle').tap()
+    assert card.get_attribute('data-state') == 'check'
+    page.locator('#home-btn').tap()
+    assert 'משימה אחת פתוחה' in page.locator('a[href="#/notes"]').inner_text()
+    page.locator('a[href="#/notes"]').tap()
+
+    other = browser.new_context()
+    second = other.new_page()
+    second.goto(url + '#/notes', wait_until='networkidle')
+    assert second.locator('[data-new]').is_visible()
+    assert second.locator('.note-card').count() == 0
+    other.close()
+
+    page.once('dialog', lambda d: d.dismiss())
+    card.locator('.note-delete').tap()
+    assert card.count() == 1
+    page.once('dialog', lambda d: d.accept())
+    card.locator('.note-delete').tap()
+    page.reload(wait_until='networkidle')
+    assert card.count() == 0
+
+    # A failed write must leave the draft available to copy or retry.
+    page.evaluate("() => { Storage.prototype.setItem = () => { throw Error('Storage unavailable'); }; }")
+    page.locator('[data-new]').tap()
+    page.fill('textarea', marker)
+    page.locator('.note-form [type=submit]').tap()
+    assert page.locator('[role=alert]').is_visible()
+    assert page.locator('textarea').input_value() == marker
+    assert card.count() == 0
+    assert not errors, errors
+    assert not any(marker in str(request) for request in requests)
+    profile.close()
+
+
+if __name__ == '__main__':
+    with ThreadingHTTPServer(('127.0.0.1', 0), partial(Quiet, directory=ROOT)) as server:
+        Thread(target=server.serve_forever, daemon=True).start()
+        with sync_playwright() as pw:
+            browser = pw.chromium.launch(executable_path=os.getenv('CHROME'))
+            exercise(browser, f'http://127.0.0.1:{server.server_port}/')
+            browser.close()
+        server.shutdown()
+    print('Local notes, reload, editing, completion, deletion, storage failure and profile isolation passed.')

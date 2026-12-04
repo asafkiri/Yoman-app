@@ -6,7 +6,7 @@
    content/products.json holds the product data, a folder of reference data from the partners' product booklet, each item
    with its picture from the booklet (content/products/) and a link to its page at the maker.
    The site has no lessons: only the questions with their short answers, the documents, the product data and the drawings.
-   Addresses: #/ home, #/defense every question on one page,
+   Addresses: #/ home, #/notes project follow-up, #/defense every question on one page,
    #/defense/<subject> and #/defense/<subject>/q<n> the same page at a subject or at one question,
    #/<folder> a folder, with a card for each of its documents, #/<folder>/<document> a document on a page of its own,
    and #/<folder>/<document>/<n> the same page at its page n,
@@ -129,6 +129,7 @@
   /* ---------- icons: small line drawings in the color of the text around them */
 
   const ICONS = {
+    checklist: '<rect x="4" y="4" width="16" height="18" rx="2"/><rect x="9" y="2" width="6" height="4" rx="1" fill="var(--surface)"/><path d="m7 11 1.3 1.3L11 9m2 2h4M7 17l1.3 1.3L11 15m2 2h4"/>',
     forward: '<path d="M15 5l-7 7 7 7"/>',
     home: '<path d="M3.5 11 12 4l8.5 7"/><path d="M6 9.5V20h4.5v-5.5h3V20H18V9.5"/>',
     calendar: '<rect x="4" y="5.5" width="16" height="14.5" rx="2.5"/><path d="M4 10.5h16M8.5 3.5v4M15.5 3.5v4"/>',
@@ -247,8 +248,9 @@
           </div>
         </section>` : ''}
         <section class="home-apart" aria-labelledby="prep-heading">
-          <h2 id="prep-heading">שאלות ונתוני עזר</h2>
+          <h2 id="prep-heading">הכנה להגנה, נתוני עזר ומעקב</h2>
           <div class="folder-grid">
+            ${folderTile('#/notes', 'amber', icon('checklist'), 'מעקב אחר שינויים', 'הערות ומשימות', ProjectNotes.summary())}
             ${folderTile('#/defense', 'purple', icon('mic'), 'שאלות להגנה', 'תרגול להגנה על הפרויקט',
               `${count(total, 'שאלה אחת', 'שאלות')} עם תשובות, ${subjects.length === 1 ? 'בנושא אחד' : `ב־${subjects.length} נושאים`}`)}
             ${folderTile('#/products', 'teal', icon('box'), 'נתוני עזר', products.title,
@@ -308,6 +310,15 @@
     renderMath(app);
     isolateNumbers(app);
     goToPlace(place);
+  }
+
+  // Only the folder itself is searchable site-wide. Note text stays in the local view.
+  function showNotes() {
+    onPage = 'notes';
+    setTitle('הערות ומשימות');
+    setChrome('other', { href: '#/', label: 'חזרה לדף הבית' });
+    ProjectNotes.show(app, icon('checklist'));
+    window.scrollTo(0, 0);
   }
 
   /* ---------- the document folders: each document on a page of its own, page by page, as in the partners' file */
@@ -911,6 +922,8 @@
         ...(findIn(normalize('ספר הפרויקט פרויקט גמר וורד וארד word docx pdf הורדה שער'),q) ? [{href:'#/book', term:'ספר הפרויקט',snippet:'',where:'Word · PDF'}] : []),
         ...chapters.flatMap(([title],i) => findIn(normalize(title),q) ? [{href:'#/book/'+(i+1),term:esc(title),snippet:'',where:'פרק '+(i+1)}] : [])
       ] },
+      { label: 'הערות ומשימות', found: findIn(normalize('הערות ומשימות לפרויקט תזכורות תיקונים מעקב מנחה מרצה'), q)
+        ? [{ href: '#/notes', term: 'הערות ומשימות', snippet: '', where: 'במכשיר הזה בלבד' }] : [] },
       { label: 'שאלות', found: searchQuestions(q) },
       { label: 'מסמכים', found: searchDocuments(q) },
       { label: products.title, found: searchProducts(q) }
@@ -1010,6 +1023,7 @@
       return showNotFound();
     }
     if (!parts.length) return showHome();
+    if (parts[0] === 'notes' && parts.length === 1) return showNotes();
     if (parts[0] === 'book') {
       const n = Number(parts[1] || 0);
       if (parts.length > 2 || !Number.isInteger(n) || n < 0 || n > chapters.length) return showNotFound();
