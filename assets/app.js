@@ -7,8 +7,8 @@
    The site has no lessons: only the questions with their short answers, the documents, the product data and the drawings.
    Addresses: #/ home, #/defense every question on one page,
    #/defense/<subject> and #/defense/<subject>/<n> the same page at a subject or at one question,
-   #/<folder> the documents of a folder, one after another, and #/<folder>/<document> and #/<folder>/<document>/<n>
-   the same page at a document or at its page n,
+   #/<folder> a folder, with a card for each of its documents, #/<folder>/<document> a document on a page of its own,
+   and #/<folder>/<document>/<n> the same page at its page n,
    #/products the product data, and #/products/<n> the same page at one item. */
 (function () {
   'use strict';
@@ -27,7 +27,7 @@
   let pages = [];         // every page of every document, folded for search
   let products = null;    // {title, booklet, products: [{kind, model, codes, qty, unit, feed, check, notes, spec, final, source}]}
   let items = [];         // every product, folded for search
-  let onPage = null;      // "defense", "products" or "folder/<folder>" while that page is on screen
+  let onPage = null;      // "defense", "products", "folder/<folder>" or "doc/<folder>/<document>" while that page is on screen
 
   /* ---------- small helpers */
 
@@ -280,17 +280,20 @@
     goToPlace(place);
   }
 
-  /* ---------- the document folders: each document page by page, as in the partners' file */
+  /* ---------- the document folders: each document on a page of its own, page by page, as in the partners' file */
 
   const ZOOMS = [1, 1.25, 1.5, 2, 2.5, 3, 4];
   const MOST = 1.5;            // pixels a point at most when the page fits the screen: an A4 page is up to 893px wide
   let zoom = 1;                // times the width that fits
-  let zoomFolder = null;       // the folder the zoom was set in; another folder starts fitted
+  let zoomDoc = null;          // the document the zoom was set in; another document starts fitted
   let pageWatch = null;        // loads the pages that come near the screen
   const sheets = new Map();    // file name: the promise of its SVG
 
   const pageCount = f => f.docs.reduce((sum, d) => sum + d.pages.length, 0);
   const pageLabel = (d, p, n) => `${d.title}, עמוד ${n} מתוך ${d.pages.length}${p.title ? `: ${p.title}` : ''}`;
+  const docLink = (f, d, n) => `#/${esc(f.id)}/${esc(d.id)}${n ? '/' + n : ''}`;
+  const docChips = d => [...d.meta, count(d.pages.length, 'עמוד אחד', 'עמודים')].map(m => `<span class="chip">${esc(m)}</span>`).join('');
+  const docNum = (f, i) => `מסמך ${i + 1} מתוך ${f.docs.length}`;
 
   // pages in a row with one title make one link: "עמ׳ 1–5 טבלה 3.1"
   function pageGroups(d) {
@@ -303,26 +306,59 @@
     return groups.filter(g => g.title);
   }
 
-  // the documents of a folder, one after another; place: the id to show, or nothing for the top of the page
-  function showFolder(f, place) {
-    setTitle(f.title);
-    if (onPage === `folder/${f.id}` && document.getElementById('folder-top')) { goToPlace(place); return; }
+  // a folder: a card for each document, with its first page, that opens the document on a page of its own
+  function showFolder(f) {
     onPage = `folder/${f.id}`;
-    if (zoomFolder !== f.id) zoom = 1;
-    zoomFolder = f.id;
-    setChrome('docs', { href: '#/', label: 'חזרה לדף הבית' });
-    const link = (d, n) => `#/${esc(f.id)}/${esc(d.id)}${n ? '/' + n : ''}`;
+    setTitle(f.title);
+    setChrome('other', { href: '#/', label: 'חזרה לדף הבית' });
     app.innerHTML = `
-      <header class="page-head topic-head doc-narrow" id="folder-top" style="--accent: var(--${esc(f.color)})">
+      <header class="page-head topic-head" id="folder-top" style="--accent: var(--${esc(f.color)})">
         <span class="topic-icon" aria-hidden="true">${icon(ICONS[f.icon] ? f.icon : 'file')}</span>
         <div>
           <h1 tabindex="-1">${esc(f.title)}</h1>
           <p class="muted">${count(f.docs.length, 'מסמך אחד', 'מסמכים')} · ${count(pageCount(f), 'עמוד אחד', 'עמודים')}</p>
         </div>
       </header>
-      ${f.docs.length > 1 ? `<nav class="doc-narrow doc-jump" aria-label="המסמכים בתיקייה">
-        <ol>${f.docs.map(d => `<li><a href="${link(d)}">${esc(d.title)}</a></li>`).join('')}</ol>
-      </nav>` : ''}
+      <ol class="doc-list" style="--doc-ink: var(--${esc(f.color)}); --doc-tint: var(--${esc(f.color)}-bg)">${f.docs.map((d, i) => `
+        <li><a class="card doc-card" href="${docLink(f, d)}">
+          <span class="doc-thumb" aria-hidden="true"><span class="thumb-paper" data-file="${esc(d.pages[0].file)}" style="aspect-ratio: ${d.pages[0].w} / ${d.pages[0].h}"></span></span>
+          <span class="doc-card-text">
+            ${f.docs.length > 1 ? `<small class="doc-card-num">${docNum(f, i)}</small>` : ''}
+            <strong class="doc-card-title">${esc(d.title)}</strong>
+            <span class="chips">${docChips(d)}</span>
+            <span class="doc-card-summary">${esc(d.summary)}</span>
+          </span>
+          ${icon('forward', 'doc-card-arrow')}
+        </a></li>`).join('')}
+      </ol>`;
+    isolateNumbers(app);
+    app.querySelectorAll('.thumb-paper').forEach(drawPage);
+    window.scrollTo(0, 0);
+  }
+
+  // a document on a page of its own: its head, its pages, and the documents before and after it in the folder;
+  // place: the id to show, or nothing for the top of the page
+  function showDocument(f, d, place) {
+    setTitle(d.title);
+    if (onPage === `doc/${f.id}/${d.id}` && document.getElementById('doc-top')) { goToPlace(place); return; }
+    onPage = `doc/${f.id}/${d.id}`;
+    if (zoomDoc !== d.id) zoom = 1;
+    zoomDoc = d.id;
+    setChrome('docs', { href: `#/${esc(f.id)}`, label: `חזרה לתיקייה ${f.title}` });
+    const i = f.docs.indexOf(d), prev = f.docs[i - 1], next = f.docs[i + 1];
+    const groups = d.pages.length > 1 ? pageGroups(d) : [];
+    app.innerHTML = `
+      <header class="lesson-head doc-head doc-narrow" id="doc-top">
+        <p class="lesson-kicker"><a href="#/${esc(f.id)}">${esc(f.title)}</a>${f.docs.length > 1 ? ` · ${docNum(f, i)}` : ''}</p>
+        <h1 tabindex="-1">${esc(d.title)}</h1>
+        <p class="chips head-chips">${docChips(d)}</p>
+      </header>
+      <div class="doc-narrow doc-intro">
+        <p class="doc-summary">${esc(d.summary)}</p>
+        ${groups.length ? `<ul class="page-links">${groups.map(g => `
+          <li><a href="${docLink(f, d, g.from)}"><span class="pl-num">${g.from === g.to ? `עמ׳ ${g.from}` : `עמ׳ ${g.from}–${g.to}`}</span>${esc(g.title)}</a></li>`).join('')}
+        </ul>` : ''}
+      </div>
       <div class="doc-tools" role="toolbar" aria-label="תצוגת העמודים">
         <p class="doc-where"><span class="dw-doc"></span><span class="dw-page"></span></p>
         <div class="zoom">
@@ -331,23 +367,18 @@
           <button type="button" class="icon-btn" data-zoom="in" aria-label="הגדלה" title="הגדלה">${icon('plus')}</button>
         </div>
       </div>
-      ${f.docs.map(d => `
-        <section class="doc" id="d-${esc(d.id)}" aria-labelledby="dh-${esc(d.id)}">
-          <div class="doc-narrow doc-title">
-            <h2 id="dh-${esc(d.id)}">${esc(d.title)}</h2>
-            <p class="chips">${[...d.meta, count(d.pages.length, 'עמוד אחד', 'עמודים')].map(m => `<span class="chip">${esc(m)}</span>`).join('')}</p>
-            <p class="doc-summary">${esc(d.summary)}</p>
-            ${d.pages.length > 1 && pageGroups(d).length ? `<ul class="page-links">${pageGroups(d).map(g => `
-              <li><a href="${link(d, g.from)}"><span class="pl-num">${g.from === g.to ? `עמ׳ ${g.from}` : `עמ׳ ${g.from}–${g.to}`}</span>${esc(g.title)}</a></li>`).join('')}
-            </ul>` : ''}
-          </div>
-          <div class="doc-pages">${d.pages.map((p, k) => `
-            <figure class="doc-page" id="p-${esc(d.id)}-${k + 1}" data-doc="${esc(d.title)}" data-page="עמוד ${k + 1} מתוך ${d.pages.length}">
-              <figcaption>עמוד ${k + 1} מתוך ${d.pages.length}${p.title ? ` · ${esc(p.title)}` : ''}</figcaption>
-              <div class="doc-paper" data-file="${esc(p.file)}" data-w="${p.w}" role="img" aria-label="${esc(pageLabel(d, p, k + 1))}" style="aspect-ratio: ${p.w} / ${p.h}"></div>
-            </figure>`).join('')}
-          </div>
-        </section>`).join('')}`;
+      <div class="doc-pages">${d.pages.map((p, k) => `
+        <figure class="doc-page" id="p-${esc(d.id)}-${k + 1}" data-doc="${esc(d.title)}" data-page="עמוד ${k + 1} מתוך ${d.pages.length}">
+          <figcaption>עמוד ${k + 1} מתוך ${d.pages.length}${p.title ? ` · ${esc(p.title)}` : ''}</figcaption>
+          <div class="doc-paper" data-file="${esc(p.file)}" data-w="${p.w}" role="img" aria-label="${esc(pageLabel(d, p, k + 1))}" style="aspect-ratio: ${p.w} / ${p.h}"></div>
+        </figure>`).join('')}
+      </div>
+      <p class="doc-end doc-narrow">סוף המסמך ״${esc(d.title)}״</p>
+      ${prev || next ? `<nav class="lesson-nav doc-narrow" aria-label="המסמכים האחרים בתיקייה">
+        ${prev ? `<a class="card nav-card prev" href="${docLink(f, prev)}"><span class="nc-dir">${icon('back')}המסמך הקודם</span><span class="nc-title">${esc(prev.title)}</span></a>` : ''}
+        ${next ? `<a class="card nav-card next" href="${docLink(f, next)}"><span class="nc-dir">המסמך הבא${icon('forward')}</span><span class="nc-title">${esc(next.title)}</span></a>` : ''}
+      </nav>` : ''}
+      <p class="to-list doc-narrow"><a href="#/${esc(f.id)}">${f.docs.length > 1 ? `לכל המסמכים בתיקייה ״${esc(f.title)}״` : `לתיקייה ״${esc(f.title)}״`}</a></p>`;
     isolateNumbers(app);
     app.querySelector('.doc-tools').addEventListener('click', onZoom);
     layoutPages();
@@ -748,13 +779,13 @@
     if (!parts.length) return showHome();
     const folder = folders.find(f => f.id === parts[0]);
     if (folder) {
-      if (parts.length === 1) return showFolder(folder, null);
+      if (parts.length === 1) return showFolder(folder);
       const d = folder.docs.find(x => x.id === parts[1]);
       if (!d || parts.length > 3) return showNotFound();
-      if (parts.length === 2) return showFolder(folder, `d-${d.id}`);
+      if (parts.length === 2) return showDocument(folder, d, null);
       const n = Number(parts[2]);
       if (!Number.isInteger(n) || n < 1 || n > d.pages.length) return showNotFound();
-      return showFolder(folder, `p-${d.id}-${n}`);
+      return showDocument(folder, d, `p-${d.id}-${n}`);
     }
     if (parts[0] === 'products') {
       if (parts.length === 1) return showProducts(null);

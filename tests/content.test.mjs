@@ -161,7 +161,8 @@ test('document pages: one SVG for each page, drawn in the site, with nothing fro
         assert.doesNotMatch(svg, /<(image|img|use|foreignObject|script|style|a|iframe)\b/i, `${at}: only shapes and text`);
         assert.doesNotMatch(svg, /\s(href|xlink:href|style|on\w+)=/i, `${at}: no links, styles or scripts in attributes`);
         assert.doesNotMatch(svg, /url\((?!#)/, `${at}: nothing from outside the page`);
-        // the pages of a folder are on one page of the site: each id starts with the page's own name
+        // pages share a page of the site (the pages of a document, and the first pages on a folder's cards):
+        // each id starts with the page's own name
         for (const [, id] of svg.matchAll(/\sid="([^"]*)"/g)) assert.ok(id.startsWith(p.file.replace(/\.svg$/, '-')), `${at}: id ${id}`);
         for (const [, cls] of svg.matchAll(/<text class="([^"]*)"/g)) assert.ok(['b', 'i', 'h', 'hb'].includes(cls), `${at}: font class ${cls}`);
         assert.deepEqual(invisible(svg), [], `${at}: invisible format characters`);
