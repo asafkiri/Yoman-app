@@ -178,7 +178,18 @@ test('fonts: every font the styles name is in assets/fonts, with its license', (
       assert.ok(existsSync(new URL(url, new URL(css, root))), `${css}: ${url}`);
     }
   }
-  for (const license of ['OFL.txt', 'LICENSE-DejaVu.txt', 'LICENSE-Liberation.txt']) assert.ok(existsSync(new URL(`assets/fonts/${license}`, root)), license);
+  for (const license of ['OFL.txt', 'LICENSE-Plex.txt', 'LICENSE-DejaVu.txt', 'LICENSE-Liberation.txt']) assert.ok(existsSync(new URL(`assets/fonts/${license}`, root)), license);
+});
+
+// a drawing page draws its A4 picture with its own fonts, so they are the site's own files, as is everything it loads
+test('the drawing pages load everything from the site, fonts included', () => {
+  for (const d of catalog.drawings || []) {
+    const html = read(d.file);
+    assert.doesNotMatch(html, /<(?:link|script|img)\b[^>]*\b(?:href|src)="(?:https?:)?\/\//i, `${d.file}: nothing from outside`);
+    const css = [...html.matchAll(/<style>([\s\S]*?)<\/style>/g)].map(m => m[1]).join('\n');
+    assert.doesNotMatch(css, /@import/, `${d.file}: no outside styles`);
+    for (const [, url] of css.matchAll(/url\("?([^")]+)"?\)/g)) assert.ok(existsSync(new URL(url, new URL(d.file, root))), `${d.file}: ${url}`);
+  }
 });
 
 test('links land', () => {
@@ -210,14 +221,20 @@ test('formulas: every piece of TeX renders', () => {
   }
 });
 
-// the content is prepared inside the site; visitors neither upload files nor download them
-const PAGES = ['index.html', 'assets/app.js', QUESTIONS, DOCUMENTS, PRODUCTS, ...(catalog.drawings || []).map(d => d.file)];
+// the content is prepared inside the site; visitors upload nothing, and the one thing to save is a picture of a page
+// that the site draws itself, on an A4 sheet (the partners asked for it, to print)
+const PAGES = ['index.html', 'assets/app.js', 'assets/pictures.js', QUESTIONS, DOCUMENTS, PRODUCTS, ...(catalog.drawings || []).map(d => d.file)];
 
-test('the site has no file uploads and no file downloads', () => {
+test('the site has no file uploads, and saves only the pictures it draws', () => {
   for (const page of PAGES) {
     const source = withoutComments(read(page));
     assert.doesNotMatch(source, /type=["']?file\b/i, `${page}: no file input`);
-    assert.doesNotMatch(source, /\bdownload\b\s*=|href="[^"]*\.(pdf|docx?|xlsx?|dwg|zip)"/i, `${page}: no file to download`);
+    assert.doesNotMatch(source, /href="[^"]*\.(pdf|docx?|xlsx?|dwg|zip|png|jpe?g)"/i, `${page}: no link to a file`);
+    assert.doesNotMatch(source, /<a\b[^>]*\sdownload\b/i, `${page}: no download link in the markup`);
+    // a download is a picture the page made a moment before: a blob, never a file from the server
+    for (const m of source.matchAll(/\.download\s*=/g)) {
+      assert.match(source.slice(Math.max(0, m.index - 200), m.index), /URL\.createObjectURL\(/, `${page}: a download is a picture the page made`);
+    }
   }
 });
 

@@ -141,7 +141,9 @@
     bolt: '<path d="M13.5 3 5.5 13.5h6l-1 7.5 8-10.5h-6z"/>',
     table: '<rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M3.5 9.5h17M3.5 14.5h17M9.5 9.5v10"/>',
     plus: '<path d="M12 5.5v13M5.5 12h13"/>',
-    minus: '<path d="M5.5 12h13"/>'
+    minus: '<path d="M5.5 12h13"/>',
+    download: '<path d="M12 4v11M7.5 10.5 12 15l4.5-4.5"/><path d="M4.5 15.5v4h15v-4"/>',
+    printer: '<path d="M7 9V4h10v5"/><rect x="3.5" y="9" width="17" height="8" rx="2"/><path d="M7 14h10v6H7z"/>'
   };
   const icon = (name, cls) => `<svg class="ico${cls ? ' ' + cls : ''}" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${ICONS[name]}</svg>`;
 
@@ -151,6 +153,7 @@
   function setChrome(page, back) {
     document.body.dataset.page = page;
     if (page !== 'docs' && pageWatch) { pageWatch.disconnect(); pageWatch = null; }
+    if (page !== 'docs') printSheet(null);
     backBtn.hidden = !back;
     if (back) {
       backBtn.setAttribute('href', back.href);
@@ -289,10 +292,24 @@
   let pageWatch = null;        // loads the pages that come near the screen
   const sheets = new Map();    // file name: the promise of its SVG
 
+  // Every page stands on an A4 sheet, portrait or landscape as in the file: on the screen, in print and in a saved
+  // picture. A page of another size is scaled to the sheet and nothing else changes (the power table's file is A3).
+  const A4 = [595.28, 841.89];   // points
+  const PAPERS = { A0: [2383.94, 3370.39], A1: [1683.78, 2383.94], A2: [1190.55, 1683.78], A3: [841.89, 1190.55], A4, A5: [419.53, 595.28] };
+  const wide = p => p.w > p.h;
+  const sheetOf = p => (wide(p) ? { w: A4[1], h: A4[0] } : { w: A4[0], h: A4[1] });
+  const mm = pt => Math.round(pt / 72 * 25.4);
+  // the paper of the file itself: "A3", or its size in millimetres
+  function paperOf(p) {
+    const short = Math.min(p.w, p.h), long = Math.max(p.w, p.h);
+    return Object.keys(PAPERS).find(k => Math.abs(PAPERS[k][0] - short) < 2 && Math.abs(PAPERS[k][1] - long) < 2) || `${mm(p.w)}×${mm(p.h)} מ״מ`;
+  }
+  const sheetName = d => (d.pages.every(p => wide(p) === wide(d.pages[0])) ? `A4 ${wide(d.pages[0]) ? 'לרוחב' : 'לאורך'}` : 'A4');
+
   const pageCount = f => f.docs.reduce((sum, d) => sum + d.pages.length, 0);
   const pageLabel = (d, p, n) => `${d.title}, עמוד ${n} מתוך ${d.pages.length}${p.title ? `: ${p.title}` : ''}`;
   const docLink = (f, d, n) => `#/${esc(f.id)}/${esc(d.id)}${n ? '/' + n : ''}`;
-  const docChips = d => [...d.meta, count(d.pages.length, 'עמוד אחד', 'עמודים')].map(m => `<span class="chip">${esc(m)}</span>`).join('');
+  const docChips = d => [...d.meta, sheetName(d), count(d.pages.length, 'עמוד אחד', 'עמודים')].map(m => `<span class="chip">${esc(m)}</span>`).join('');
   const docNum = (f, i) => `מסמך ${i + 1} מתוך ${f.docs.length}`;
 
   // pages in a row with one title make one link: "עמ׳ 1–5 טבלה 3.1"
@@ -321,7 +338,7 @@
       </header>
       <ol class="doc-list" style="--doc-ink: var(--${esc(f.color)}); --doc-tint: var(--${esc(f.color)}-bg)">${f.docs.map((d, i) => `
         <li><a class="card doc-card" href="${docLink(f, d)}">
-          <span class="doc-thumb" aria-hidden="true"><span class="thumb-paper" data-file="${esc(d.pages[0].file)}" style="aspect-ratio: ${d.pages[0].w} / ${d.pages[0].h}"></span></span>
+          <span class="doc-thumb" aria-hidden="true"><span class="thumb-paper" data-file="${esc(d.pages[0].file)}" style="aspect-ratio: ${sheetOf(d.pages[0]).w} / ${sheetOf(d.pages[0]).h}"></span></span>
           <span class="doc-card-text">
             ${f.docs.length > 1 ? `<small class="doc-card-num">${docNum(f, i)}</small>` : ''}
             <strong class="doc-card-title">${esc(d.title)}</strong>
@@ -347,6 +364,8 @@
     setChrome('docs', { href: `#/${esc(f.id)}`, label: `חזרה לתיקייה ${f.title}` });
     const i = f.docs.indexOf(d), prev = f.docs[i - 1], next = f.docs[i + 1];
     const groups = d.pages.length > 1 ? pageGroups(d) : [];
+    const N = d.pages.length, other = d.pages.filter(p => paperOf(p) !== 'A4');
+    const papers = [...new Set(other.map(p => `${paperOf(p)} (${mm(p.w)}×${mm(p.h)} מ״מ)`))];
     app.innerHTML = `
       <header class="lesson-head doc-head doc-narrow" id="doc-top">
         <p class="lesson-kicker"><a href="#/${esc(f.id)}">${esc(f.title)}</a>${f.docs.length > 1 ? ` · ${docNum(f, i)}` : ''}</p>
@@ -358,6 +377,11 @@
         ${groups.length ? `<ul class="page-links">${groups.map(g => `
           <li><a href="${docLink(f, d, g.from)}"><span class="pl-num">${g.from === g.to ? `עמ׳ ${g.from}` : `עמ׳ ${g.from}–${g.to}`}</span>${esc(g.title)}</a></li>`).join('')}
         </ul>` : ''}
+        ${papers.length ? `<p class="doc-note">${icon('alert')}<span>בקובץ ${N === 1 ? 'העמוד' : 'העמודים'} בגודל ${papers.map(esc).join(', ')}. כאן, בהדפסה ובתמונות ${N === 1 ? 'הוא מוקטן' : 'הם מוקטנים'} לדף ${sheetName(d)}, בלי שום שינוי בתוכן.</span></p>` : ''}
+        <div class="doc-actions">
+          <button type="button" class="btn" data-act="print">${icon('printer')}<span class="btn-text">הדפסה על A4</span></button>
+          <button type="button" class="btn ghost" data-act="save" data-pages="all">${icon('download')}<span class="btn-text">${N > 1 ? `שמירת ${N} העמודים כתמונות A4` : 'שמירה כתמונת A4'}</span></button>
+        </div>
       </div>
       <div class="doc-tools" role="toolbar" aria-label="תצוגת העמודים">
         <p class="doc-where"><span class="dw-doc"></span><span class="dw-page"></span></p>
@@ -368,9 +392,10 @@
         </div>
       </div>
       <div class="doc-pages">${d.pages.map((p, k) => `
-        <figure class="doc-page" id="p-${esc(d.id)}-${k + 1}" data-doc="${esc(d.title)}" data-page="עמוד ${k + 1} מתוך ${d.pages.length}">
-          <figcaption>עמוד ${k + 1} מתוך ${d.pages.length}${p.title ? ` · ${esc(p.title)}` : ''}</figcaption>
-          <div class="doc-paper" data-file="${esc(p.file)}" data-w="${p.w}" role="img" aria-label="${esc(pageLabel(d, p, k + 1))}" style="aspect-ratio: ${p.w} / ${p.h}"></div>
+        <figure class="doc-page ${wide(p) ? 'landscape' : 'portrait'}" id="p-${esc(d.id)}-${k + 1}" data-doc="${esc(d.title)}" data-page="עמוד ${k + 1} מתוך ${N}">
+          <figcaption><span>עמוד ${k + 1} מתוך ${N}${p.title ? ` · ${esc(p.title)}` : ''}</span>${N > 1 ? `
+            <button type="button" class="save-page" data-act="save" data-pages="${k + 1}" aria-label="שמירת עמוד ${k + 1} כתמונת A4">${icon('download')}<span class="btn-text">שמירה כתמונה</span></button>` : ''}</figcaption>
+          <div class="doc-paper" data-file="${esc(p.file)}" data-w="${sheetOf(p).w}" role="img" aria-label="${esc(pageLabel(d, p, k + 1))}" style="aspect-ratio: ${sheetOf(p).w} / ${sheetOf(p).h}"></div>
         </figure>`).join('')}
       </div>
       <p class="doc-end doc-narrow">סוף המסמך ״${esc(d.title)}״</p>
@@ -381,10 +406,15 @@
       <p class="to-list doc-narrow"><a href="#/${esc(f.id)}">${f.docs.length > 1 ? `לכל המסמכים בתיקייה ״${esc(f.title)}״` : `לתיקייה ״${esc(f.title)}״`}</a></p>`;
     isolateNumbers(app);
     app.querySelector('.doc-tools').addEventListener('click', onZoom);
+    for (const part of app.querySelectorAll('.doc-intro, .doc-pages')) part.addEventListener('click', e => onAct(e, d));
+    printSheet(d);
     layoutPages();
     watchPages();
     goToPlace(place);
     showWhere();
+    // the other pages follow soon, so that printing from the browser's own menu has them all
+    const all = [...app.querySelectorAll('.doc-paper')];
+    setTimeout(() => all.forEach(page => { if (page.isConnected) drawPage(page); }), 1500);
   }
 
   // every page as wide as the screen allows, up to MOST pixels a point, times the zoom
@@ -459,15 +489,97 @@
     }, { rootMargin: '1500px 0px' });
     app.querySelectorAll('.doc-paper').forEach(page => pageWatch.observe(page));
   }
+  function sheetText(file) {
+    if (!sheets.has(file)) {
+      sheets.set(file, get(`content/documents/${encodeURIComponent(file)}`, 'text').catch(e => { sheets.delete(file); throw e; }));
+    }
+    return sheets.get(file);
+  }
+  // draws a page once; the promise settles when it is on the screen
   function drawPage(page) {
-    const file = page.dataset.file;
-    if (!sheets.has(file)) sheets.set(file, get(`content/documents/${encodeURIComponent(file)}`, 'text'));
-    sheets.get(file)
-      .then(svg => { if (page.isConnected) page.innerHTML = svg; })
-      .catch(() => {
-        sheets.delete(file);
-        if (page.isConnected) page.innerHTML = '<p class="doc-error">לא הצלחתי לטעון את העמוד. כדאי לבדוק את החיבור לאינטרנט ולרענן את הדף.</p>';
-      });
+    if (!page.drawn) {
+      page.drawn = sheetText(page.dataset.file)
+        .then(svg => { if (page.isConnected) page.innerHTML = svg; })
+        .catch(() => {
+          page.drawn = null;
+          if (page.isConnected) page.innerHTML = '<p class="doc-error">לא הצלחתי לטעון את העמוד. כדאי לבדוק את החיבור לאינטרנט ולרענן את הדף.</p>';
+        });
+    }
+    return page.drawn;
+  }
+
+  /* ---------- print and save: each page on an A4 sheet */
+
+  // the paper of the document's print: an A4 sheet a page, portrait or landscape like its first page (project.css, @media print)
+  let pageRule = null;
+  function printSheet(d) {
+    if (!pageRule) { pageRule = document.createElement('style'); document.head.append(pageRule); }
+    pageRule.textContent = d ? `@page { size: A4 ${wide(d.pages[0]) ? 'landscape' : 'portrait'}; margin: 0; }` : '';
+  }
+  window.addEventListener('beforeprint', () => app.querySelectorAll('.doc-paper').forEach(drawPage));
+
+  function onAct(e, d) {
+    const b = e.target.closest('button[data-act]');
+    if (!b || b.disabled) return;
+    if (b.dataset.act === 'print') printDocument(b);
+    else savePages(b, d, b.dataset.pages === 'all' ? d.pages.map((_, k) => k + 1) : [Number(b.dataset.pages)]);
+  }
+  function label(b, text) {
+    const span = b.querySelector('.btn-text');
+    if (b.dataset.label === undefined) b.dataset.label = span.textContent;
+    span.textContent = text === undefined ? b.dataset.label : text;
+  }
+
+  async function printDocument(b) {
+    b.disabled = true;
+    label(b, 'מכין להדפסה…');
+    try {
+      await Promise.all([...app.querySelectorAll('.doc-paper')].map(drawPage));
+      await document.fonts.ready;
+      window.print();
+    } finally {
+      b.disabled = false;
+      label(b);
+    }
+  }
+
+  // A picture of a page: the page's own SVG on an A4 sheet of 300 dots an inch (assets/pictures.js), with its fonts
+  // inside it, since a picture cannot load fonts of its own
+  const FACES = [['sheet-sans', 'Sheet Sans', 400, 'normal'], ['sheet-sans-bold', 'Sheet Sans', 700, 'normal'],
+    ['sheet-sans-oblique', 'Sheet Sans', 400, 'italic'], ['sheet-grotesk', 'Sheet Grotesk', 400, 'normal'],
+    ['sheet-grotesk-bold', 'Sheet Grotesk', 700, 'normal']];
+  // the same as .paper text in project.css
+  const PAPER_CSS = 'text{font-family:"Sheet Sans";font-weight:400;font-style:normal;direction:ltr;unicode-bidi:bidi-override;'
+    + 'font-kerning:none;font-variant-ligatures:none}.b{font-weight:700}.i{font-style:italic}.h{font-family:"Sheet Grotesk"}'
+    + '.hb{font-family:"Sheet Grotesk";font-weight:700}';
+  const dataUrl = blob => new Promise((ok, fail) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = fail; r.readAsDataURL(blob); });
+  let pictureCss = null;
+  function fontsInside() {
+    if (!pictureCss) {
+      pictureCss = Promise.all(FACES.map(([file, family, weight, style]) => get(`assets/fonts/${file}.woff2`, 'blob').then(dataUrl)
+        .then(url => `@font-face{font-family:"${family}";font-weight:${weight};font-style:${style};src:url("${url}") format("woff2")}`)))
+        .then(rules => rules.join('') + PAPER_CSS)
+        .catch(e => { pictureCss = null; throw e; });
+    }
+    return pictureCss;
+  }
+  async function pagePicture(p) {
+    const s = sheetOf(p);
+    const W = Math.round(s.w / 72 * pictures.DPI), H = Math.round(s.h / 72 * pictures.DPI);
+    const [svg, css] = await Promise.all([sheetText(p.file), fontsInside()]);
+    return pictures.png(svg.replace(/^<svg /, `<svg width="${W}" height="${H}" `).replace(/^(<svg[^>]*>)/, `$1<style>${css}</style>`), W, H);
+  }
+  const pictureName = (d, n) => `${d.title.replace(/[\\/:*?"<>|]+/g, '-')}${d.pages.length > 1 ? ` - עמוד ${n}` : ''}.png`;
+
+  function savePages(b, d, list) {
+    pictures.save(b, async say => {
+      const files = [];
+      for (const n of list) {
+        say(list.length > 1 ? `מכין תמונה ${files.length + 1} מתוך ${list.length}…` : 'מכין את התמונה…');
+        files.push(new File([await pagePicture(d.pages[n - 1])], pictureName(d, n), { type: 'image/png' }));
+      }
+      return files;
+    }, text => label(b, text));
   }
 
   let whereSoon = false, lastWidth = window.innerWidth;

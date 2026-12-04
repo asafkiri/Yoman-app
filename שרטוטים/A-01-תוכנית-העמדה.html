@@ -7,11 +7,10 @@
 <meta name="description" content="פרויקט גמר הנדסאי חשמל: תוכנית העמדה מוצעת לאולם אירועים באשדוד – מידות, חללים ומיקום עקרוני של לוחות.">
 <meta name="theme-color" content="#12294a">
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script defer src="../assets/pictures.js"></script>
 <style>
-/* the site's own font for the page (assets/fonts, SIL Open Font License); the plan keeps the font its labels were placed with */
+/* the site's own font for the page, and the font the plan's labels were placed with, IBM Plex Sans Hebrew as IBM ships it
+   (assets/fonts, SIL Open Font License: OFL.txt, LICENSE-Plex.txt) */
 @font-face {
   font-family: "Rubik"; font-style: normal; font-weight: 300 900; font-display: swap;
   src: url("../assets/fonts/rubik-hebrew-wght-normal.woff2") format("woff2");
@@ -21,6 +20,14 @@
   font-family: "Rubik"; font-style: normal; font-weight: 300 900; font-display: swap;
   src: url("../assets/fonts/rubik-latin-wght-normal.woff2") format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "IBM Plex Sans Hebrew"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url("../assets/fonts/IBMPlexSansHebrew-Regular.woff2") format("woff2");
+}
+@font-face {
+  font-family: "IBM Plex Sans Hebrew"; font-style: normal; font-weight: 700; font-display: swap;
+  src: url("../assets/fonts/IBMPlexSansHebrew-Bold.woff2") format("woff2");
 }
 :root {
   color-scheme: light;
@@ -62,15 +69,17 @@ h1 { margin: 2px 0 0; font-size: 26px; line-height: 1.2; color: var(--blue); fon
 
 /* ── פריסה ── */
 .layout { display: grid; grid-template-columns: 340px minmax(0, 1fr); grid-template-areas: "data sheet"; gap: 14px; padding: 14px; }
-.sheet { grid-area: sheet; background: #fff; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; min-width: 0; }
+.sheet { grid-area: sheet; background: #fff; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; min-width: 0; height: calc(100vh - 210px); min-height: 520px; }  /* הפס העליון והכותרת נכנסים במסך */
 .data { grid-area: data; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; font-size: 14px; align-self: start; max-height: calc(100vh - 150px); overflow: auto; position: sticky; top: 14px; }
 
 /* ── סרגל כלים ── */
 .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 8px 12px; border-bottom: 1px solid var(--line); background: #fbfcfd; }
-.zoom { display: flex; gap: 4px; }
-.zoom button { font: inherit; font-size: 15px; min-width: 36px; height: 34px; padding: 0 10px; border: 1px solid var(--line); background: #fff; color: var(--ink); border-radius: 8px; cursor: pointer; }
-.zoom button:hover { border-color: #9fb3cc; }
-.zoom button:focus-visible, .layers input:focus-visible + span { outline: 2px solid var(--blue); outline-offset: 2px; }
+.zoom, .acts { display: flex; gap: 4px; }
+.zoom button, .acts button { font: inherit; font-size: 15px; min-width: 36px; height: 34px; padding: 0 10px; border: 1px solid var(--line); background: #fff; color: var(--ink); border-radius: 8px; cursor: pointer; }
+.zoom button:hover, .acts button:hover { border-color: #9fb3cc; }
+.acts button { font-size: 14px; color: var(--blue); font-weight: 600; }
+.acts button:disabled { opacity: .7; cursor: progress; }
+.zoom button:focus-visible, .acts button:focus-visible, .layers input:focus-visible + span { outline: 2px solid var(--blue); outline-offset: 2px; }
 .layers { display: flex; flex-wrap: wrap; gap: 6px; }
 .layers label { position: relative; cursor: pointer; }
 .layers input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
@@ -79,7 +88,7 @@ h1 { margin: 2px 0 0; font-size: 26px; line-height: 1.2; color: var(--blue); fon
 .hint { font-size: 12.5px; color: var(--muted); margin-inline-start: auto; }
 
 /* ── השרטוט ── */
-.viewer { position: relative; height: calc(100vh - 261px); min-height: 460px; background: #fff; }  /* הפס העליון, הכותרת וסרגל הכלים נכנסים במסך */
+.viewer { position: relative; flex: 1 1 0; min-height: 300px; background: #fff; }  /* מה שנשאר אחרי סרגל הכלים, גם כשהוא בשתי שורות */
 #plan { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
 #plan.dragging { cursor: grabbing; }
 #plan * { vector-effect: non-scaling-stroke; }
@@ -108,6 +117,14 @@ h1 { margin: 2px 0 0; font-size: 26px; line-height: 1.2; color: var(--blue); fon
 .sw.feed { height: 0; border-top: 2px dashed #00a2ae; }
 .sw.exit { height: 0; border-top: 2px solid #2b7a62; position: relative; }
 
+/* ── גיליון A4: כך נשמרת התמונה וכך מודפס ── */
+.a4 { padding: 0 14px 14px; }
+.a4-box { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px 20px; }
+.a4 h2 { margin: 0; font-size: 19px; color: var(--blue); }
+.a4 p { margin: 4px 0 14px; font-size: 14px; color: #263b55; }
+.a4-paper { max-width: 1120px; margin: 0 auto; aspect-ratio: 297 / 210; background: #fff; border: 1px solid var(--line); box-shadow: 0 1px 2px rgba(19, 32, 58, .1), 0 6px 20px rgba(19, 32, 58, .1); }
+.a4-paper svg { display: block; width: 100%; height: 100%; }
+
 /* ── תחתית ── */
 .foot { padding: 4px 20px 22px; font-size: 13.5px; color: var(--muted); }
 .foot strong { color: var(--orange); }
@@ -116,17 +133,22 @@ h1 { margin: 2px 0 0; font-size: 26px; line-height: 1.2; color: var(--blue); fon
 @media (max-width: 900px) {
   .layout { grid-template-columns: minmax(0, 1fr); grid-template-areas: "sheet" "data"; padding: 10px; gap: 10px; }
   .data { position: static; max-height: none; }
-  .viewer { height: min(68vh, calc(100vw - 22px)); min-height: 300px; }  /* התוכנית כמעט ריבועית */
+  .sheet { height: auto; min-height: 0; }
+  .viewer { flex: none; height: min(68vh, calc(100vw - 22px)); min-height: 300px; }  /* התוכנית כמעט ריבועית */
   h1 { font-size: 22px; }
   .hint { display: none; }
+  .a4 { padding: 0 10px 10px; }
+  .a4-box { padding: 14px 12px 16px; }
 }
+/* בהדפסה רק גיליון ה־A4, דף אחד לרוחב */
+@page { size: A4 landscape; margin: 0; }
 @media print {
-  body { background: #fff; }
-  .site-bar, .toolbar, .scale-note { display: none; }
-  .layout { display: block; padding: 0; }
-  .viewer { height: 170mm; }
-  .sheet, .data { border: 0; }
-  .data { position: static; max-height: none; }
+  html, body { background: #fff; }
+  body > :not(.a4) { display: none !important; }
+  .a4 { padding: 0; }
+  .a4-box { border: 0; border-radius: 0; padding: 0; }
+  .a4-box > :not(.a4-paper) { display: none; }
+  .a4-paper { width: min(297mm, 100vw); max-width: none; height: auto; margin: 0; border: 0; box-shadow: none; break-inside: avoid; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
 </style>
 </head>
@@ -165,6 +187,10 @@ h1 { margin: 2px 0 0; font-size: 26px; line-height: 1.2; color: var(--blue); fon
         <label title="שולחנות, כיסאות, ברים, חופה, במה, רחבת ריקודים ועצים"><input type="checkbox" data-layer="furniture" checked><span>ריהוט</span></label>
         <label title="ציוד מטבח ושטיפה, מערכות שמע ומסכים, כלים סניטריים וציוד המיזוג על הגג"><input type="checkbox" data-layer="equipment" checked><span>ציוד</span></label>
         <label><input type="checkbox" data-layer="dims" checked><span>מידות</span></label>
+      </div>
+      <div class="acts">
+        <button type="button" id="a4-print">הדפסה על A4</button>
+        <button type="button" id="a4-save">שמירה כתמונת A4</button>
       </div>
       <span class="hint">גלגלת או צביטה להגדלה · גרירה להזזה · ריחוף על חלל מציג את נתוניו</span>
     </div>
@@ -238,6 +264,14 @@ h1 { margin: 2px 0 0; font-size: 26px; line-height: 1.2; color: var(--blue); fon
   </aside>
 </main>
 
+<section class="a4" aria-labelledby="a4-title">
+  <div class="a4-box">
+    <h2 id="a4-title">גיליון A4</h2>
+    <p>כך נשמרת התמונה וכך מודפס הגיליון: התוכנית בקנה מידה 1:500 על A4 לרוחב, ולידה המפתח ונתוני התכנון. במקור זה גיליון A1 בקנה מידה 1:200. השכבות כמו בתוכנית שלמעלה.</p>
+    <div class="a4-paper" id="a4-paper"></div>
+  </div>
+</section>
+
 <footer class="foot">
   <p><strong>תוכנית לימודית מוצעת – אינה תוכנית היתר או תוכנית לביצוע.</strong> מידות ופריסת ציוד: תוכנית העמדה לתיאום עם המנחה.</p>
   <p>גיליון A-01 | 1/1 · גרסה A.8 · <a href="../#/">לאתר הפרויקט: שאלות להגנה</a></p>
@@ -249,7 +283,7 @@ h1 { margin: 2px 0 0; font-size: 26px; line-height: 1.2; color: var(--blue); fon
 const NS = 'http://www.w3.org/2000/svg';
 const PT = 1 / 14.173;            // נקודה אחת על הגיליון = 1/14.173 מ׳ בקנה מידה 1:200
 const HEB = /[֐-׿]/;
-const RLM = '‏';
+const RLM = '\u200f';
 
 const svg = document.getElementById('plan');
 const cam = document.getElementById('cam');
@@ -806,10 +840,231 @@ for (const box of document.querySelectorAll('.layers input')) {
 }
 
 new ResizeObserver(() => { if (!userMoved) fit(); }).observe(svg);
-window.addEventListener('beforeprint', fit);
 fit();
 sizeBoxes();
 document.fonts.ready.then(sizeBoxes);   // אחרי טעינת הגופן רוחב הכיתוב משתנה
+/* ═════════ גיליון A4 ═════════
+   לשמירה כתמונה ולהדפסה: A4 לרוחב. התוכנית בקנה מידה 1:500 (במקור גיליון A1 ב־1:200), וכל מה שעליה מוקטן
+   באותו יחס, גם הכיתוב ועובי הקווים. בטור שלידה, כמו בגיליון: הכותרת, מפתח ונתוני התכנון, והערת התחתית,
+   בגודל הגדול ביותר שנכנס. השכבות כמו בתוכנית שלמעלה. */
+const A4 = { w: 297, h: 210, edge: 8, gap: 6 };            // מ״מ
+const MM_M = 2;                                          // 1:500: מטר הוא 2 מ״מ על הדף
+const PT_MM = 25.4 / 72;
+const PX_M = 0.4 * PT_MM / MM_M;                         // קו של פיקסל (נקודה בגיליון A1), מוקטן ל־40% כמו התוכנית; במטרים
+const MIN_M = 0.25 * PT_MM / MM_M;                       // הקו הדק ביותר על הדף: 0.25 נקודה
+const BASE = new Map(STROKED.map(([e, w, dash]) => [e, [w, dash]]));
+const INK = { blue: '#174f91', orange: '#a66816', text: '#263b55', muted: '#5d6f86', ink: '#13203a', rule: '#d6dde6', row: '#e6ebf0' };
+const UI = 'Rubik, Arial, sans-serif';
+const SHEET_CSS = `.a4-sheet text{font-family:${UI}}.a4-sheet .plan text{font-family:"IBM Plex Sans Hebrew",Arial,sans-serif}`
+  + `.a4-sheet .plan .halo{paint-order:stroke;stroke:#fff;stroke-width:${+(3 * PX_M).toFixed(4)}px;stroke-linejoin:round}`;
+
+// the plan as it is drawn, with the line widths of the sheet and only the layers that are shown
+function planCopy() {
+  const copy = cam.cloneNode(true);
+  const from = cam.querySelectorAll('*'), to = copy.querySelectorAll('*');
+  from.forEach((e, i) => {
+    const stroke = e.getAttribute('stroke');
+    if (!stroke || stroke === 'none') return;
+    const [w, dash] = BASE.get(e) || [+(e.getAttribute('stroke-width') ?? 1), e.getAttribute('stroke-dasharray')];
+    to[i].setAttribute('stroke-width', +Math.max(w * PX_M, stroke === '#fff' ? 0 : MIN_M).toFixed(4));
+    if (dash) to[i].setAttribute('stroke-dasharray', dash.split(/[\s,]+/).map(d => +(d * PX_M).toFixed(4)).join(' '));
+  });
+  for (const box of document.querySelectorAll('.layers input')) if (!box.checked) copy.querySelector('#L-' + box.dataset.layer).remove();
+  copy.querySelectorAll('title').forEach(t => t.remove());
+  copy.querySelectorAll('[id]').forEach(e => e.removeAttribute('id'));
+  copy.removeAttribute('id');
+  copy.removeAttribute('transform');
+  return copy;
+}
+
+// the key and the planning data, as they are in the panel beside the plan
+const words = n => n.textContent.trim().replace(/\s+/g, ' ');
+const DATA = [...document.querySelectorAll('.data > *')].flatMap(e => {
+  if (e.tagName === 'H2' || e.tagName === 'H3') return [{ kind: e.tagName, text: words(e), fill: e.classList.contains('orange') ? INK.orange : INK.blue }];
+  if (e.tagName === 'P') {
+    const ltr = e.children.length === 1 && e.children[0].dir === 'ltr' && words(e.children[0]) === words(e);
+    return [{ kind: 'P', text: words(e), note: e.classList.contains('note'), ltr }];
+  }
+  if (e.tagName === 'TABLE') return [...e.rows].map(r => ({ kind: 'TR', label: words(r.cells[0]), num: words(r.cells[1]), total: r.classList.contains('total') }));
+  if (e.tagName === 'UL') return [...e.children].map(li => ({ kind: 'LI', sw: li.querySelector('.sw').classList[1], text: words(li) }));
+  return [];
+});
+
+const ruler = document.createElement('canvas').getContext('2d');
+function widthOf(s, size, bold) {
+  ruler.font = `${bold ? 700 : 400} 100px ${UI}`;
+  return ruler.measureText(s).width * size / 100;
+}
+function wrap(s, size, bold, max) {
+  const lines = [];
+  let line = '';
+  for (const w of s.split(' ')) {
+    const next = line ? `${line} ${w}` : w;
+    if (line && widthOf(next, size, bold) > max) { lines.push(line); line = w; } else line = next;
+  }
+  if (line) lines.push(line);
+  return lines;
+}
+// a line of text; right-aligned unless anchor says otherwise. Sizes in mm.
+function put(g, x, y, s, size, o = {}) {
+  const t = el('text', { x: +x.toFixed(2), y: +y.toFixed(2), 'font-size': +size.toFixed(3), 'font-weight': o.bold ? 700 : null, fill: o.fill || INK.text,
+    direction: o.ltr ? 'ltr' : 'rtl', 'text-anchor': o.anchor || (o.ltr ? 'end' : 'start') }, g);
+  t.textContent = s;
+  return t;
+}
+
+// the column between x0 and x1 from y down: g null only measures. size: the body text, in mm. Gives the bottom.
+function flow(g, size, x0, x1, y) {
+  const W = x1 - x0;
+  const lines = (s, sz, o = {}, max = W, x = x1) => {
+    for (const l of wrap(s, sz, o.bold, max)) {
+      if (g) put(g, x, y + sz * 0.8, l, sz, o);
+      y += sz * 1.3;
+    }
+  };
+  for (const it of DATA) {
+    if (it.kind === 'H2') {
+      lines(it.text, size * 1.3, { bold: true, fill: it.fill });
+      y += size * 0.2;
+    } else if (it.kind === 'H3') {
+      y += size * 0.75;
+      lines(it.text, size * 1.08, { bold: true, fill: it.fill });
+      y += size * 0.1;
+    } else if (it.kind === 'P') {
+      const sz = it.note ? size * 0.92 : size;
+      if (it.ltr) {
+        if (g) put(g, x1, y + sz * 0.8, it.text, sz, { ltr: true });
+        y += sz * 1.3;
+      } else lines(it.text, sz, { fill: it.note ? INK.muted : INK.text });
+      y += size * 0.3;
+    } else if (it.kind === 'TR') {
+      const top = y, o = it.total ? { bold: true, fill: INK.blue } : {};
+      if (it.total) y += size * 0.25;
+      if (g) put(g, x0, y + size * 0.18 + size * 0.8, it.num, size, { bold: true, fill: it.total ? INK.blue : INK.ink, anchor: 'end' });
+      y += size * 0.18;
+      lines(it.label, size, o, W - widthOf(it.num, size, true) - 3);
+      y += size * 0.12;
+      if (g && !it.total) el('line', { x1: x0, x2: x1, y1: +y.toFixed(2), y2: +y.toFixed(2), stroke: INK.row, 'stroke-width': 0.15 }, g);
+      y = Math.max(y, top);
+    } else if (it.kind === 'LI') {
+      const sw = size * 2.6, mid = y + size * 0.62;
+      if (g) {
+        if (it.sw === 'panel') el('rect', { x: +(x1 - sw * 0.85).toFixed(2), y: +(mid - size * 0.3).toFixed(2), width: +(sw * 0.7).toFixed(2), height: +(size * 0.6).toFixed(2), fill: INK.blue }, g);
+        else el('line', { x1: +(x1 - sw).toFixed(2), x2: x1, y1: +mid.toFixed(2), y2: +mid.toFixed(2), stroke: it.sw === 'feed' ? '#00a2ae' : '#2b7a62',
+          'stroke-width': +(size * 0.14).toFixed(3), 'stroke-dasharray': it.sw === 'feed' ? `${+(size * 0.45).toFixed(3)} ${+(size * 0.3).toFixed(3)}` : null }, g);
+      }
+      lines(it.text, size, {}, W - sw - 2, x1 - sw - 2);
+      y += size * 0.1;
+    }
+  }
+  return y;
+}
+
+function buildSheet() {
+  const sheet = el('svg', { class: 'a4-sheet', viewBox: `0 0 ${A4.w} ${A4.h}`, role: 'img', 'aria-label': 'תוכנית העמדה A-01 על גיליון A4' });
+  el('style', {}, sheet).textContent = SHEET_CSS;
+  el('rect', { width: A4.w, height: A4.h, fill: '#fff' }, sheet);
+  el('rect', { x: 4, y: 4, width: A4.w - 8, height: A4.h - 8, fill: 'none', stroke: INK.rule, 'stroke-width': 0.25 }, sheet);
+
+  // the plan, 1:500, at the left and in the middle of the height
+  const pw = (BOUNDS.x1 - BOUNDS.x0) * MM_M, ph = (BOUNDS.y1 - BOUNDS.y0) * MM_M;
+  const plan = el('svg', { class: 'plan', x: A4.edge, y: +((A4.h - ph) / 2).toFixed(2), width: +pw.toFixed(2), height: +ph.toFixed(2),
+    viewBox: `${BOUNDS.x0} ${BOUNDS.y0} ${+(BOUNDS.x1 - BOUNDS.x0).toFixed(2)} ${+(BOUNDS.y1 - BOUNDS.y0).toFixed(2)}`, overflow: 'hidden' }, sheet);
+  plan.appendChild(planCopy());
+
+  // the column at the right
+  const x1 = A4.w - A4.edge, x0 = A4.edge + pw + A4.gap, W = x1 - x0, g = el('g', {}, sheet);
+  el('line', { x1: x0 - A4.gap / 2, x2: x0 - A4.gap / 2, y1: A4.edge, y2: A4.h - A4.edge, stroke: INK.rule, 'stroke-width': 0.25 }, sheet);
+  let y = A4.edge;
+  const title = (s, sz, o) => { for (const l of wrap(s, sz, o.bold, W)) { put(g, x1, y + sz * 0.8, l, sz, o); y += sz * 1.28; } };
+  title(words(document.querySelector('.top h1')), 13 * PT_MM, { bold: true, fill: INK.blue });
+  y += 0.4;
+  title(words(document.querySelector('.top .sub')), 7 * PT_MM, { fill: INK.text });
+  // the sheet's number and revision as in the header, and the paper and scale of this sheet
+  const chips = [...document.querySelectorAll('.meta .chip')].map(words);
+  const paper = 'A4 | 1:500 | Units: m';
+  const line = chips.some(c => c.startsWith('A1 |')) ? chips.map(c => (c.startsWith('A1 |') ? paper : c)) : [...chips, paper];
+  y += 0.8;
+  const sz = 6.5 * PT_MM, t = put(g, x1, y + sz * 0.8, '', sz, { ltr: true, fill: INK.muted });
+  line.forEach((c, i) => {
+    const span = el('tspan', i ? {} : { 'font-weight': 700, fill: INK.blue }, t);
+    span.textContent = (i ? ' · ' : '') + c;
+  });
+  y += sz * 1.3 + 2;
+  el('line', { x1: x0, x2: x1, y1: +y.toFixed(2), y2: +y.toFixed(2), stroke: INK.rule, 'stroke-width': 0.25 }, g);
+  const top = y + 2.5;
+
+  // the note at the bottom, as at the foot of the page, and this sheet's scale
+  const foot = document.querySelector('.foot');
+  const [p1, p2] = foot.querySelectorAll('p');
+  const strong = words(p1.querySelector('strong'));
+  const fs = 6 * PT_MM;
+  const hidden = [...document.querySelectorAll('.layers input')].filter(b => !b.checked).map(b => words(b.nextElementSibling));
+  const notes = [
+    [strong, { bold: true, fill: INK.orange }],
+    [words(p1).replace(strong, '').trim(), { fill: INK.muted }],
+    [[...p2.childNodes].filter(n => n.nodeType === 3).map(n => n.textContent).join('').replace(/[\s·]+$/, '').trim(), { fill: INK.muted }],
+    [`קנה מידה 1:500 בהדפסה על A4 ב־100%. במקור: גיליון A1 בקנה מידה 1:200.${hidden.length ? ` בלי השכבות: ${hidden.join(', ')}.` : ''}`, { fill: INK.muted }],
+  ].map(([s, o]) => [wrap(s, fs, o.bold, W), o]);
+  let fy = A4.h - A4.edge - notes.reduce((n, [ls]) => n + ls.length, 0) * fs * 1.3;
+  const bottom = fy - 2.5;
+  el('line', { x1: x0, x2: x1, y1: +(bottom + 1).toFixed(2), y2: +(bottom + 1).toFixed(2), stroke: INK.rule, 'stroke-width': 0.25 }, g);
+  fy += 0.6;
+  for (const [ls, o] of notes) for (const l of ls) { put(g, x1, fy + fs * 0.8, l, fs, o); fy += fs * 1.3; }
+
+  // the data, as big as fits between them
+  let pt = 7;
+  while (pt > 4.5 && flow(null, pt * PT_MM, x0, x1, top) > bottom) pt -= 0.25;
+  flow(g, pt * PT_MM, x0, x1, top);
+  sheet.dataset.pt = pt;
+  return sheet;
+}
+
+const a4Paper = document.getElementById('a4-paper');
+function showSheet() { a4Paper.replaceChildren(buildSheet()); }
+// the fonts the sheet measures and draws with, before it is laid out
+function sheetReady() {
+  return Promise.all(['400 10px Rubik', '700 10px Rubik', '400 10px "IBM Plex Sans Hebrew"', '700 10px "IBM Plex Sans Hebrew"']
+    .map(f => document.fonts.load(f, 'אA1'))).catch(() => {}).then(() => { sizeBoxes(); showSheet(); });
+}
+for (const box of document.querySelectorAll('.layers input')) box.addEventListener('change', showSheet);
+window.addEventListener('beforeprint', showSheet);
+sheetReady();
+
+// the fonts inside the picture, since a picture cannot load fonts of its own: the page's own @font-face rules
+let fontCss = null;
+function fontsInside() {
+  if (!fontCss) {
+    const faces = [...document.styleSheets].flatMap(s => [...s.cssRules]).filter(r => r instanceof CSSFontFaceRule);
+    fontCss = Promise.all(faces.map(async r => {
+      const url = new URL(r.style.getPropertyValue('src').match(/url\("?([^")]+)"?\)/)[1], location.href);
+      const res = await fetch(url);
+      if (!res.ok) throw new Error(url);
+      const blob = await res.blob();
+      const data = await new Promise((ok, fail) => { const f = new FileReader(); f.onload = () => ok(f.result); f.onerror = fail; f.readAsDataURL(blob); });
+      const range = r.style.getPropertyValue('unicode-range');
+      return `@font-face{font-family:${r.style.getPropertyValue('font-family')};font-style:normal;font-weight:${r.style.getPropertyValue('font-weight')};`
+        + `${range ? `unicode-range:${range};` : ''}src:url("${data}") format("woff2")}`;
+    })).then(rules => rules.join('')).catch(e => { fontCss = null; throw e; });
+  }
+  return fontCss;
+}
+
+function label(b, text) {
+  if (!b.dataset.label) b.dataset.label = b.textContent;
+  b.textContent = text || b.dataset.label;
+}
+const printBtn = document.getElementById('a4-print'), saveBtn = document.getElementById('a4-save');
+printBtn.addEventListener('click', () => sheetReady().then(() => window.print()));
+saveBtn.addEventListener('click', () => pictures.save(saveBtn, async say => {
+  say('מכין את התמונה…');
+  await sheetReady();
+  const W = Math.round(A4.w / 25.4 * pictures.DPI), H = Math.round(A4.h / 25.4 * pictures.DPI);
+  const svgText = new XMLSerializer().serializeToString(a4Paper.firstElementChild)
+    .replace(/^<svg /, `<svg width="${W}" height="${H}" `)
+    .replace('<style>', `<style>${await fontsInside()}`);
+  return [new File([await pictures.png(svgText, W, H)], 'תוכנית העמדה A-01.png', { type: 'image/png' })];
+}, text => label(saveBtn, text)));
 </script>
 </body>
 </html>

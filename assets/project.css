@@ -109,6 +109,12 @@ body[data-page="docs"] [id] { scroll-margin-top: calc(var(--header-h, 64px) + 72
 .doc-head .lesson-kicker a { font-weight: 700; }
 .doc-head h1 { line-height: 1.25; }
 .doc-intro { margin-bottom: 4px; }
+/* a file on other paper than A4, and what the page offers: print it, or save its pages as A4 pictures */
+.doc-note { display: flex; align-items: flex-start; gap: 7px; margin: 0 0 8px; padding: 8px 12px; border-radius: 10px; background: var(--amber-bg); font-size: .9rem; }
+.doc-note .ico { flex: none; width: 17px; height: 17px; margin-top: 3px; color: var(--amber); }
+.doc-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 8px; }
+.doc-actions .btn { padding: 8px 16px; font-size: .93rem; }
+.doc-actions .btn:disabled, .save-page:disabled { opacity: .75; cursor: progress; }
 
 /* the bar under the header: the document and page at the reading line, and the zoom */
 .doc-tools {
@@ -133,7 +139,13 @@ body[data-page="docs"] [id] { scroll-margin-top: calc(var(--header-h, 64px) + 72
 .doc-pages { overflow-x: auto; margin: 0 calc(-1 * var(--pad)); padding: 6px var(--pad) 10px; }
 .doc-page { width: fit-content; margin: 0 auto 22px; }
 .doc-page:last-child { margin-bottom: 0; }
-.doc-page figcaption { margin: 0 2px 5px; color: var(--muted); font-size: .82rem; }
+.doc-page figcaption { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 26px; margin: 0 2px 5px; color: var(--muted); font-size: .82rem; }
+.save-page {
+  flex: none; display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; border: 0; border-radius: 999px;
+  background: none; color: var(--blue); font: inherit; font-size: .82rem; font-weight: 700; cursor: pointer;
+}
+.save-page:hover { background: var(--blue-bg); }
+.save-page .ico { width: 15px; height: 15px; }
 .doc-paper { background: #fff; border-radius: 2px; box-shadow: 0 1px 3px rgba(16, 32, 60, .14), 0 8px 24px rgba(16, 32, 60, .10); }
 .doc-error { margin: 0; padding: 28px 18px; color: #5d6878; text-align: center; }
 /* where the document ends, before the documents beside it in the folder */
@@ -150,4 +162,33 @@ body[data-page="docs"] [id] { scroll-margin-top: calc(var(--header-h, 64px) + 72
   .doc-tools { gap: 6px; }
   .zoom { gap: 4px; }
   .zoom-level { min-width: 58px; padding: 0 6px; }
+}
+
+/* ---------- print: every page of the site on A4 paper, in light colors; a document is its pages only, each on a
+   sheet of its own (the script sets the sheet's orientation from the document's first page) */
+@page { size: A4; margin: 14mm; }
+@page sheet-portrait { size: A4 portrait; margin: 0; }
+@page sheet-landscape { size: A4 landscape; margin: 0; }
+@media print {
+  :root {
+    --bg: #fff; --surface: #fff; --surface-2: #eef2f8; --text: #15202f; --muted: #5d6878; --border: #d9e0ea;
+    --navy: #12294a; --on-navy: #fff; --teal: #0b6e6e; --teal-bg: #e1f1ef; --blue: #1d4e89; --blue-bg: #e6eef9;
+    --purple: #5b3a8c; --purple-bg: #efe8f8; --amber: #8a4b0a; --amber-bg: #fdf0dc; --ok: #1e7a3c; --ok-bg: #e5f4ea;
+    --bad: #b3261e; --bad-bg: #fcebea; --mark: #ffe08a; --chip: #12294a; --on-chip: #fff; --shadow: none; --shadow-lift: none;
+  }
+  html, body { background: #fff !important; }
+  .site-header, .search-panel { display: none !important; }
+  main.container { max-width: none !important; padding: 0 !important; }
+  body[data-page="docs"] main.container > :not(.doc-pages) { display: none !important; }
+  .doc-pages { margin: 0 !important; padding: 0 !important; overflow: visible !important; }
+  .doc-page { width: auto; margin: 0 !important; break-inside: avoid; }
+  .doc-page:not(:last-child) { break-after: page; }
+  .doc-page figcaption { display: none; }
+  .doc-page.portrait { page: sheet-portrait; }
+  .doc-page.landscape { page: sheet-landscape; }
+  .doc-paper {
+    width: 210mm !important; height: 297mm; aspect-ratio: auto !important; border-radius: 0; box-shadow: none !important;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  .doc-page.landscape .doc-paper { width: 297mm !important; height: 210mm; }
 }
