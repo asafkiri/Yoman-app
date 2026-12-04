@@ -1,6 +1,5 @@
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js';
-import { getAuth, GoogleAuthProvider, onAuthStateChanged, signInWithPopup, signOut } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js';
-import { collection, doc, getDocFromServer, getFirestore, onSnapshot, runTransaction } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js';
+import { collection, doc, getFirestore, onSnapshot, runTransaction } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js';
 
 // Public configuration for the registered web app. Firestore Rules enforce permissions.
 const app = initializeApp({
@@ -9,26 +8,9 @@ const app = initializeApp({
   projectId: "projekt-f71c6",
   appId: "1:1036879281618:web:205aa334231468591bdc0b"
 });
-const auth = getAuth(app);
 const db = getFirestore(app);
 const notes = collection(db, 'yomanProjectNotes');
 const fields = ['text', 'topic', 'origin', 'state', 'done'];
-
-export function watchAccess(callback, error) {
-  let change = 0;
-  const unsubscribe = onAuthStateChanged(auth, async user => {
-    const current = ++change;
-    callback(Boolean(user), false);
-    if (!user?.emailVerified || !user.email) return;
-    try {
-      const membership = await getDocFromServer(doc(db, 'yomanNoteEditors', user.email));
-      if (change === current) callback(true, membership.exists() && membership.data().enabled === true);
-    } catch (err) {
-      if (change === current) error(err);
-    }
-  }, error);
-  return () => { change++; unsubscribe(); };
-}
 
 export function watchNotes(callback, error) {
   return onSnapshot(notes, { includeMetadataChanges: true }, snapshot => {
@@ -37,14 +19,6 @@ export function watchNotes(callback, error) {
     entries.sort((a, b) => (b.createdAt ?? 0) - (a.createdAt ?? 0) || a.id.localeCompare(b.id));
     callback(entries);
   }, error);
-}
-
-export function login() {
-  return signInWithPopup(auth, new GoogleAuthProvider());
-}
-
-export function logout() {
-  return signOut(auth);
 }
 
 export function save(previous, next) {

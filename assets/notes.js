@@ -41,7 +41,6 @@ const ProjectNotes = (() => {
           <button type="button" data-mode ${shared ? 'hidden' : ''}>הערות משותפות</button>
         </nav>
         <p data-cloud-status class="muted" role="status" ${shared ? '' : 'hidden'}></p>
-        <button type="button" data-auth hidden>התחברות עם Google לעריכה</button>
         <p class="notes-privacy" ${shared ? 'hidden' : ''}><strong>רק במכשיר ובדפדפן הזה.</strong> ההערות לא נשלחות לאתר, לא מסתנכרנות עם השותף ולא נכנסות לספר הפרויקט. מי שמשתמש באותו דפדפן יכול לקרוא אותן. ניקוי נתוני האתר או סיום גלישה פרטית עלולים למחוק אותן.</p>
         <button type="button" class="note-primary" data-new>＋ הוספת הערה</button>
         <form class="note-form" hidden autocomplete="off">
@@ -73,8 +72,7 @@ const ProjectNotes = (() => {
     const origin = find('select[data-origin]'), state = find('select[data-state]');
     const warning = find('[role="alert"]'), message = find('[data-message]');
     let editing = null;
-    let cloud, entriesFromCloud, signedIn = false, canEdit = !shared, saving = false;
-    const authButton = find('[data-auth]');
+    let cloud, entriesFromCloud, saving = false;
     const cloudStatus = find('[data-cloud-status]');
     find('button[data-mode]:not([hidden])').onclick = () => {
       if (saving || (!form.hidden && !confirm('לעבור לרשימה השנייה ולבטל את העריכה?'))) return;
@@ -96,7 +94,7 @@ const ProjectNotes = (() => {
       form.reset();
       body.setCustomValidity('');
       form.hidden = true;
-      add.hidden = !canEdit;
+      add.hidden = false;
     }
     function edit(item) {
       warn();
@@ -115,7 +113,7 @@ const ProjectNotes = (() => {
       body.focus({ preventScroll: true });
     }
     async function save(previous, next, notice) {
-      if (saving || !canEdit) return;
+      if (saving) return;
       if (shared) {
         saving = true;
         form.querySelector('button[type="submit"]').disabled = true;
@@ -129,7 +127,7 @@ const ProjectNotes = (() => {
           warn();
           message.textContent = next ? 'השינוי נשמר ברשימה המשותפת.' : 'ההערה נמחקה מהרשימה המשותפת.';
         } catch {
-          warn('השינוי לא נשמר בענן. בדקו את החיבור ואת הרשאת העריכה ונסו שוב.');
+          warn('השינוי לא נשמר בענן. בדקו את החיבור ונסו שוב.');
         } finally {
           saving = false;
           form.querySelector('button[type="submit"]').disabled = false;
@@ -185,7 +183,7 @@ const ProjectNotes = (() => {
         })
       );
       el.append(meta, text);
-      if (canEdit) el.append(actions);
+      el.append(actions);
       return el;
     }
     function draw() {
@@ -202,7 +200,7 @@ const ProjectNotes = (() => {
         warn('לא הצלחנו לקרוא את ההערות במכשיר הזה. בדקו את הרשאות השמירה של הדפדפן ופתחו שוב את התיקייה.');
         return;
       }
-      add.hidden = !form.hidden || !canEdit;
+      add.hidden = !form.hidden;
       add.disabled = saving;
       find('[data-lists]').hidden = false;
       const open = entries.filter(n => !n.done), done = entries.filter(n => n.done);
@@ -211,7 +209,7 @@ const ProjectNotes = (() => {
       find('[data-open-list]').replaceChildren(...(open.length ? open.map(card) : [node('p', entries.length ? 'כל המשימות טופלו.' : 'עוד אין הערות ברשימה.', 'muted')]));
       find('[data-done-list]').replaceChildren(...(done.length ? done.map(card) : [node('p', 'כאן יופיעו הערות אחרי שתסמנו ״בוצע״.', 'muted')]));
     }
-    add.onclick = () => { if (canEdit) edit(null); };
+    add.onclick = () => edit(null);
     find('[data-cancel]').onclick = () => { finish(); warn(); draw(); add.focus(); };
     body.oninput = () => body.setCustomValidity('');
     form.onsubmit = event => {
@@ -233,32 +231,12 @@ const ProjectNotes = (() => {
       import('./notes-cloud.mjs').then(api => {
         if (!panel.isConnected) return;
         cloud = api;
-        let accessKnown = false, accessError = false, listError = false;
+        let listError = false;
         function status() {
           if (listError) cloudStatus.textContent = 'לא הצלחנו לטעון את הרשימה המשותפת. אפשר לרענן ולנסות שוב.';
-          else if (!entriesFromCloud) cloudStatus.textContent = 'טוען את ההערות המשותפות…';
-          else if (accessError) cloudStatus.textContent = 'הרשימה פתוחה לצפייה. בדיקת הרשאת העריכה נכשלה.';
-          else if (signedIn && !canEdit) cloudStatus.textContent = 'הרשימה פתוחה לצפייה. עריכה זמינה לחשבונות שקיבלו הרשאה.';
-          else cloudStatus.textContent = 'כל מבקר באתר יכול לקרוא את ההערות המשותפות.';
-          authButton.hidden = !accessKnown;
-          authButton.textContent = signedIn ? 'התנתקות' : 'התחברות עם Google לעריכה';
+          else cloudStatus.textContent = 'כל מי שנכנס לאתר יכול לקרוא ולערוך את ההערות המשותפות.';
           draw();
         }
-        authButton.onclick = async () => {
-          if (saving) return;
-          authButton.disabled = true;
-          try { await (signedIn ? api.logout() : api.login()); }
-          catch { warn('ההתחברות או ההתנתקות לא הושלמה. אפשר לנסות שוב.'); }
-          finally { authButton.disabled = false; }
-        };
-        const stopAccess = api.watchAccess((loggedIn, editor) => {
-          accessKnown = true;
-          accessError = false;
-          signedIn = loggedIn;
-          canEdit = editor;
-          if (!editor && !form.hidden) finish();
-          status();
-        }, () => { accessError = true; status(); });
         const stopNotes = api.watchNotes(entries => {
           entriesFromCloud = entries;
           listError = false;
@@ -266,7 +244,6 @@ const ProjectNotes = (() => {
         }, () => { listError = true; status(); });
         const observer = new MutationObserver(() => {
           if (panel.isConnected) return;
-          stopAccess();
           stopNotes();
           observer.disconnect();
         });
