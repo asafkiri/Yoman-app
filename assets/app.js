@@ -187,7 +187,8 @@
         title: section.dataset.title,
         questions: [...section.querySelectorAll('ol.self-qs > li')].map(li => ({
           html: li.innerHTML,
-          ask: words(li.querySelector(':scope > p')),
+          highlighted: !!li.querySelector(':scope > p > .defense-star'),
+          ask: words(li.querySelector(':scope > p'), '.defense-star'),
           answer: words(li.querySelector(':scope > details'), 'summary')
         })),
         sources: sources ? sources.outerHTML : ''
@@ -271,6 +272,9 @@
     onPage = 'defense';
     setChrome('other', { href: '#/', label: 'חזרה לדף הבית' });
     const total = subjects.reduce((sum, s) => sum + s.questions.length, 0);
+    // The lecturer mentioned topics. Only mark the corresponding prompts, not our follow-ups.
+    const highlights = subjects.flatMap(s => s.questions.flatMap((q, i) => q.highlighted
+      ? [`<a href="#/defense/${esc(s.id)}/q${i + 1}">${esc(q.ask)}</a>`] : []));
     const where = subjects.length === 1 ? 'בנושא אחד' : `ב־${subjects.length} נושאים`;
     app.innerHTML = `
       <header class="page-head topic-head" id="defense-top" style="--accent: var(--purple)">
@@ -282,6 +286,10 @@
       </header>
       <p class="defense-intro">לפי <a href="https://www.gov.il/BlobFolder/dynamiccollectorresultitem/protecting-final-project/he/11-4-52.pdf#page=6" target="_blank" rel="noopener">נוהל ההגנה של מה״ט</a>, כל שותף נבחן בנפרד. אחרי הצגה של עשר דקות, הבוחנים החיצוניים שואלים על העבודה. כל שותף צריך להסביר את חלקו ולהכיר את הפרויקט כולו. הוועדה רשאית לשאול גם על חומר לימוד שקשור לתכנון.</p>
       <p class="defense-intro">אלה שאלות תרגול שכתבנו לפי התכנון שלנו. השאלות בפועל תלויות בבוחנים.</p>
+      ${highlights.length ? `<nav class="defense-priority" id="defense-priority" aria-labelledby="priority-heading">
+        <h2 id="priority-heading"><span class="defense-star" aria-hidden="true">★</span> נושאים שהמרצה הזכיר</h2>
+        ${highlights.join('')}
+      </nav>` : ''}
       <nav class="defense-nav" aria-label="מעבר לנושא לתרגול">
         ${subjects.map(s => `<a href="#/defense/${esc(s.id)}">${esc(s.title)}</a>`).join('')}
       </nav>
@@ -820,7 +828,7 @@
   }
   function indexQuestions() {
     entries = subjects.flatMap(s => s.questions.map((q, k) => ({
-      s, n: k + 1, ask: q.ask, answer: q.answer, askFolded: normalize(q.ask), answerFolded: normalize(q.answer)
+      s, n: k + 1, highlighted: q.highlighted, ask: q.ask, answer: q.answer, askFolded: normalize(q.ask), answerFolded: normalize(q.answer)
     })));
   }
   // each search gives {href, term, snippet, where}, where term, snippet and where are HTML
@@ -828,7 +836,7 @@
   function searchQuestions(q) {
     const inAsk = [], inAnswer = [];
     for (const e of entries) {
-      const found = (term, snippet) => ({ href: `#/defense/${esc(e.s.id)}/q${e.n}`, term, snippet, where: `${esc(e.s.title)} · שאלה ${e.n}` });
+      const found = (term, snippet) => ({ href: `#/defense/${esc(e.s.id)}/q${e.n}`, term, snippet, where: `${e.highlighted ? '★ ' : ''}${esc(e.s.title)} · שאלה ${e.n}` });
       const a = findIn(e.askFolded, q);
       if (a) { inAsk.push(found(marked(e.ask, a, false), '')); continue; }
       const b = findIn(e.answerFolded, q);
@@ -1024,6 +1032,7 @@
     }
     if (parts[0] !== 'defense' || parts.length > 3) return showNotFound();
     if (parts.length === 1) return showDefense(null);
+    if (parts.length === 2 && parts[1] === 'priority') return showDefense('defense-priority');
     const subject = subjects.find(s => s.id === parts[1]);
     if (!subject) return showNotFound();
     if (parts.length === 2) return showDefense(`h-${subject.id}`);

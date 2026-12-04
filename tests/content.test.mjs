@@ -216,6 +216,17 @@ test('the drawing pages load everything from the site, fonts included', () => {
   }
 });
 
+test('lecturer highlights label the three reported topics and leave practice follow-ups unmarked', () => {
+  const prompts = subjects.flatMap(s => questionsOf(s).map(q => q.html.split('</p>')[0]));
+  const stars = prompts.filter(q => q.includes('class="defense-star"'));
+  for (const term of ['שני גנרטורים ושנאי אחד', '800 קו״א', 'שש דרגות']) {
+    assert.ok(stars.some(q => q.includes(term)), term);
+  }
+  for (const q of stars) assert.match(q, /^<p><span class="defense-star" role="img" aria-label="נושא שהמרצה הזכיר">★<\/span> \S/);
+  assert.equal((questionsHtml.match(/class="defense-star"/g) || []).length, stars.length);
+  assert.ok(!stars.some(q => /מתקלקל והרשת|בכל שעת שיא|איך בקר מקדם|האולם מתרוקן/.test(q)));
+});
+
 test('links land', () => {
   const routes = new Set(['#/', '#/defense', '#/products']);
   for (const s of subjects) {
