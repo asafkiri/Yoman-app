@@ -11,6 +11,7 @@ function sheetLinks(file, products) {
     GEN: ['Cummins C440D5', 'https://www.cummins.com/en-na/generators/products/c440d5'],
     T030: ['חיפוש מדריך Cummins T-030', search('Cummins T-030 application manual')],
     totals: ['סיכומי ההספקים בעמודים 6–7', '#/power/table/6'],
+    wash: ['חישוב תאורת חדר שטיפת הכלים', '#/lighting/wash'],
     lights: ['טבלת ריכוז התאורה', '#/lighting/summary']
   };
   const links = [];
@@ -40,6 +41,7 @@ function sheetLinks(file, products) {
       .forEach((code,i) => add(code,710,226+i*34,210,32));
   }
   if (file === 'summary-1.svg') {
+    add('wash',429,595,139,26);
     ['L-HALL','PN-36','PN-G6','PN-36','PN-G6','PN-G6','PN-G6','L-KITCH','L-KITCH','L-KITCH','L-KITCH','L-KITCH','L-KITCH','L-KITCH','L-KITCH','L-KITCH','L-KITCH','L-KITCH']
       .forEach((code,i) => add(code,302,155+i*28+(i>=11?19:0),74,26));
   }
@@ -51,6 +53,7 @@ function sheetLinks(file, products) {
     add('ST01',225,709,180,20);
     add('F04',225,731,180,20);
   }
+  if (file === 'wash-1.svg') add('L-KITCH',31,169,253,38);
   if (file === 'hall-1.svg') {
     add('L-HALL',26,104,220,18);
     add('L-HALL',523,121,50,16);

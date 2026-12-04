@@ -20,8 +20,8 @@ def lights():
     rest.remove('חישוב');outside+=chunks(rest,7)
     k=b.index('BY121P G5 LED150S/840 PSD WB')
     types=chunks(b[k:k+35],5)
-    assert sum(int(r[3]) for r in indoor+outside)==333
-    assert sum(int(r[4].replace(',','')) for r in indoor+outside)==18258
+    assert sum(int(r[3]) for r in indoor+outside)==336
+    assert sum(int(r[4].replace(',','')) for r in indoor+outside)==18387
     return indoor,outside,types
 # The table combines consumers sharing a model. Keep their board allocations
 # explicit, especially where older manufacturer notes use different quantities.
@@ -36,7 +36,7 @@ groups={
 }
 allocation=[
  ('L-KITCH / L-C01 / L-C02 / L-C03','מטבח ושלושה חדרי קור','DB-KITCHEN','WT-60','54 + 2 + 2 + 2'),
- ('L-WASH','שטיפת כלים','DB-WASH','WT-60','12'),
+ ('L-WASH','שטיפת כלים','DB-WASH','WT-60','15'),
  ('L-COR1 / L-STAFF','פרוזדור אורחים ומתחם עובדים','DB-WC','WT-60','6 + 6'),
  ('L-S01 / L-COR2','מחסנים ופרוזדור שירות','DB-STORES','WT-60','4 + 2'),
  ('L-TR / L-MSB / L-UPS','שנאי, לוחות ואל־פסק','MSB-AUX','WT-60','2 + 2 + 1'),

@@ -36,3 +36,31 @@ test('the full book and individual chapters have editable content and a blank pu
   assert.match(xml('book/chapter-02.docx'),/<m:f>/);
   assert.match(xml('book/chapter-03.docx'),/L-WASH/);
 });
+
+test('wash lighting agrees with the room schedule, load table and editable book',()=>{
+  const docs=JSON.parse(read('content/documents.json')).folders.flatMap(f=>f.docs);
+  const page=Object.fromEntries(docs.flatMap(d=>d.pages.map(p=>[p.file,p.text])));
+  const roomIndex=Number(((2*5+15)/(6*3.2)).toFixed(1));
+  const utilization=.51+(roomIndex-1)/.5*(.58-.51);
+  const lux=lm=>.8*utilization*lm/(5*15);
+  const count=Math.ceil(500/lux(140*43));
+  assert.equal(count,15);
+  assert.equal(Math.ceil(500/lux(6000)),count);
+  const mean=(count*lux(6020)).toFixed(1);
+  assert.ok(page['wash-2.svg'].includes(mean+' lx'));
+  assert.ok(page['summary-1.svg'].includes(['חדר שטיפת כלים',75,'WT-60',count,count*43,500,mean].join('\n')));
+  const model=JSON.parse(read('content/products.json')).products.find(p=>p.codes.includes('L-WASH'));
+  assert.equal(model.qty,104+count);
+  const kw=model.qty*.043;
+  const row=page['table-2.svg'];
+  assert.ok(row.includes('חדר שטיפת כלים | '+count+' יח׳ | DB-WASH'));
+  assert.ok(row.includes([model.qty,'1φ','0.900','0.043',kw.toFixed(3),'1.00',kw.toFixed(3),(kw/.9).toFixed(3),(kw/.9).toFixed(3)].join('\n')));
+  const P=9.1+6.8+3+count*.043;
+  const tan=pf=>Math.tan(Math.acos(pf));
+  const Q=15.9*tan(.98)+count*.043*tan(.9), S=Math.hypot(P,Q);
+  assert.ok(page['table-6.svg'].includes([P.toFixed(3),'1.000',P.toFixed(3),Q.toFixed(3),S.toFixed(3),(1000*S/(400*Math.sqrt(3))).toFixed(1)].join('\n')));
+  for(const file of ['book/chapter-02.docx','book/project.docx']){
+    const body=xml(file);
+    assert.ok(body.includes(mean) && body.includes('529.92') && body.includes('645'));
+  }
+});

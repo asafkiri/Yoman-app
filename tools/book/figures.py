@@ -10,7 +10,7 @@ def capture(out):
         p.wait_for_selector('.a4-sheet')
         p.evaluate('document.fonts.ready')
         p.locator('.a4-sheet').screenshot(path=str(out/'plan.png'))
-        for name in ['hall-1','hall-2','parking-1','parking-2']:
+        for name in ['hall-1','hall-2','wash-2','parking-1','parking-2']:
             html='<meta charset=utf-8><link rel=stylesheet href="'+(root/'assets/project.css').as_uri()+'"><style>body{margin:0;width:595.28px;height:841.89px}</style>'+(root/f'content/documents/{name}.svg').read_text()
             f=out/'render.html';f.write_text(html)
             p.goto(f.as_uri());p.evaluate('document.fonts.ready')
