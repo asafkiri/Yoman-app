@@ -14,7 +14,16 @@ class Quiet(SimpleHTTPRequestHandler):
         pass
 
 
+def unlock(page, code):
+    panel = page.locator('.project-notes')
+    if panel.get_by_role('button', name='כניסה', exact=True).is_visible():
+        panel.locator('input[type=password]').fill(code)
+        panel.get_by_role('button', name='כניסה', exact=True).click()
+    page.locator('[data-new]').wait_for()
+
+
 def exercise(browser, url):
+    code = os.environ["YOMAN_TEST_NOTE_CODE"]
     profile = browser.new_context(viewport={"width": 390, "height": 844}, has_touch=True, is_mobile=True)
     requests, errors = [], []
     profile.on("request", lambda r: requests.append((r.url, r.post_data)))
@@ -23,6 +32,11 @@ def exercise(browser, url):
     page.on("pageerror", lambda error: errors.append(str(error)))
     page.goto(url, wait_until="networkidle")
     page.locator('a[href="#/notes"]').tap()
+    assert not page.locator('[data-new]').is_visible()
+    page.locator('input[type=password]').fill('000000')
+    page.get_by_role('button', name='כניסה', exact=True).click()
+    page.get_by_text('הקוד שגוי. נסו שוב.').wait_for()
+    unlock(page, code)
     page.locator('[data-new]').tap()
     marker = 'local-note-example'
     note = marker + ' <b>הערה</b>\nלבדוק את התאורה'
@@ -59,7 +73,8 @@ def exercise(browser, url):
     other = browser.new_context()
     second = other.new_page()
     second.goto(url + '#/notes', wait_until='networkidle')
-    assert second.locator('[data-new]').is_visible()
+    assert not second.locator('[data-new]').is_visible()
+    unlock(second, code)
     assert second.locator('.note-card').count() == 0
     other.close()
 

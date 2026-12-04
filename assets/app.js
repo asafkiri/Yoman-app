@@ -317,7 +317,8 @@
     onPage = 'notes';
     setTitle('הערות ומשימות');
     setChrome('other', { href: '#/', label: 'חזרה לדף הבית' });
-    ProjectNotes.show(app, icon('checklist'));
+    const badge = icon('checklist');
+    NotesEntry.show(app, () => ProjectNotes.show(app, badge), badge);
     window.scrollTo(0, 0);
   }
 
