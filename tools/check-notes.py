@@ -14,11 +14,30 @@ class Quiet(SimpleHTTPRequestHandler):
         pass
 
 
-def unlock(page, code):
+def choose_pattern(page, code):
     panel = page.locator('.project-notes')
-    if panel.get_by_role('button', name='כניסה', exact=True).is_visible():
-        panel.locator('input[type=password]').fill(code)
-        panel.get_by_role('button', name='כניסה', exact=True).click()
+    for digit in code:
+        panel.get_by_role('button', name='נקודה ' + digit, exact=True).press('Space')
+    panel.get_by_role('button', name='כניסה', exact=True).click()
+
+
+def draw_pattern(page, code):
+    board = page.locator('.note-pattern').bounding_box()
+    session = page.context.new_cdp_session(page)
+    try:
+        for index, digit in enumerate(code):
+            col, row = (int(digit) - 1) % 3, (int(digit) - 1) // 3
+            point = {'x': board['x'] + (col + 0.5) * board['width'] / 3,
+                     'y': board['y'] + (row + 0.5) * board['height'] / 3}
+            session.send('Input.dispatchTouchEvent', {
+                'type': 'touchMove' if index else 'touchStart', 'touchPoints': [point]
+            })
+        session.send('Input.dispatchTouchEvent', {'type': 'touchEnd', 'touchPoints': []})
+    finally:
+        session.detach()
+
+
+def open_local_list(page):
     page.get_by_role('button', name='הערות במכשיר הזה').click()
     page.locator('[data-new]').wait_for()
 
@@ -34,10 +53,10 @@ def exercise(browser, url):
     page.goto(url, wait_until="networkidle")
     page.locator('a[href="#/notes"]').tap()
     assert not page.locator('[data-new]').is_visible()
-    page.locator('input[type=password]').fill('000000')
-    page.get_by_role('button', name='כניסה', exact=True).click()
-    page.get_by_text('הקוד שגוי. נסו שוב.').wait_for()
-    unlock(page, code)
+    choose_pattern(page, '123')
+    page.get_by_text('הדפוס שגוי. נסו שוב.').wait_for()
+    draw_pattern(page, code)
+    open_local_list(page)
     page.locator('[data-new]').tap()
     marker = 'local-note-example'
     note = marker + ' <b>הערה</b>\nלבדוק את התאורה'
@@ -77,7 +96,8 @@ def exercise(browser, url):
     second = other.new_page()
     second.goto(url + '#/notes', wait_until='networkidle')
     assert not second.locator('[data-new]').is_visible()
-    unlock(second, code)
+    choose_pattern(second, code)
+    open_local_list(second)
     assert second.locator('.note-card').count() == 0
     other.close()
 
