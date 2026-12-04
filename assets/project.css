@@ -24,10 +24,19 @@ bdi.no-break { white-space: nowrap; }
 
 /* the questions an examiner may ask, by subject */
 .defense-intro { margin: 0 0 18px; color: var(--muted); }
+.defense-nav { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+.defense-nav a, .defense-back { display: inline-flex; align-items: center; min-height: 44px; color: var(--blue); font-weight: 600; }
+.defense-nav a { padding: 6px 14px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); }
+.defense-intro a, .defense-group a { text-decoration: underline; text-underline-offset: .16em; }
 .defense-group { margin-block: 0 26px; }
 .defense-group > h2 { display: flex; align-items: center; gap: 12px; margin: 0 0 12px; font-size: 1.15rem; }
 .defense-group > h2 .lesson-num { width: 38px; height: 38px; border-radius: 12px; font-size: 1rem; }
 .defense-group .self-qs { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px 14px 14px; padding-inline-start: 2.2em; box-shadow: var(--shadow); }
+.defense-group .katex { white-space: normal; }
+@media print {
+  .defense-nav, .defense-back { display: none; }
+  .defense-group li { break-inside: avoid; }
+}
 /* where the subject's numbers come from */
 .defense-sources { margin: 8px 4px 0; font-size: .85rem; color: var(--muted); }
 

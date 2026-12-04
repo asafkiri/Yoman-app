@@ -7,7 +7,7 @@
    with its picture from the booklet (content/products/) and a link to its page at the maker.
    The site has no lessons: only the questions with their short answers, the documents, the product data and the drawings.
    Addresses: #/ home, #/defense every question on one page,
-   #/defense/<subject> and #/defense/<subject>/<n> the same page at a subject or at one question,
+   #/defense/<subject> and #/defense/<subject>/q<n> the same page at a subject or at one question,
    #/<folder> a folder, with a card for each of its documents, #/<folder>/<document> a document on a page of its own,
    and #/<folder>/<document>/<n> the same page at its page n,
    #/products the product data, and #/products/<n> the same page at one item. */
@@ -243,7 +243,7 @@
         <section class="home-apart" aria-labelledby="prep-heading">
           <h2 id="prep-heading">שאלות ונתוני עזר</h2>
           <div class="folder-grid">
-            ${folderTile('#/defense', 'purple', icon('mic'), 'שאלות להגנה', 'שאלות שהבוחן יכול לשאול',
+            ${folderTile('#/defense', 'purple', icon('mic'), 'שאלות להגנה', 'תרגול להגנה על הפרויקט',
               `${count(total, 'שאלה אחת', 'שאלות')} עם תשובות, ${subjects.length === 1 ? 'בנושא אחד' : `ב־${subjects.length} נושאים`}`)}
             ${folderTile('#/products', 'teal', icon('box'), 'נתוני עזר', products.title,
               `${count(kinds, 'מוצר אחד', 'מוצרים')}: תמונה, כמות, הספק, נתוני היצרן וקישור למוצר`)}
@@ -265,7 +265,7 @@
 
   // every question on one page, by subject; place: the id to show, or nothing for the top of the page
   function showDefense(place) {
-    setTitle('שאלות שהבוחן יכול לשאול');
+    setTitle('תרגול להגנה על הפרויקט');
     // a move inside the page keeps the answers that are open
     if (onPage === 'defense' && document.getElementById('defense-top')) { goToPlace(place); return; }
     onPage = 'defense';
@@ -276,16 +276,21 @@
       <header class="page-head topic-head" id="defense-top" style="--accent: var(--purple)">
         <span class="topic-icon" aria-hidden="true">${icon('mic')}</span>
         <div>
-          <h1 tabindex="-1">שאלות שהבוחן יכול לשאול</h1>
+          <h1 tabindex="-1">תרגול להגנה על הפרויקט</h1>
           <p class="muted">${count(total, 'שאלה אחת', 'שאלות')} ${where} · עונים בקול, ורק אחר כך פותחים את התשובה</p>
         </div>
       </header>
-      <p class="defense-intro">בהגנה שואלים על הפרויקט כולו. כדאי ששני השותפים יתרגלו את כל השאלות, גם על חלקים שהשותף השני הכין.</p>
+      <p class="defense-intro">לפי <a href="https://www.gov.il/BlobFolder/dynamiccollectorresultitem/protecting-final-project/he/11-4-52.pdf#page=6" target="_blank" rel="noopener">נוהל ההגנה של מה״ט</a>, כל שותף נבחן בנפרד. אחרי הצגה של עשר דקות, הבוחנים החיצוניים שואלים על העבודה. כל שותף צריך להסביר את חלקו ולהכיר את הפרויקט כולו. הוועדה רשאית לשאול גם על חומר לימוד שקשור לתכנון.</p>
+      <p class="defense-intro">אלה שאלות תרגול שכתבנו לפי התכנון שלנו. השאלות בפועל תלויות בבוחנים.</p>
+      <nav class="defense-nav" aria-label="מעבר לנושא לתרגול">
+        ${subjects.map(s => `<a href="#/defense/${esc(s.id)}">${esc(s.title)}</a>`).join('')}
+      </nav>
       ${subjects.map((s, i) => `
         <section class="defense-group" aria-labelledby="h-${esc(s.id)}">
           <h2 id="h-${esc(s.id)}"><span class="lesson-num">${i + 1}</span>${esc(s.title)}</h2>
           <ol class="self-qs">${s.questions.map((q, k) => `<li id="q-${esc(s.id)}-${k + 1}">${q.html}</li>`).join('')}</ol>
           ${s.sources}
+          <a class="defense-back" href="#/defense">חזרה לנושאי התרגול</a>
         </section>`).join('')}`;
     renderMath(app);
     isolateNumbers(app);
@@ -823,7 +828,7 @@
   function searchQuestions(q) {
     const inAsk = [], inAnswer = [];
     for (const e of entries) {
-      const found = (term, snippet) => ({ href: `#/defense/${esc(e.s.id)}/${e.n}`, term, snippet, where: `${esc(e.s.title)} · שאלה ${e.n}` });
+      const found = (term, snippet) => ({ href: `#/defense/${esc(e.s.id)}/q${e.n}`, term, snippet, where: `${esc(e.s.title)} · שאלה ${e.n}` });
       const a = findIn(e.askFolded, q);
       if (a) { inAsk.push(found(marked(e.ask, a, false), '')); continue; }
       const b = findIn(e.answerFolded, q);
@@ -972,6 +977,16 @@
 
   /* ---------- routing and start */
 
+  // Saved numeric links predate the review. Point merged questions to the surviving
+  // answer and retired ones to their topic. New links use q + the visible number.
+  const legacyDefense = {
+    building: ['building/1', 'building', 'lighting/3', 'building/2', 'building/3', 'building/4'],
+    power: ['power/1', 'power/2', 'power/3', 'power/4', 'power'],
+    sources: ['sources', ...Array.from({ length: 8 }, (_, i) => `sources/${i + 1}`)],
+    lighting: ['lighting', ...[1, 2, 2, 3, 3, 4, 5, 6, 7, 8, 9, 0, 10, 11, 11, 12, 13, 14]
+      .map(n => n ? `lighting/${n}` : 'lighting')]
+  };
+
   function route() {
     if (!catalog) return;
     closeSearch();
@@ -1012,7 +1027,12 @@
     const subject = subjects.find(s => s.id === parts[1]);
     if (!subject) return showNotFound();
     if (parts.length === 2) return showDefense(`h-${subject.id}`);
-    const n = Number(parts[2]);
+    const legacy = /^\d+$/.test(parts[2]) && legacyDefense[subject.id]?.[Number(parts[2]) - 1];
+    if (legacy) {
+      const [topic, number] = legacy.split('/');
+      return showDefense(number ? `q-${topic}-${number}` : `h-${topic}`);
+    }
+    const n = /^q\d+$/.test(parts[2]) ? Number(parts[2].slice(1)) : NaN;
     if (!Number.isInteger(n) || n < 1 || n > subject.questions.length) return showNotFound();
     return showDefense(`q-${subject.id}-${n}`);
   }

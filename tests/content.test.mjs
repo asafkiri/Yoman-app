@@ -116,7 +116,7 @@ test('questions: each a question, then its answer folded under "תשובה"', ()
     assert.ok(questions.length > 0, `${s.id}: has questions`);
     questions.forEach((q, i) => {
       const at = `${s.id} question ${i + 1}`;
-      // the site gives each question its id, for the address #/defense/<subject>/<n>
+      // the site gives each question its id, for the address #/defense/<subject>/q<n>
       assert.equal(q.attrs, '', `${at}: <li> with nothing in it`);
       assert.doesNotMatch(q.html, /\sid="/, `${at}: no ids inside a question`);
       assert.match(q.html, /^<p>[\s\S]+?<\/p><details><summary>תשובה<\/summary><p>[\s\S]+<\/p><\/details>$/, `${at}: a question, then its answer`);
@@ -220,7 +220,7 @@ test('links land', () => {
   const routes = new Set(['#/', '#/defense', '#/products']);
   for (const s of subjects) {
     routes.add(`#/defense/${s.id}`);
-    questionsOf(s).forEach((q, i) => routes.add(`#/defense/${s.id}/${i + 1}`));
+    questionsOf(s).forEach((q, i) => routes.add(`#/defense/${s.id}/q${i + 1}`));
   }
   for (const f of folders) {
     routes.add(`#/${f.id}`);
