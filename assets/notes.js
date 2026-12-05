@@ -1,55 +1,25 @@
-// Shared notes and the pre-existing private notes stored on this device.
+// Shared notes backed by Firestore.
 const ProjectNotes = (() => {
   'use strict';
-  const key = 'yoman-app.project-notes.v1';
   const origins = { team: 'הערה שלנו', mentor: 'הערת המנחה' };
   const states = { open: 'לביצוע', check: 'לבירור' };
 
-  function read() {
-    const raw = localStorage.getItem(key);
-    const entries = raw === null ? [] : JSON.parse(raw);
-    const ids = new Set();
-    if (!Array.isArray(entries)) throw Error('Invalid list');
-    for (const item of entries) {
-      if (!item || typeof item.id !== 'string' || !item.id || ids.has(item.id) ||
-          typeof item.text !== 'string' || !item.text.trim() || typeof item.topic !== 'string' ||
-          !Object.hasOwn(origins, item.origin) || !Object.hasOwn(states, item.state) ||
-          typeof item.done !== 'boolean') throw Error('Invalid note');
-      ids.add(item.id);
-    }
-    return entries;
-  }
-
-  function summary() {
-    try {
-      const count = read().filter(note => !note.done).length;
-      if (count === 1) return 'משימה אחת פתוחה במכשיר הזה';
-      if (count) return count + ' משימות פתוחות במכשיר הזה';
-    } catch { /* The local view shows storage failures. */ }
-    return 'רשימה משותפת והערות במכשיר';
-  }
-
-  function show(root, icon, shared = true) {
+  function show(root, icon) {
     root.innerHTML = `
       <header class="page-head topic-head" style="--accent:var(--amber)">
         <span class="topic-icon" aria-hidden="true">${icon}</span>
         <div><h1 tabindex="-1">הערות ומשימות</h1><p class="muted">תיקונים שזכרנו והערות שקיבלנו מהמנחה</p></div>
       </header>
       <section class="project-notes" aria-label="רשימת המעקב">
-        <nav class="note-actions" aria-label="בחירת רשימה">
-          <button type="button" data-mode ${shared ? '' : 'hidden'}>הערות במכשיר הזה</button>
-          <button type="button" data-mode ${shared ? 'hidden' : ''}>הערות משותפות</button>
-        </nav>
-        <p data-cloud-status class="muted" role="status" ${shared ? '' : 'hidden'}></p>
-        <p class="notes-privacy" ${shared ? 'hidden' : ''}><strong>רק במכשיר ובדפדפן הזה.</strong> ההערות לא נשלחות לאתר, לא מסתנכרנות עם השותף ולא נכנסות לספר הפרויקט. מי שמשתמש באותו דפדפן יכול לקרוא אותן. ניקוי נתוני האתר או סיום גלישה פרטית עלולים למחוק אותן.</p>
-        <button type="button" class="note-primary" data-new>＋ הוספת הערה</button>
+        <p data-cloud-status class="muted" role="status">טוען את ההערות המשותפות…</p>
+        <button type="button" class="note-primary" data-new hidden>＋ הוספת הערה</button>
         <form class="note-form" hidden autocomplete="off">
           <h2>הערה חדשה</h2>
           <label>מה צריך לזכור או לשנות?
-            <textarea rows="3" required placeholder="למשל, לבדוק עם המנחה מה יעד ההארה בחניה" spellcheck="false"></textarea>
+            <textarea rows="3" maxlength="4000" required placeholder="למשל, לבדוק עם המנחה מה יעד ההארה בחניה" spellcheck="false"></textarea>
           </label>
           <label>נושא (לא חובה)
-            <input type="text" placeholder="למשל, תאורה או טבלת הספקים" spellcheck="false">
+            <input type="text" maxlength="160" placeholder="למשל, תאורה או טבלת הספקים" spellcheck="false">
           </label>
           <div class="note-selects">
             <label>מקור ההערה<select data-origin><option value="team">הערה שלנו</option><option value="mentor">הערת המנחה</option></select></label>
@@ -60,7 +30,7 @@ const ProjectNotes = (() => {
         </form>
         <p class="note-warning" role="alert" hidden></p>
         <p class="note-message" role="status" data-message></p>
-        <div data-lists>
+        <div data-lists hidden>
           <h2 class="list-title" data-open-title></h2>
           <div class="note-list" data-open-list></div>
           <details class="notes-done"><summary></summary><div class="note-list" data-done-list></div></details>
@@ -74,10 +44,6 @@ const ProjectNotes = (() => {
     let editing = null;
     let cloud, entriesFromCloud, saving = false;
     const cloudStatus = find('[data-cloud-status]');
-    find('button[data-mode]:not([hidden])').onclick = () => {
-      if (saving || (!form.hidden && !confirm('לעבור לרשימה השנייה ולבטל את העריכה?'))) return;
-      show(root, icon, !shared);
-    };
     const node = (tag, text, cls) => {
       const el = document.createElement(tag);
       el.textContent = text;
@@ -112,51 +78,27 @@ const ProjectNotes = (() => {
       form.scrollIntoView({ block: 'start' });
       body.focus({ preventScroll: true });
     }
-    async function save(previous, next, notice) {
-      if (saving) return;
-      if (shared) {
-        saving = true;
-        form.querySelector('button[type="submit"]').disabled = true;
-        draw();
-        try {
-          if (!await cloud.save(previous, next)) {
-            warn('ההערה עודכנה במכשיר אחר. בטלו את העריכה ופתחו את ההערה המעודכנת.');
-            return;
-          }
-          finish();
-          warn();
-          message.textContent = next ? 'השינוי נשמר ברשימה המשותפת.' : 'ההערה נמחקה מהרשימה המשותפת.';
-        } catch {
-          warn('השינוי לא נשמר בענן. בדקו את החיבור ונסו שוב.');
-        } finally {
-          saving = false;
-          form.querySelector('button[type="submit"]').disabled = false;
-          draw();
-        }
-        return;
-      }
+    async function save(previous, next) {
+      if (saving || !entriesFromCloud) return;
+      saving = true;
+      const submit = form.querySelector('button[type="submit"]');
+      submit.disabled = true;
+      draw();
       try {
-        // Re-read so an edit in another tab cannot silently erase unrelated changes.
-        const entries = read();
-        const index = previous ? entries.findIndex(n => n.id === previous.id) : -1;
-        if (previous && JSON.stringify(entries[index]) !== JSON.stringify(previous)) {
-          draw();
-          warn('ההערה השתנתה בחלון אחר. השינוי כאן לא נשמר. אפשר להעתיק את הטקסט, לבטל ולפתוח שוב את ההערה העדכנית.');
+        if (!await cloud.save(previous, next)) {
+          warn('ההערה עודכנה במכשיר אחר. פתחו את ההערה המעודכנת ונסו שוב.');
           return;
         }
-        if (!previous) entries.unshift(next);
-        else if (next) entries[index] = next;
-        else entries.splice(index, 1);
-        localStorage.setItem(key, JSON.stringify(entries));
+        finish();
+        warn();
+        message.textContent = next ? 'השינוי נשמר ברשימה המשותפת.' : 'ההערה נמחקה מהרשימה המשותפת.';
       } catch {
-        warn('השינוי לא נשמר. בדקו שיש מקום פנוי ושהדפדפן מאפשר שמירת נתוני אתר. כדאי להעתיק טקסט חשוב לפני היציאה.');
-        return;
+        warn('השינוי לא נשמר בענן. בדקו את החיבור ונסו שוב.');
+      } finally {
+        saving = false;
+        submit.disabled = false;
+        draw();
       }
-      finish();
-      draw();
-      warn();
-      message.textContent = notice;
-      add.focus({ preventScroll: true });
     }
     function action(label, cls, run) {
       const button = node('button', label, cls);
@@ -176,10 +118,10 @@ const ProjectNotes = (() => {
       const actions = node('div', '', 'note-actions');
       actions.append(
         action(item.done ? 'החזרה לרשימה' : '✓ בוצע', 'note-toggle', () =>
-          save(item, { ...item, done: !item.done }, item.done ? 'ההערה חזרה לרשימה הפתוחה.' : 'העברנו את ההערה לרשימת ״טיפלנו״ למטה.')),
+          save(item, { ...item, done: !item.done })),
         action('עריכה', '', () => edit(item)),
         action('מחיקה', 'note-delete', () => {
-          if (confirm(shared ? 'למחוק את ההערה מהרשימה המשותפת?' : 'למחוק את ההערה מהמכשיר? לא ניתן לשחזר אותה.')) save(item, null, 'ההערה נמחקה.');
+          if (confirm('למחוק את ההערה מהרשימה המשותפת?')) save(item, null);
         })
       );
       el.append(meta, text);
@@ -187,19 +129,8 @@ const ProjectNotes = (() => {
       return el;
     }
     function draw() {
-      let entries;
-      if (shared && !entriesFromCloud) {
-        add.hidden = true;
-        find('[data-lists]').hidden = true;
-        return;
-      }
-      try { entries = shared ? entriesFromCloud : read(); }
-      catch {
-        add.disabled = true;
-        find('[data-lists]').hidden = true;
-        warn('לא הצלחנו לקרוא את ההערות במכשיר הזה. בדקו את הרשאות השמירה של הדפדפן ופתחו שוב את התיקייה.');
-        return;
-      }
+      if (!entriesFromCloud) return;
+      const entries = entriesFromCloud;
       add.hidden = !form.hidden;
       add.disabled = saving;
       find('[data-lists]').hidden = false;
@@ -221,46 +152,27 @@ const ProjectNotes = (() => {
       }
       const next = { id: editing?.id || crypto.randomUUID(), text: body.value.trim(), topic: topic.value.trim(),
         origin: origin.value, state: state.value, done: editing?.done || false };
-      save(editing, next, 'ההערה נשמרה במכשיר הזה.');
+      save(editing, next);
     };
-    if (!shared) panel.addEventListener('notes-refresh', draw);
-    else {
-      body.maxLength = 4000;
-      topic.maxLength = 160;
-      cloudStatus.textContent = 'טוען את ההערות המשותפות…';
-      import('./notes-cloud.mjs').then(api => {
-        if (!panel.isConnected) return;
-        cloud = api;
-        let listError = false;
-        function status() {
-          if (listError) cloudStatus.textContent = 'לא הצלחנו לטעון את הרשימה המשותפת. אפשר לרענן ולנסות שוב.';
-          else cloudStatus.textContent = 'כל מי שנכנס לאתר יכול לקרוא ולערוך את ההערות המשותפות.';
-          draw();
-        }
-        const stopNotes = api.watchNotes(entries => {
-          entriesFromCloud = entries;
-          listError = false;
-          status();
-        }, () => { listError = true; status(); });
-        const observer = new MutationObserver(() => {
-          if (panel.isConnected) return;
-          stopNotes();
-          observer.disconnect();
-        });
-        observer.observe(root, { childList: true });
-      }).catch(() => {
-        cloudStatus.textContent = 'לא הצלחנו להתחבר לרשימה המשותפת. אפשר לרענן או לפתוח את ההערות במכשיר הזה.';
+    import('./notes-cloud.mjs').then(api => {
+      if (!panel.isConnected) return;
+      cloud = api;
+      const stopNotes = api.watchNotes(entries => {
+        entriesFromCloud = entries;
+        cloudStatus.textContent = 'הרשימה משותפת. השינויים מסתנכרנים בין מכשירים.';
+        draw();
+      }, () => {
+        cloudStatus.textContent = 'לא הצלחנו לטעון את הרשימה המשותפת. רעננו ונסו שוב.';
       });
-    }
-    draw();
+      const observer = new MutationObserver(() => {
+        if (panel.isConnected) return;
+        stopNotes();
+        observer.disconnect();
+      });
+      observer.observe(root, { childList: true });
+    }).catch(() => {
+      cloudStatus.textContent = 'לא הצלחנו להתחבר לרשימה המשותפת. רעננו ונסו שוב.';
+    });
   }
-  // Refresh an already-open list when the same browser changes it in another tab.
-  function refresh() {
-    document.querySelector('.project-notes')?.dispatchEvent(new Event('notes-refresh'));
-    const detail = document.querySelector('a[href="#/notes"].folder-tile .folder-detail');
-    if (detail) detail.textContent = summary();
-  }
-  window.addEventListener('storage', e => { if (e.key === key || e.key === null) refresh(); });
-  window.addEventListener('pageshow', e => { if (e.persisted) refresh(); });
-  return { show, summary };
+  return { show };
 })();

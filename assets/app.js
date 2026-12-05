@@ -250,7 +250,7 @@
         <section class="home-apart" aria-labelledby="prep-heading">
           <h2 id="prep-heading">הכנה להגנה, נתוני עזר ומעקב</h2>
           <div class="folder-grid">
-            ${folderTile('#/notes', 'amber', icon('checklist'), 'מעקב אחר שינויים', 'הערות ומשימות', ProjectNotes.summary())}
+            ${folderTile('#/notes', 'amber', icon('checklist'), 'מעקב אחר שינויים', 'הערות ומשימות', 'רשימה משותפת שמסתנכרנת בין מכשירים')}
             ${folderTile('#/defense', 'purple', icon('mic'), 'שאלות להגנה', 'תרגול להגנה על הפרויקט',
               `${count(total, 'שאלה אחת', 'שאלות')} עם תשובות, ${subjects.length === 1 ? 'בנושא אחד' : `ב־${subjects.length} נושאים`}`)}
             ${folderTile('#/products', 'teal', icon('box'), 'נתוני עזר', products.title,
