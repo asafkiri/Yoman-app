@@ -302,8 +302,6 @@ body[data-page="docs"] [id] { scroll-margin-top: calc(var(--header-h, 64px) + 72
 .note-status { background: var(--blue-bg); color: var(--blue); font-weight: 700; border-radius: 8px; padding: 2px 9px; }
 .note-card[data-state="check"] .note-status { background: var(--amber-bg); color: var(--amber); }
 .note-card[data-state="done"] .note-status { background: var(--ok-bg); color: var(--ok); }
-.notes-privacy { color: var(--muted); font-size: .9rem; max-width: 68ch; }
-.notes-privacy strong { color: var(--text); }
 .notes-done { margin: 20px 0; }
 .notes-done > summary { cursor: pointer; color: var(--blue); font-weight: 700; padding: 10px 0; min-height: 44px; }
 .project-notes button, .note-form :is(input, textarea, select) {
@@ -333,7 +331,7 @@ body[data-page="docs"] [id] { scroll-margin-top: calc(var(--header-h, 64px) + 72
   .project-notes button { padding-inline: 9px; }
 }
 @media print {
-  .project-notes :is(button, form, .notes-privacy, .note-message, .note-warning, .note-actions) { display: none; }
+  .project-notes :is(button, form, .note-message, .note-warning, .note-actions) { display: none; }
   .note-list { display: block; }
   .note-card { margin: 12px 0; break-inside: avoid; box-shadow: none; }
 }
